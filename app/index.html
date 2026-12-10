@@ -2553,7 +2553,7 @@ lessonV=function(){const c=COURSES.find(x=>x.id===S2.course),l=c&&c.L[+S2.lesson
 const ORGA_OPEN=Date.parse('2026-12-11T13:00:00Z');
 const orgaTeaser=()=>`<div class="card" style="text-align:center;padding:34px 18px;background:radial-gradient(120% 140% at 0% 0%,#FF3B2F 0%,#EF0606 45%,#B80404 100%);color:#fff;border-color:transparent"><div class="lab" style="justify-content:center;color:rgba(255,255,255,.9)">Contenu organique</div><h2 style="font-size:26px;margin:10px 0 8px;color:#fff">Du lourd arrive 🔥</h2><p style="max-width:46ch;margin:0 auto 6px;font-size:15px;line-height:1.5;color:rgba(255,255,255,.92)">Créatifs pub, carrousels, statuts WhatsApp et légendes prêtes à publier : ouverture le <b>vendredi 11 décembre à 15h</b>.</p></div>`;
 const _studio40=V.studio;
-V.studio=()=>{if(Date.now()<ORGA_OPEN&&!isLead())return head('Le Studio','Créatifs pub et contenu organique, prêts à publier.')+orgaTeaser();return _studio40()};
+V.studio=()=>{if(Date.now()<ORGA_OPEN)return head('Le Studio','Créatifs pub et contenu organique, prêts à publier.')+orgaTeaser();return _studio40()};
 /* v40c : écouter la leçon (voix du téléphone) */
 const _lessonV40b=lessonV;
 lessonV=function(){let h=_lessonV40b();const c=COURSES.find(x=>x.id===S2.course),l=c&&c.L[+S2.lesson];if(!l||!l.s||!('speechSynthesis' in window))return h;
