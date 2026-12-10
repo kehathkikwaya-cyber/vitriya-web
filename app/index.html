@@ -2574,7 +2574,7 @@ let PAYPDF=null;
 const _payInv42=payInvoice;
 payInvoice=function(p){PAYPDF=p;_payInv42(p);const D=layer.querySelector('[role=dialog]')||layer;const h=D.querySelector('.mh h2');if(h)h.textContent='Reçu d’abonnement';
  D.querySelectorAll('.doc div').forEach(x=>{if(x.textContent==='FACTURE')x.textContent='REÇU D’ABONNEMENT';if(x.textContent==='FACTURÉ À')x.textContent='CLIENT'});
- const row=D.querySelector('.doc')&&D.querySelector('.doc').nextElementSibling;if(row)row.insertAdjacentHTML('afterbegin','<button class="btn red" data-act="payPdf">📄 Reçu en PDF</button>')};
+ const row=D.querySelector('.doc')&&D.querySelector('.doc').nextElementSibling;if(row){const w=row.querySelector('a[href^="https://wa.me"]');if(w)w.remove();row.insertAdjacentHTML('afterbegin','<button class="btn red" data-act="payPdf">📄 Envoyer le reçu en PDF</button>')}};
 XA.payPdf=async(t)=>{const p=PAYPDF,el=layer.querySelector('.doc');if(!p||!el)return;const lab=t.textContent;t.disabled=true;t.textContent='Préparation du PDF…';
  try{await pdfLibs();const cv=await html2canvas(el,{scale:2,backgroundColor:'#ffffff',useCORS:true});
   const {jsPDF}=window.jspdf;const W=148,M=10,iw=W-2*M,ih=cv.height*iw/cv.width;const doc=new jsPDF({unit:'mm',format:[W,ih+2*M]});
