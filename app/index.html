@@ -2491,6 +2491,81 @@ Object.assign(XA,{
  shareOne:async(t,d)=>{const u=`creatifs/orga/${d.k}.jpg`;if(!(await _shareFiles([u],[`vitriya-${d.k}.jpg`])))window.open(u,'_blank')}
 });
 
+/* v40 : formation « Démarrer avec Vitriya » (7 leçons guidées avec captures) */
+KT.guide='Guide illustré';
+const START_C={id:'start',t:'Démarrer avec Vitriya',cat:'Démarrer',au:'kehath',g:['#2a0000','#EF0606'],nw:1,
+ d:'7 leçons de 2 minutes pour prendre l’appli en main dès le premier jour : installer, personnaliser, servir tes patients, publier, payer.',L:[
+ {t:'Installer l’appli sur ton téléphone',k:'guide',m:2,img:['home'],s:[
+  ['Ouvre le bon lien','Va sur app.vitriya.com et connecte-toi avec ton e-mail et ton mot de passe.'],
+  ['Android (Chrome)','Touche le menu ⋮ en haut à droite, puis « Installer l’application ». L’icône Vitriya arrive sur ton écran d’accueil.'],
+  ['iPhone (Safari obligatoire)','Touche le bouton Partager (carré avec une flèche), puis « Sur l’écran d’accueil », puis « Ajouter ».'],
+  ['C’est fait','Désormais tu ouvres Vitriya comme une vraie appli, sans Play Store ni App Store.']],
+  q:[['Sur iPhone, quel navigateur faut-il pour installer l’appli ?',['Safari','Chrome','Facebook'],0]]},
+ {t:'Personnaliser Ma marque',k:'guide',m:2,img:['marque'],s:[
+  ['Ouvre Mon business, puis Ma marque','C’est ici que tes documents prennent ton identité.'],
+  ['Nom, logo, couleurs','Écris le nom de ton business, ajoute ton logo et choisis tes 2 couleurs.'],
+  ['Ton titre','Choisis un titre que tu as vraiment (ex. Conseiller bien-être). Jamais un faux titre de médecin.'],
+  ['Qui signe','Choisis : ton nom et ton titre, ou une mention sans ton nom. Tout s’applique à tes prescriptions, factures et reçus.']],
+  q:[['Quel titre mettre sur tes documents ?',['Un titre que j’ai vraiment','Docteur, ça rassure'],0]]},
+ {t:'Créer un patient et faire son bilan',k:'guide',m:2,img:['patients','bilans'],s:[
+  ['Nouveau patient','Dans Mon business, touche « Nouveau patient » : nom, téléphone, durée de la cure.'],
+  ['Le bilan','Ouvre sa fiche et lance le bilan. Tu peux lui envoyer le lien sur WhatsApp pour qu’il réponde lui-même.'],
+  ['Tes questions','Dans « Questions », tu ajoutes tes propres dossiers de questions (ex. Minceur), réutilisables à chaque bilan.'],
+  ['Les alertes','Si le bilan signale diabète, tension, cœur ou grossesse : tu orientes vers un médecin.']],
+  q:[['Le bilan signale une tension élevée. Tu…',['Orientes vers un médecin','Prescris quand même'],0]]},
+ {t:'Prescription, facture, reçu',k:'guide',m:2,img:['docs'],s:[
+  ['Nouvelle prescription','Depuis la fiche du patient : ajoute chaque produit et sa quantité, et confirme chaque ligne.'],
+  ['La facture en 1 geste','Depuis la prescription, crée la facture. Puis le reçu quand le patient a payé.'],
+  ['Envoyer sur WhatsApp','Touche « Envoyer sur WhatsApp » : le patient reçoit un lien privé vers son document.'],
+  ['Tout retrouver','Dans « Documents », cherche par référence ou par nom de patient.']],
+  q:[['Une prescription promet-elle une guérison ?',['Non, jamais','Oui'],0]]},
+ {t:'Studio : publier tes contenus',k:'guide',m:2,img:['studio'],s:[
+  ['Créatifs pub','Des visuels prêts pour ta publicité Facebook ou Instagram, avec le texte de la pub à copier.'],
+  ['Contenu organique','Des carrousels et statuts à publier gratuitement chaque jour, avec leur légende.'],
+  ['Partager en 1 geste','« Partager le carrousel » envoie toutes les images d’un coup vers Facebook, Instagram ou WhatsApp.'],
+  ['Le rythme gagnant','1 contenu par jour + réponse en moins de 5 minutes à chaque message.']],
+  q:[['Combien de contenus publier par jour ?',['Au moins 1','1 par semaine suffit'],0]]},
+ {t:'Payer ton abonnement',k:'guide',m:2,img:['abo'],s:[
+  ['Mon compte','Ouvre Mon compte et choisis ta formule.'],
+  ['Mobile Money','Envoie le montant au numéro Vitriya indiqué dans l’appli.'],
+  ['Le TID','Copie le numéro de transaction (TID) reçu par SMS et colle-le dans l’appli.'],
+  ['Activation','Vitriya vérifie et active ton accès. Ta facture apparaît dans Mes paiements.']],
+  q:[['Après ton paiement, tu envoies…',['Le TID de la transaction','Une photo de toi'],0]]},
+ {t:'Ta routine, tes objectifs, Coach Vi',k:'guide',m:2,img:['coach','obj'],s:[
+  ['La routine du jour','Chaque matin, coche tes actions : publier, écrire à 5 personnes, suivre tes patients.'],
+  ['Tes objectifs du mois','Fixe tes chiffres : patients, ventes, contenus. L’appli compte tout seule ce qu’elle peut.'],
+  ['Coach Vi','Pose tes questions de vente et de contenu : il te répond avec notre méthode.'],
+  ['Le secret','La régularité bat le talent. 30 jours de routine changent ton business.']],
+  q:[['Qu’est-ce qui fait grandir ton business ?',['La régularité chaque jour','Attendre le bon moment'],0]]}
+]};
+if(!COURSES.find(c=>c.id==='start'))COURSES.unshift(START_C);
+const _lessonV40=lessonV;
+lessonV=function(){const c=COURSES.find(x=>x.id===S2.course),l=c&&c.L[+S2.lesson];let h=_lessonV40();
+ if(!l||l.k!=='guide')return h;
+ const g=`<div class="card" style="padding:0;overflow:hidden"><div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:0">
+  <div style="padding:20px">${l.s.map((st,j)=>`<div style="display:flex;gap:12px;margin:${j?'16px':'0'} 0 0"><span style="flex:none;width:28px;height:28px;border-radius:50%;background:var(--red);color:#fff;display:grid;place-items:center;font-weight:800;font-size:13px">${j+1}</span><div><b style="font-size:15px">${st[0]}</b><p class="note" style="margin:3px 0 0;font-size:14px;line-height:1.5">${st[1]}</p></div></div>`).join('')}</div>
+  <div style="background:var(--soft);padding:16px;display:flex;gap:12px;justify-content:center;align-items:flex-start;overflow-x:auto">${l.img.map(im=>`<img src="guide/${im}.jpg" alt="Capture de l’appli" loading="lazy" style="width:min(220px,44vw);border-radius:18px;border:1px solid var(--line);box-shadow:0 18px 40px -24px rgba(0,0,0,.35)">`).join('')}</div></div></div>`;
+ const i=h.indexOf('<div class="player');if(i<0)return h;
+ const j=h.indexOf('<div class="head"',i);if(j<0)return h;
+ return h.slice(0,i)+g+h.slice(j);
+};
+/* v40b : contenu organique ouvert le 11/12 à 13h (heure de Lubumbashi), créatifs pub toujours dispo */
+const ORGA_OPEN=Date.parse('2026-12-11T11:00:00Z');
+const orgaTeaser=()=>`<div class="card" style="text-align:center;padding:34px 18px;background:radial-gradient(120% 140% at 0% 0%,#FF3B2F 0%,#EF0606 45%,#B80404 100%);color:#fff;border-color:transparent"><div class="lab" style="justify-content:center;color:rgba(255,255,255,.9)">Contenu organique</div><h2 style="font-size:26px;margin:10px 0 8px;color:#fff">Du lourd arrive 🔥</h2><p style="max-width:46ch;margin:0 auto 6px;font-size:15px;line-height:1.5;color:rgba(255,255,255,.92)">Carrousels, statuts WhatsApp et légendes prêtes à publier : ouverture le <b>vendredi 11 décembre à 13h</b>.</p><p style="max-width:46ch;margin:0 auto;font-size:14px;color:rgba(255,255,255,.85)">En attendant, tes créatifs pub sont déjà disponibles dans l’autre onglet.</p></div>`;
+const _studio40=V.studio;
+V.studio=()=>{if((S2.stab||'crea')==='orga'&&Date.now()<ORGA_OPEN&&!isLead())return head('Le Studio','Créatifs pub et contenu organique, prêts à publier.')+stTabs()+orgaTeaser();return _studio40()};
+/* v40c : écouter la leçon (voix du téléphone) */
+const _lessonV40b=lessonV;
+lessonV=function(){let h=_lessonV40b();const c=COURSES.find(x=>x.id===S2.course),l=c&&c.L[+S2.lesson];if(!l||!l.s||!('speechSynthesis' in window))return h;
+ const b=`<div style="margin:0 0 12px"><button class="btn red" data-act="lessonAudio">🔊 Écouter la leçon</button> <button class="btn ghost" data-act="lessonStop">⏸ Stop</button></div>`;
+ const q=h.indexOf('<div class="card" style="padding:0;overflow:hidden">');return q<0?h:h.slice(0,q)+b+h.slice(q)};
+Object.assign(XA,{
+ lessonAudio:()=>{const c=COURSES.find(x=>x.id===S2.course),l=c&&c.L[+S2.lesson];if(!l||!l.s)return;speechSynthesis.cancel();
+  const txt=l.t+'. '+l.s.map((st,j)=>'Étape '+(j+1)+'. '+st[0]+'. '+st[1]).join(' ');const u=new SpeechSynthesisUtterance(txt);u.lang='fr-FR';u.rate=.98;
+  const v=speechSynthesis.getVoices().find(v=>/^fr/i.test(v.lang));if(v)u.voice=v;speechSynthesis.speak(u);toast('Lecture en cours…')},
+ lessonStop:()=>{try{speechSynthesis.cancel()}catch(_){}}
+});
+
 const BILID=(RTID||ENQ)?null:(new URLSearchParams(location.search)).get('bilan');
 if(BILID){[...document.body.children].forEach(e=>{if(!/^(STYLE|SCRIPT|LINK|META|TITLE)$/.test(e.tagName))e.style.display='none'});const pd=document.createElement('div');pd.id='pubform';pd.style.cssText='min-height:100vh;background:#EFEEE8;color:#111;padding:24px max(16px,env(safe-area-inset-right)) 48px max(16px,env(safe-area-inset-left))';pd.innerHTML='<div style="max-width:640px;margin:0 auto"><p style="color:#666;text-align:center;padding:60px 0">Ouverture du bilan…</p></div>';document.body.appendChild(pd);document.body.style.background='#EFEEE8';
  const box=pd.firstChild,A={};
