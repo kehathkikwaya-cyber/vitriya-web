@@ -1001,7 +1001,7 @@ function bgView(p){bqOf(p);BGP=p.id;const g=bgSync(p),pl=bgPlan(p),nA=p.bq.filte
  <div class="filters" style="margin:8px 0 0">${qfOf().filter(f=>f.q.length).map(f=>`<button class="chip" data-act="bqF" data-k="${esc(f.n)}" style="border-color:var(--red)">📁 ${esc(f.n)}</button>`).join('')}${BGN.map(n=>`<button class="chip" data-act="bqF" data-k="${esc(n.l)}">${({energie:'Énergie',defenses:'Défenses',sommeil:'Sommeil',poids:'Poids',digestion:'Digestion',homme:'Homme',femme:'Femme',beaute:'Peau',glycemie:'Glycémie',bouche:'Bouche',cafe:'Café'})[n.id]||esc(n.l)}</button>`).join('')}</div>
  <div id="bqres">${bqResH(p)}</div>
  <div class="card" style="padding:14px;margin-top:12px"><div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap"><b>Bilan de ${first} · ${p.bq.length} question${p.bq.length>1?'s':''}</b>${st}</div>${list}
-  <div style="display:flex;gap:8px;margin-top:10px"><input id="bqown" placeholder="Ajouter ma propre question" style="flex:1;min-width:0"><button class="btn sm ghost" data-act="bqOwn">${ic('plus')}</button></div>
+  ${fixH(p)}<div style="display:flex;gap:8px;margin-top:10px"><input id="bqown" placeholder="Ajouter ma propre question" style="flex:1;min-width:0"><button class="btn sm ghost" data-act="bqOwn">${ic('plus')}</button></div>
   
   ${p.bq.length?`<div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:12px"><button class="btn red" data-bqsend="${p.id}">${ic('wa')}Envoyer le lien</button><button class="btn ghost" data-act="bqText" data-p="${p.id}">${ic('wa')}Envoyer en texte</button><button class="btn ghost" data-act="bqFill">${BFILL?'Terminer':'Je remplis moi-même'}</button></div><p class="note" style="margin:8px 0 0"><b>Lien</b> : ${first} répond en 2 minutes, les réponses arrivent ici. <b>Texte</b> : les questions partent dans le message WhatsApp, ${first} répond dans la discussion, puis tu notes ses réponses avec « Je remplis moi-même ».</p>`:''}</div>${sug}`;}
 function bqRe(p){const L=layer.querySelector('[role=dialog]');const st=L?L.scrollTop:0;pat2(p.id,'bilan');const L2=layer.querySelector('[role=dialog]');if(L2)L2.scrollTop=st;saveBiz()}
@@ -1997,7 +1997,7 @@ document.addEventListener('click',e=>{
  if(a==='docPrint'){const d=document.querySelector('.ov .doc');if(!d)return;let r=document.getElementById('printroot');if(r)r.remove();r=document.createElement('div');r.id='printroot';r.appendChild(d.cloneNode(true));document.body.appendChild(r);document.documentElement.classList.add('printing');const t0=document.title;if(CURDOC)document.title=docTitle(CURDOC.type,CURDOC.pn,CURDOC.ref);const done=()=>{document.title=t0;document.documentElement.classList.remove('printing');const x=document.getElementById('printroot');x&&x.remove();removeEventListener('afterprint',done)};addEventListener('afterprint',done);setTimeout(()=>{try{window.print()}catch(e){}},50);return}
  if(a==='bqFill'){BFILL=!BFILL;const p=PAT.find(x=>x.id===BGP);if(p)bqRe(p);return}
  if(a==='bqRefresh'){if(LIVE){bqPull();toast('Vérification des réponses…')}return}
- if(a==='bqOwn'){const p=PAT.find(x=>x.id===BGP);const el=document.getElementById('bqown');const t=el&&el.value.trim();if(!p||!t)return toast('Écris ta question.');bqOf(p).bq.push({id:'perso:'+Date.now(),t,o:null,need:'perso'});return bqRe(p)}
+ if(a==='bqOwn'){const p=PAT.find(x=>x.id===BGP);const el=document.getElementById('bqown');const t=el&&el.value.trim();if(!p||!t)return toast('Écris ta question.');const nq={id:'perso:'+Date.now(),t,o:null,need:'perso'};bqOf(p).bq.push(nq);bqRe(p);fixAsk(p,nq);return}
  if(a==='docSent'){close();return toast('Démo : le client reçoit un lien privé vers son document.')}
  if(a==='doLogin'&&LIVE){const e=document.getElementById('a1').value.trim(),pw=document.getElementById('a2').value,er=document.getElementById('aerr');er.textContent='Connexion…';rpc('vt_login',{p_email:e,p_pass:pw}).then(r=>{applyUser(r,r.token);toast('Bienvenue '+CUR.name.split(' ')[0]+' !')}).catch(x=>{er.textContent=x.message});return}
  if(a==='doLogin'){const e=document.getElementById('a1').value.trim(),pw=document.getElementById('a2').value;if(!e.includes('@')||pw.length<1){document.getElementById('aerr').textContent='E-mail ou mot de passe incorrect.';return}S2.authed=true;S.view=DEF.tribe[S.role];render();return toast('Bienvenue !')}
@@ -2592,6 +2592,18 @@ Object.assign(XA,{bqText:(t,d)=>{const p=PAT.find(x=>x.id==(d&&d.p));if(!p||!p.b
  const tel=String(p.tel||'').replace(/\D/g,'');
  if(!tel){try{navigator.clipboard.writeText(txt);toast('Pas de numéro : questions copiées, colle-les dans WhatsApp.')}catch(_){toast('Ajoute le numéro du patient.')}return}
  window.open(`https://wa.me/${tel}?text=${encodeURIComponent(txt)}`,'_blank');toast('Questions prêtes dans WhatsApp.')}});
+/* v48 : correction automatique des questions écrites par le membre (DeepSeek, fonction vt-fix) */
+let BQFIX=null;
+const fixNorm=x=>String(x||'').toLowerCase().replace(/[\s.,;:!?’'"«»-]+/g,'');
+function fixH(p){const f=BQFIX;if(!f||f.p!==p.id)return '';if(f.busy)return `<p class="note" style="margin:10px 0 0">✨ Vérification de l’orthographe…</p>`;
+ return `<div class="card" style="padding:12px;margin-top:10px;border-color:var(--red)"><div class="lab">✨ Version bien écrite</div><p style="margin:6px 0 10px;font-weight:600;color:var(--ink,#111);font-size:16px">${esc(f.fix)}</p><div style="display:flex;gap:8px;flex-wrap:wrap"><button class="btn sm red" data-act="fixUse">Utiliser cette version</button><button class="btn sm ghost" data-act="fixNo">Garder la mienne</button></div></div>`}
+function fixAsk(p,q){if(!LIVE){const fx=q.t.charAt(0).toUpperCase()+q.t.slice(1).replace(/\s*\??$/,' ?');if(fixNorm(fx)!==fixNorm(q.t)||fx!==q.t){BQFIX={p:p.id,id:q.id,fix:fx};bqRe(p)}return}
+ if(!TOKEN)return;BQFIX={p:p.id,id:q.id,busy:1};bqRe(p);
+ fetch(FNURL.replace('vt-coach','vt-fix'),{method:'POST',headers:{apikey:AKEY,Authorization:'Bearer '+AKEY,'Content-Type':'application/json'},body:JSON.stringify({token:TOKEN,t:q.t})})
+ .then(r=>r.json()).then(r=>{if(!BQFIX||BQFIX.id!==q.id)return;if(r&&r.fix&&r.fix.trim()!==q.t.trim())BQFIX={p:p.id,id:q.id,fix:r.fix.trim()};else BQFIX=null;const pp=PAT.find(x=>x.id===p.id);if(pp&&layer.querySelector('#bqown'))bqRe(pp)})
+ .catch(()=>{BQFIX=null;if(layer.querySelector('#bqown'))bqRe(p)})}
+Object.assign(XA,{fixUse:()=>{const f=BQFIX;if(!f)return;const p=PAT.find(x=>x.id===f.p);const q=p&&bqOf(p).bq.find(x=>x.id===f.id);if(q)q.t=f.fix;BQFIX=null;if(p){bqRe(p);toast('Question corrigée.')}},
+ fixNo:()=>{const f=BQFIX;BQFIX=null;const p=f&&PAT.find(x=>x.id===f.p);if(p)bqRe(p)}});
 const BILID=(RTID||ENQ)?null:(new URLSearchParams(location.search)).get('bilan');
 if(BILID){[...document.body.children].forEach(e=>{if(!/^(STYLE|SCRIPT|LINK|META|TITLE)$/.test(e.tagName))e.style.display='none'});const pd=document.createElement('div');pd.id='pubform';pd.style.cssText='min-height:100vh;background:#EFEEE8;color:#111;padding:24px max(16px,env(safe-area-inset-right)) 48px max(16px,env(safe-area-inset-left))';pd.innerHTML='<div style="max-width:640px;margin:0 auto"><p style="color:#666;text-align:center;padding:60px 0">Ouverture du bilan…</p></div>';document.body.appendChild(pd);document.body.style.background='#EFEEE8';
  const box=pd.firstChild,A={};
