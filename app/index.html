@@ -2404,7 +2404,7 @@ const _abo33=V.abo;V.abo=()=>{placesLoad();PLANS.pop();let h;try{h=_abo33()}fina
  h=h.replace(/<div class="note">Essai jusqu’au [^<]*<\/div>/,'<div class="note">'+(mp?'':'Ma Team et la Formation, offertes')+'</div>');
  h=h.replace(/>(Essai gratuit)</,'>'+(mp==='Formation'?'Pass Formation':mp?'Vitriya '+esc(mp):'Gratuit')+'<');
  PLANS.forEach(p=>{const left=placesLeft(p.k);if(left==null)return;
-  const tag=left>0?`<span class="pill p-warn">${left} place${left>1?'s':''} sur ${VT_CAP[p.k]}</span>`:'<span class="pill p-bad">Complet · sur recommandation</span>';
+  const tag=left>0?`<span class="pill p-warn">${left} place${left>1?'s':''} disponible${left>1?'s':''}</span>`:'<span class="pill p-bad">Complet · sur recommandation</span>';
   h=h.replace(new RegExp('(<b style="font-size:18px">'+p.k+'</b>)(<span class="pill p-bad">Conseillé</span>)?'),'$1<span style="display:flex;gap:6px;flex-wrap:wrap;justify-content:flex-end">$2'+tag+'</span>');
   if(left<=0)h=h.replace(`data-act="payStart" data-plan="${p.k}">Choisir ${p.k}`,`data-act="waitList" data-plan="${p.k}">Liste d’attente`);
  });
