@@ -1003,7 +1003,7 @@ function bgView(p){bqOf(p);BGP=p.id;const g=bgSync(p),pl=bgPlan(p),nA=p.bq.filte
  <div class="card" style="padding:14px;margin-top:12px"><div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap"><b>Bilan de ${first} · ${p.bq.length} question${p.bq.length>1?'s':''}</b>${st}</div>${list}
   <div style="display:flex;gap:8px;margin-top:10px"><input id="bqown" placeholder="Ajouter ma propre question" style="flex:1;min-width:0"><button class="btn sm ghost" data-act="bqOwn">${ic('plus')}</button></div>
   
-  ${p.bq.length?`<div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:12px"><button class="btn red" data-bqsend="${p.id}">${ic('wa')}Envoyer à ${first}</button><button class="btn ghost" data-act="bqFill">${BFILL?'Terminer':'Je remplis moi-même'}</button></div><p class="note" style="margin:8px 0 0">${first} reçoit un lien, répond en 2 minutes et clique sur « Envoyer mes réponses ». Les réponses arrivent ici.</p>`:''}</div>${sug}`;}
+  ${p.bq.length?`<div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:12px"><button class="btn red" data-bqsend="${p.id}">${ic('wa')}Envoyer le lien</button><button class="btn ghost" data-act="bqText" data-p="${p.id}">${ic('wa')}Envoyer en texte</button><button class="btn ghost" data-act="bqFill">${BFILL?'Terminer':'Je remplis moi-même'}</button></div><p class="note" style="margin:8px 0 0"><b>Lien</b> : ${first} répond en 2 minutes, les réponses arrivent ici. <b>Texte</b> : les questions partent dans le message WhatsApp, ${first} répond dans la discussion, puis tu notes ses réponses avec « Je remplis moi-même ».</p>`:''}</div>${sug}`;}
 function bqRe(p){const L=layer.querySelector('[role=dialog]');const st=L?L.scrollTop:0;pat2(p.id,'bilan');const L2=layer.querySelector('[role=dialog]');if(L2)L2.scrollTop=st;saveBiz()}
 function bqPull(){if(!LIVE||!TOKEN)return;const ids=PAT.filter(p=>p.bf&&p.bfs!=='recu').map(p=>p.bf);if(!ids.length)return;rpc('vt_form_status',{p_token:TOKEN,p_ids:ids}).then(r=>{let n=0;(r||[]).forEach(f=>{const p=PAT.find(x=>x.bf===f.id);if(p&&f.answers){p.ba=Object.assign(bqOf(p).ba,f.answers);p.bfs='recu';n++}});if(n){saveBiz();toast(n>1?n+' bilans reçus':'Bilan reçu');if(BGP!==null&&S2.ptab==='bilan'&&layer.querySelector('#bqs'))pat2(BGP,'bilan')}}).catch(()=>{})}
 setInterval(bqPull,45000);
@@ -2372,7 +2372,7 @@ const VT_PASS_ON=false; /* Pass Formation 1 $/mois : en pause, décision Kehath 
 const VT_CAP={Pro:10,Business:5};
 let VT_PLACES=null,DEMOPLAN=null;
 PLANS.length=0;PLANS.push(
- {k:'Starter',p:6.99,d:'Ton business en ligne, prêt à vendre chaque jour.',f:['Mon business complet : patients, bilans, prescriptions, factures, reçus','Studio : créatifs produits avec leur taux de réussite','3 carrousels + 3 posts par jour','Scripts de vente par objection + config WhatsApp Business','Coach Vi stratégique (notre playbook)','Jusqu’à 75 patients actifs']},
+ {k:'Starter',p:6.99,d:'Ton business en ligne, prêt à vendre chaque jour.',f:['Mon business complet : patients, bilans, prescriptions, factures, reçus','Studio : créatifs produits avec leur taux de réussite','3 carrousels + 3 posts par jour','Scripts de vente par objection + config WhatsApp Business','Coach Vi stratégique (notre playbook)','Jusqu’à 150 patients actifs']},
  {k:'Pro',p:14.99,d:'Pour closer plus et trouver des clients avec la pub.',hot:1,f:['Tout Starter, patients illimités','Coach Vi 15 questions / jour, méthodes de closing','Cours de closing','Modèles de relance Seinfeld, débloqués pas à pas','Banque de vidéos POV fun (1 à 3)','Vidéos pub IA','Option : accompagnement pub 3 mois (12 %)']},
  {k:'Business',p:29.99,d:'Pour devenir la référence et construire ta marque.',f:['Tout Pro','Cours personal branding + accompagnement (12 %)','Coach Vi structure tes idées, avec sources','Idées de contenu selon notre copywriting','Vidéos Story Loop (réservées Business)']}
 );
@@ -2394,8 +2394,8 @@ const _studio33=V.studio;V.studio=()=>hasPlan()?_studio33():lockScreen('Le Studi
 const _coach33=V.coach;V.coach=()=>hasPlan()?_coach33():lockScreen('Coaching IA','Coach Vi, ta routine et tes objectifs du mois.');
 /* bandeau d'annonce avant l'activation */
 const _comm33=V.comm;V.comm=()=>(LIVE&&!lockOn()&&!myPlan()&&!isLead()?`<div class="card" style="border:1px solid var(--red);margin-bottom:14px;display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap"><div><div class="lab">Dès demain 9h</div><div style="margin-top:4px">Mon business, le Studio et le Coaching passent en abonnement, dès 6,99 $ / mois. Ma Team et la Formation restent gratuites.</div></div><button class="btn sm red" data-act="pay">Voir les formules</button></div>`:'')+_comm33();
-/* limite Starter : 75 patients actifs */
-const _np33=newPat2;newPat2=function(){if(myPlan()==='Starter'&&PAT.length>=75)return ov(`<div style="text-align:center;padding:22px 4px"><h3 style="font-size:21px">75 patients actifs atteints</h3><p class="note" style="max-width:40ch;margin:8px auto 18px">La formule Starter suit jusqu’à 75 patients. Passe en Pro pour un nombre illimité.</p><div style="display:flex;gap:8px;justify-content:center;flex-wrap:wrap"><button class="btn red" data-act="pay">Passer en Pro</button><button class="btn ghost" data-x>Fermer</button></div></div>`,'modal small',true);return _np33.apply(this,arguments)};
+/* limite Starter : 150 patients actifs (Kehath 11/12) */
+const _np33=newPat2;newPat2=function(){if(myPlan()==='Starter'&&PAT.length>=150)return ov(`<div style="text-align:center;padding:22px 4px"><h3 style="font-size:21px">150 patients actifs atteints</h3><p class="note" style="max-width:40ch;margin:8px auto 18px">La formule Starter suit jusqu’à 150 patients. Passe en Pro pour un nombre illimité.</p><div style="display:flex;gap:8px;justify-content:center;flex-wrap:wrap"><button class="btn red" data-act="pay">Passer en Pro</button><button class="btn ghost" data-x>Fermer</button></div></div>`,'modal small',true);return _np33.apply(this,arguments)};
 /* écran Mon compte */
 PLANS.push(PASS);
 const _abo33=V.abo;V.abo=()=>{placesLoad();PLANS.pop();let h;try{h=_abo33()}finally{PLANS.push(PASS)}
@@ -2584,6 +2584,14 @@ XA.payPdf=async(t)=>{const p=PAYPDF,el=layer.querySelector('.doc');if(!p||!el)re
   else{const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download=name;document.body.appendChild(a);a.click();setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove()},2000);toast('PDF téléchargé : '+name)}
  }catch(e){toast(e.message||'PDF impossible sur ce navigateur.')}finally{t.disabled=false;t.textContent=lab}};
 
+/* v47 : bilan envoyé en texte (questions dans le message WhatsApp) */
+Object.assign(XA,{bqText:(t,d)=>{const p=PAT.find(x=>x.id==(d&&d.p));if(!p||!p.bq||!p.bq.length)return toast('Ajoute d’abord des questions.');const first=(p.n||'').split(' ')[0];
+ const L=p.bq.map((q,i)=>`${i+1}. ${q.t}${q.o&&q.o.length?`\n   (${q.o.join(' / ')})`:''}`).join('\n\n');
+ const txt=`Bonjour ${first}, pour bien te conseiller, réponds à ces quelques questions. Tu peux répondre avec le numéro de chaque question :\n\n${L}\n\nMerci, ${BR.owner||''}`;
+ if(!LIVE){toast('Démo : questions envoyées en texte à '+first+'.');return}
+ const tel=String(p.tel||'').replace(/\D/g,'');
+ if(!tel){try{navigator.clipboard.writeText(txt);toast('Pas de numéro : questions copiées, colle-les dans WhatsApp.')}catch(_){toast('Ajoute le numéro du patient.')}return}
+ window.open(`https://wa.me/${tel}?text=${encodeURIComponent(txt)}`,'_blank');toast('Questions prêtes dans WhatsApp.')}});
 const BILID=(RTID||ENQ)?null:(new URLSearchParams(location.search)).get('bilan');
 if(BILID){[...document.body.children].forEach(e=>{if(!/^(STYLE|SCRIPT|LINK|META|TITLE)$/.test(e.tagName))e.style.display='none'});const pd=document.createElement('div');pd.id='pubform';pd.style.cssText='min-height:100vh;background:#EFEEE8;color:#111;padding:24px max(16px,env(safe-area-inset-right)) 48px max(16px,env(safe-area-inset-left))';pd.innerHTML='<div style="max-width:640px;margin:0 auto"><p style="color:#666;text-align:center;padding:60px 0">Ouverture du bilan…</p></div>';document.body.appendChild(pd);document.body.style.background='#EFEEE8';
  const box=pd.firstChild,A={};
