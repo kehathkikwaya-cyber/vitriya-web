@@ -2714,6 +2714,8 @@ addEventListener('online',()=>{const c=offGet();if(c&&c.dirty){LASTSAVE='';liveS
 function offBoot(){const c=offGet();if(c&&c.tok===TOKEN&&c.u){_applyUser54({user:c.u,data:c.d},TOKEN);LASTSAVE=c.dirty?'':offSnap();offBar(true);return true}return false}
 /* v55 : places (Kehath 11 déc) : Starter 10, Pro 5, Business 2 (ensuite sur recommandation), Tribe Go sans limite */
 VT_CAP.Starter=10;VT_CAP.Pro=5;VT_CAP.Business=2;
+/* v58 : Mon business se débloque dès 2,99 $ (Tribe Go) */
+const _lock58=lockScreen;lockScreen=function(name,what){const h=_lock58(name,what);return name==='Mon business'?h.replace('se débloque dès 6,99 $ / mois','se débloque dès 2,99 $ / mois avec Tribe Go'):h};
 const BILID=(RTID||ENQ)?null:(new URLSearchParams(location.search)).get('bilan');
 if(BILID){[...document.body.children].forEach(e=>{if(!/^(STYLE|SCRIPT|LINK|META|TITLE)$/.test(e.tagName))e.style.display='none'});const pd=document.createElement('div');pd.id='pubform';pd.style.cssText='min-height:100vh;background:#EFEEE8;color:#111;padding:24px max(16px,env(safe-area-inset-right)) 48px max(16px,env(safe-area-inset-left))';pd.innerHTML='<div style="max-width:640px;margin:0 auto"><p style="color:#666;text-align:center;padding:60px 0">Ouverture du bilan…</p></div>';document.body.appendChild(pd);document.body.style.background='#EFEEE8';
  const box=pd.firstChild,A={};
