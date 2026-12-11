@@ -1,0 +1,333 @@
+<!doctype html>
+<html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Saveur Service · VC Studio</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300..800;1,9..144,300..700&family=DM+Sans:wght@400;500;600;700&display=swap">
+<style>
+:root{--esp:#2B1A12;--esp2:#3A2419;--rouge:#A23A2C;--creme:#F5EBDD;--creme2:#EADBC6;--basilic:#4F6B3A;--ink:#2B1A12;--mut:#8C7362;color-scheme:light}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--creme);color:var(--ink);font-family:"DM Sans",system-ui,sans-serif;-webkit-font-smoothing:antialiased}
+img{max-width:100%;display:block}
+.serif{font-family:Fraunces,Georgia,serif}
+.wrap{max-width:1180px;margin:0 auto;padding-left:max(18px,env(safe-area-inset-left,0px));padding-right:max(18px,env(safe-area-inset-right,0px))}
+.eyebrow{font-size:.7rem;font-weight:700;letter-spacing:.22em;text-transform:uppercase;color:var(--rouge)}
+h2{font-family:Fraunces,Georgia,serif;font-weight:500;font-size:clamp(2rem,5.4vw,3.6rem);line-height:1;letter-spacing:-.02em;margin:.25em 0 .35em;text-wrap:balance}
+h2 em{color:var(--rouge);font-weight:400}
+.lead{font-size:clamp(1rem,2vw,1.15rem);line-height:1.6;color:#5d4637;max-width:58ch}
+section{padding-block:clamp(56px,9vw,110px)}
+.grain{position:relative;isolation:isolate}
+.grain::before{content:"";position:absolute;inset:0;z-index:-1;opacity:.35;mix-blend-mode:multiply;pointer-events:none;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .35 0 0 0 0 .25 0 0 0 0 .18 0 0 0 .22 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E")}
+/* top bar */
+.top{position:sticky;top:env(safe-area-inset-top,0px);z-index:20;background:rgba(43,26,18,.92);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);color:var(--creme)}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);background:var(--esp);z-index:21}
+.top .wrap{display:flex;justify-content:space-between;align-items:center;gap:12px;padding-block:12px}
+.top a{color:var(--creme);text-decoration:none;font-size:.82rem;font-weight:600;opacity:.85}
+.top nav{min-width:0;display:flex;gap:4px;overflow-x:auto;scrollbar-width:none}.top nav a{padding:7px 11px;border-radius:99px;white-space:nowrap}.top nav a:hover{background:rgba(245,235,221,.1)}
+.vc{font-weight:700;font-size:.85rem;letter-spacing:.02em}.vc i{font-style:normal;color:#EF0606}
+/* hero */
+.hero{background:var(--esp);color:var(--creme);overflow:hidden;padding-block:0}
+.hero .meta{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px 24px;padding-block:28px 0;font-size:.72rem;letter-spacing:.14em;text-transform:uppercase}
+@media(min-width:760px){.hero .meta{grid-template-columns:repeat(4,minmax(0,1fr))}}
+.hero .meta b{display:block;color:#d9b9a0;font-weight:600;margin-bottom:4px}.hero .meta span{opacity:.92;letter-spacing:.04em;text-transform:none;font-size:.86rem}
+.hero h1{font-family:Fraunces,Georgia,serif;font-weight:400;font-size:clamp(3rem,11vw,8.6rem);line-height:.9;letter-spacing:-.035em;margin:44px 0 18px}
+.hero h1 em{font-style:italic;color:#E6B49A}
+.hero .sub{font-size:1.05rem;opacity:.85;max-width:52ch;line-height:1.6;margin:0 0 36px}
+.mood{display:grid;gap:12px;margin-top:28px;grid-template-columns:1fr 1fr}.mood img{width:100%;height:100%;object-fit:cover;border-radius:20px;aspect-ratio:4/5}.mood img:first-child{grid-column:1/-1}
+@media(min-width:760px){.mood{grid-template-columns:1.3fr 1fr 1fr;grid-template-rows:repeat(2,minmax(0,1fr))}.mood img:first-child{grid-column:auto;grid-row:1/3}.mood img{aspect-ratio:4/5}.mood img:first-child{aspect-ratio:auto}}
+.onimg{display:grid;gap:12px;margin-top:12px;grid-template-columns:1fr}@media(min-width:760px){.onimg{grid-template-columns:1fr 1fr}}
+.oi{position:relative;border-radius:24px;overflow:hidden;aspect-ratio:16/10;display:grid;place-items:center}.oi>img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}.oi::after{content:"";position:absolute;inset:0;background:radial-gradient(closest-side,rgba(0,0,0,.35),rgba(0,0,0,.1))}.oi>*:not(img){position:relative;z-index:1}.oi small{position:absolute;left:18px;bottom:14px;z-index:1;font-size:.66rem;letter-spacing:.16em;text-transform:uppercase;color:#fff;opacity:.85}
+.heroimg{position:relative;border-radius:28px 28px 0 0;overflow:hidden;background:var(--creme)}
+.heroimg img{width:100%;aspect-ratio:16/8.2;object-fit:cover}
+.heroimg .seal{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);filter:drop-shadow(0 20px 40px rgba(0,0,0,.55))}
+.heroimg::after{content:"";position:absolute;inset:0;background:radial-gradient(closest-side,rgba(20,10,6,.35),transparent 80%);pointer-events:none}.heroimg .seal{z-index:1}
+/* logo panels */
+.logos{display:grid;gap:12px;grid-template-columns:1fr}
+@media(min-width:760px){.logos{grid-template-columns:1.3fr 1fr 1fr}}
+.lp{border-radius:24px;min-height:260px;display:grid;place-items:center;padding:28px;position:relative;overflow:hidden}
+.lp small{position:absolute;left:20px;bottom:16px;font-size:.68rem;letter-spacing:.16em;text-transform:uppercase;opacity:.7}
+.lp.big{min-height:340px}
+.cons{display:grid;gap:12px;margin-top:12px;grid-template-columns:repeat(auto-fit,minmax(220px,1fr))}
+.cons div{background:#fff8ef;border:1px solid var(--creme2);border-radius:20px;padding:18px;font-size:.9rem;line-height:1.5;color:#5d4637}.cons b{display:block;color:var(--ink);font-family:Fraunces,serif;font-weight:600;font-size:1.1rem;margin-bottom:4px}
+/* palette */
+.pal{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin-top:28px}
+@media(min-width:760px){.pal{grid-template-columns:2fr 1.4fr 1fr 1fr}}
+.sw{border-radius:22px;min-height:200px;padding:18px;display:flex;flex-direction:column;justify-content:flex-end;font-size:.8rem}
+.sw b{font-family:Fraunces,serif;font-weight:500;font-size:1.3rem;display:block;margin-bottom:6px}
+.sw span{opacity:.8;letter-spacing:.06em}
+/* type */
+.types{display:grid;gap:12px;margin-top:28px;grid-template-columns:1fr}
+@media(min-width:760px){.types{grid-template-columns:1.4fr 1fr}}
+.tc{background:#fff8ef;border:1px solid var(--creme2);border-radius:24px;padding:28px;min-width:0}
+.tc .Aa{font-size:clamp(4.5rem,12vw,8rem);line-height:.9;margin:8px 0 12px}
+.tc p{color:#5d4637;line-height:1.55;margin:0}
+.scale{margin-top:18px;border-top:1px solid var(--creme2)}
+.scale div{display:flex;justify-content:space-between;align-items:baseline;gap:12px;padding:12px 0;border-bottom:1px solid var(--creme2)}
+.scale small{color:var(--mut);font-size:.72rem;letter-spacing:.1em;text-transform:uppercase;white-space:nowrap}
+/* pattern */
+.pattern{border-radius:28px;min-height:260px;margin-top:12px;background-color:var(--rouge)}
+/* applications */
+.apps{display:grid;gap:12px;margin-top:28px;grid-template-columns:1fr}
+@media(min-width:760px){.apps{grid-template-columns:repeat(3,minmax(0,1fr))}}
+.app{border-radius:26px;min-height:340px;position:relative;overflow:hidden;display:grid;place-items:center;padding:28px 24px 56px}
+.app>small{position:absolute;left:20px;bottom:16px;font-size:.68rem;letter-spacing:.16em;text-transform:uppercase}
+.box{width:78%;aspect-ratio:1.25;background:linear-gradient(160deg,#d3ae86,#b98d63);border-radius:10px;box-shadow:0 30px 50px rgba(43,26,18,.35),inset 0 -10px 0 rgba(0,0,0,.08);display:grid;place-items:center;position:relative}
+.box::before{content:"";position:absolute;left:0;right:0;top:22%;height:2px;background:rgba(43,26,18,.15)}
+.ribbon{position:absolute;top:0;bottom:0;left:50%;width:14px;transform:translateX(-50%);background:var(--rouge)}
+.sticker{width:42%;aspect-ratio:1;border-radius:50%;background:var(--esp);display:grid;place-items:center;position:relative;z-index:1;box-shadow:0 6px 14px rgba(0,0,0,.25)}
+.menu{width:74%;aspect-ratio:.7;background:var(--creme);border-radius:6px;box-shadow:0 30px 50px rgba(0,0,0,.35);padding:9% 9%;display:flex;flex-direction:column;gap:8px;transform:rotate(-3deg)}
+.menu .it{display:flex;justify-content:space-between;border-bottom:1px dotted #c7ad94;padding:6px 0;font-size:.74rem;color:#5d4637}.menu .it b{font-family:Fraunces,serif;font-size:.95rem;color:var(--ink);font-weight:600}
+.wa{width:82%;background:#efe7dc;border-radius:22px;padding:14px;box-shadow:0 30px 50px rgba(0,0,0,.25)}
+.bub{background:#fff;border-radius:16px 16px 16px 4px;padding:10px 12px;font-size:.8rem;line-height:1.45;margin-top:8px;color:#2b2b2b}.bub.me{background:#dcf5c8;border-radius:16px 16px 4px 16px;margin-left:18%}
+.bub small{display:block;color:#8a8a8a;font-size:.64rem;margin-top:3px}
+/* IG board (gestion) */
+.board{background:var(--esp);color:var(--creme);border-radius:32px;padding:clamp(20px,4vw,40px);margin-top:28px}
+.bmeta{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;font-size:.72rem;letter-spacing:.06em;text-transform:uppercase}
+.bmeta div b{display:block;font-weight:600;opacity:1}.bmeta div span{opacity:.65;text-transform:none;letter-spacing:.02em;font-size:.82rem}
+.bmeta .l{display:flex;gap:clamp(16px,3vw,40px);flex-wrap:wrap}
+.igwrap{display:grid;grid-template-columns:minmax(0,1fr);gap:36px;margin-top:34px;align-items:start}
+@media(min-width:980px){.igwrap{grid-template-columns:minmax(0,500px) minmax(0,1fr)}}
+.ig{width:100%;max-width:500px;margin:0 auto}
+.ig .hd{display:flex;justify-content:space-between;align-items:center;font-weight:600;font-size:1.05rem;margin-bottom:18px}
+.ig .pr{display:flex;align-items:center;gap:22px}
+.ig .av{width:96px;height:96px;border-radius:50%;padding:3px;background:conic-gradient(from 200deg,#E6B49A,var(--rouge),#E6B49A);flex:none}
+.ig .av div{width:100%;height:100%;border-radius:50%;background:var(--rouge);display:grid;place-items:center;border:3px solid var(--esp)}
+.ig .stats{flex:1;display:grid;grid-template-columns:repeat(3,1fr);text-align:center}.ig .stats b{display:block;font-size:1.15rem}.ig .stats span{font-size:.75rem;opacity:.75}
+.ig .bio{margin:16px 0 14px;font-size:.92rem;line-height:1.5}.ig .bio b{font-weight:700;letter-spacing:.04em}.ig .bio a{color:#9fc2ff;text-decoration:none}
+.ig .btns{display:grid;grid-template-columns:1fr 1fr 44px;gap:8px}.ig .btns span{background:#4a2e21;border-radius:10px;padding:10px;text-align:center;font-size:.86rem;font-weight:600}
+.hl{display:flex;gap:14px;overflow-x:auto;padding:18px 0 14px;scrollbar-width:none}
+.hl div{flex:none;text-align:center;font-size:.68rem;letter-spacing:.1em;text-transform:uppercase}
+.hl i{display:block;width:64px;height:64px;border-radius:50%;border:2px solid #6b4a39;margin:0 auto 6px;background-size:cover;background-position:center;position:relative}
+.hl i.t{display:grid;place-items:center;font-style:normal;font-family:Fraunces,serif;font-size:1.3rem}
+.igtabs{display:flex;justify-content:space-around;background:var(--creme);color:var(--esp);border-radius:10px 10px 0 0;padding:10px 0}
+.igtabs span{opacity:.4;display:grid}.igtabs span.on{opacity:1}
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:2px;background:var(--esp)}
+.p{aspect-ratio:4/5;position:relative;overflow:hidden;background:#3a2419}
+.p img{width:100%;height:100%;object-fit:cover}
+.p .ov{position:absolute;inset:0;padding:9%;display:flex;flex-direction:column}
+.p .tl{font-family:Fraunces,serif;line-height:1;letter-spacing:-.01em}
+.p .mini{font-size:clamp(.42rem,1.3vw,.55rem);letter-spacing:.16em;text-transform:uppercase}
+.p .tag{display:flex;justify-content:space-between;font-size:clamp(.38rem,1.1vw,.5rem);letter-spacing:.14em;text-transform:uppercase;opacity:.85}
+.fz-l{font-size:clamp(.95rem,3.2vw,1.45rem)}.fz-m{font-size:clamp(.75rem,2.4vw,1.1rem)}
+.side h3{font-family:Fraunces,serif;font-weight:500;font-size:1.6rem;margin:0 0 6px}
+.side p{color:#d9c3b2;line-height:1.55;margin:0 0 18px;font-size:.95rem}
+.mother{position:relative;border-radius:18px;overflow:hidden;background:var(--creme)}
+.mother img{width:100%;aspect-ratio:1040/535;object-fit:cover}
+.fr{position:absolute;border:1.5px dashed #fff;border-radius:6px;box-shadow:0 0 0 999px rgba(43,26,18,0)}
+.fr span{position:absolute;top:-1px;left:-1px;background:var(--rouge);color:#fff;font-size:.68rem;font-weight:700;padding:3px 7px;border-radius:6px 0 6px 0}
+.week{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:6px;margin-top:22px}
+.week div{background:#3a2419;border-radius:14px;padding:10px 8px;min-height:112px;font-size:.72rem;line-height:1.35;color:#e9d6c6}
+.week b{display:block;font-family:Fraunces,serif;font-weight:600;color:#E6B49A;font-size:.9rem;margin-bottom:6px}
+@media(max-width:620px){.week{grid-template-columns:repeat(2,minmax(0,1fr))}.week div{min-height:auto}}
+.flow{display:grid;gap:8px;margin-top:22px}
+.flow div{display:grid;grid-template-columns:34px minmax(0,1fr);gap:12px;align-items:center;background:#3a2419;border-radius:14px;padding:12px;font-size:.88rem;color:#efdfd2}
+.flow i{width:34px;height:34px;border-radius:50%;background:var(--rouge);display:grid;place-items:center;font-style:normal;font-weight:700;font-size:.8rem;color:#fff}
+.kp{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-top:22px}
+.kp div{border:1px solid #5a3b2c;border-radius:16px;padding:14px}.kp b{display:block;font-family:Fraunces,serif;font-size:clamp(1.05rem,3.4vw,1.5rem);overflow-wrap:anywhere;font-weight:500;color:#fff}.kp span{font-size:.74rem;color:#cdb5a3}
+.pill{display:inline-block;border:1px solid #6b4a39;border-radius:99px;padding:5px 11px;font-size:.72rem;margin:0 6px 6px 0;color:#e9d6c6}
+.foot{background:var(--esp);color:var(--creme);padding-block:40px calc(40px + env(safe-area-inset-bottom,0px))}
+.foot .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;align-items:center;font-size:.85rem;opacity:.9}
+.back{position:fixed;z-index:30;left:max(12px,env(safe-area-inset-left,0px));bottom:calc(16px + env(safe-area-inset-bottom,0px));background:rgba(43,26,18,.9);color:var(--creme);text-decoration:none;font-weight:600;font-size:13px;padding:11px 15px;border-radius:99px;box-shadow:0 8px 22px rgba(0,0,0,.25);backdrop-filter:blur(10px)}
+@media(prefers-reduced-motion:no-preference){.rv{opacity:0;transform:translateY(18px);transition:opacity .8s cubic-bezier(.2,.8,.2,1),transform .8s cubic-bezier(.2,.8,.2,1)}.rv.in{opacity:1;transform:none}}
+</style></head><body>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+ <defs>
+  <!-- Icône : la planche ronde, sa poignée, la feuille de basilic -->
+  <symbol id="ico" viewBox="0 0 150 84">
+   <path d="M50 6h86a12 12 0 0 1 12 12v48a12 12 0 0 1-12 12H50a12 12 0 0 1-12-12V52H15a10 10 0 0 1 0-20h23V18A12 12 0 0 1 50 6z" fill="currentColor"/>
+   <circle cx="14" cy="42" r="3.6" fill="var(--hole,#2B1A12)"/>
+   <path d="M66 28c7-12 21-13 27-11c-4 8-15 15-27 11z" fill="var(--leaf,#4F6B3A)"/>
+   <path d="M66 28c9-4 18-8 27-11" stroke="var(--vein,#F5EBDD)" stroke-width="1" fill="none" opacity=".55"/>
+   <text x="95" y="66" text-anchor="middle" font-family="Fraunces,Georgia,serif" font-style="italic" font-weight="500" font-size="50" fill="var(--s,#2B1A12)">S</text>
+  </symbol>
+  <symbol id="plaque" viewBox="0 0 300 120">
+   <path d="M86 6h196a12 12 0 0 1 12 12v84a12 12 0 0 1-12 12H86a12 12 0 0 1-12-12V74H18a14 14 0 0 1 0-28h56V18A12 12 0 0 1 86 6z" fill="currentColor"/>
+   <circle cx="18" cy="60" r="5" fill="var(--hole,#2B1A12)"/>
+   <path d="M100 40c6-11 19-12 24-10c-4 7-13 13-24 10z" fill="var(--leaf,#4F6B3A)"/>
+   <text x="186" y="66" text-anchor="middle" font-family="Fraunces,Georgia,serif" font-style="italic" font-weight="500" font-size="44" fill="var(--s,#2B1A12)">Saveur</text>
+   <text x="186" y="92" text-anchor="middle" font-family="DM Sans,sans-serif" font-weight="600" font-size="12.5" letter-spacing="7" fill="var(--s,#2B1A12)">SERVICE</text>
+  </symbol>
+ </defs>
+</svg>
+
+<div class="top"><div class="wrap">
+ <div class="vc">VC<i>.</i> Studio · Saveur Service</div>
+ <nav><a href="#ambiance">Ambiance</a><a href="#identite">Identité</a><a href="#couleurs">Couleurs</a><a href="#applications">Applications</a><a href="#gestion">Gestion</a></nav>
+</div></div>
+
+<header class="hero grain">
+ <div class="wrap">
+  <div class="meta">
+   <div><b>Projet</b><span>Identité + page Instagram</span></div>
+   <div><b>Pour</b><span>Charcuterie artisanale, Goma</span></div>
+   <div><b>Services</b><span>Logo, couleurs, contenus, gestion</span></div>
+   <div><b>Style</b><span>Gourmand, chaleureux, premium</span></div>
+  </div>
+  <h1>Saveur<br><em>Service.</em></h1>
+  <p class="sub">Une proposition de VC Studio. Tout part d'une seule image : votre plateau. On en tire le logo, les couleurs, la typographie et chaque publication de la page.</p>
+  <div class="heroimg" style="background:#1a0f0a"><img src="plateau.jpg" alt="Plateau de charcuterie et fromages Saveur Service">
+   <svg class="seal" viewBox="0 0 300 120" style="width:clamp(200px,34vw,380px);color:#EADBC6;--hole:#2B1A12;--leaf:#4F6B3A;--s:#2B1A12"><use href="#plaque"/></svg></div>
+ </div>
+</header>
+
+
+<section id="ambiance" class="grain" style="background:var(--esp);color:var(--creme);padding-top:0"><div class="wrap">
+ <div class="eyebrow rv" style="color:#E6B49A;padding-top:clamp(40px,6vw,70px)">00 · L'ambiance</div>
+ <h2 class="rv" style="color:var(--creme)">Bois sombre, lumière de bougie, <em style="color:#E6B49A">un verre de vin.</em></h2>
+ <p class="lead rv" style="color:#d9c3b2">Le moodboard de la marque : des photos chaudes et profondes, prises de près, comme dans une cave. C'est cette ambiance qui donne envie de commander un plateau pour la soirée.</p>
+ <div class="mood"><img class="rv" src="mere.jpg" alt="Plateau, image mère"><img class="rv" src="cave.jpg" alt="Cave de maturation"><img class="rv" src="vin-hd.jpg" alt="Vin rouge et fromage"><img class="rv" src="couteau.jpg" alt="Saucisson tranché à la main"><img class="rv" src="jambon-hd.jpg" alt="Jambon cru"></div>
+</div></section>
+
+<section id="identite" class="grain"><div class="wrap">
+ <div class="eyebrow rv">01 · Le logo</div>
+ <h2 class="rv">Une planche, une feuille, <em>une signature.</em></h2>
+ <p class="lead rv">Le logo prend la forme de la planche à poignée sur laquelle on sert le plateau. Le nom est posé dessus, en italique, comme une signature à la main, avec une feuille de basilic pour la fraîcheur.</p>
+ <div class="logos" style="margin-top:30px">
+  <div class="lp big rv" style="background:var(--esp);color:var(--creme)">
+   <div style="display:flex;flex-direction:column;align-items:center;gap:16px;width:100%">
+    <svg viewBox="0 0 300 120" style="width:min(340px,90%);color:#EADBC6;--hole:#2B1A12;--s:#2B1A12"><use href="#plaque"/></svg>
+    <div style="font-size:.7rem;letter-spacing:.24em;opacity:.7;text-transform:uppercase">Charcuterie artisanale · Goma</div>
+   </div><small>Logo principal</small></div>
+  <div class="lp rv" style="background:var(--rouge);color:var(--creme)">
+   <svg viewBox="0 0 300 120" style="width:min(260px,88%);color:#F5EBDD;--hole:#A23A2C;--s:#A23A2C"><use href="#plaque"/></svg><small>Sur rouge jambon</small></div>
+  <div class="lp rv" style="background:var(--creme2);color:var(--esp)">
+   <svg viewBox="0 0 150 84" style="width:120px;color:#2B1A12;--hole:#EADBC6;--s:#F5EBDD"><use href="#ico"/></svg>
+   <small>Icône seule · petits formats</small></div>
+ </div>
+ <div class="onimg">
+  <div class="oi rv"><img src="cave-l.jpg" alt=""><svg viewBox="0 0 300 120" style="width:min(360px,70%);color:#EADBC6;--hole:#2B1A12;--s:#2B1A12;filter:drop-shadow(0 18px 30px rgba(0,0,0,.5))"><use href="#plaque"/></svg><small>Logo sur l'image · la cave</small></div>
+  <div class="oi rv"><img src="couteau-l.jpg" alt=""><div style="text-align:center;color:#F5EBDD"><svg viewBox="0 0 150 84" style="width:110px;margin:0 auto 12px;color:#A23A2C;--hole:#2B1A12;--s:#F5EBDD"><use href="#ico"/></svg><div class="serif" style="font-style:italic;font-size:clamp(2.2rem,5vw,3.2rem);line-height:.9">Saveur</div><div style="letter-spacing:.5em;font-size:.75rem;margin-top:8px;font-weight:600">SERVICE</div></div><small>Logo sur l'image · la découpe</small></div>
+ </div>
+ <div class="cons">
+  <div class="rv"><b>Pourquoi plus chaleureux</b>Des bruns torréfiés et un rouge jambon au lieu du noir et du bleu nuit. On a envie de goûter, pas seulement d'admirer.</div>
+  <div class="rv"><b>Lisible partout</b>L'icône tient seule sur un autocollant, une boîte ou une photo de profil, même toute petite.</div>
+  <div class="rv"><b>Une règle</b>Le logo garde toujours de l'espace autour de lui. Jamais posé sur une photo chargée sans son disque.</div>
+ </div>
+</div></section>
+
+<section id="couleurs" style="background:#fff8ef" class="grain"><div class="wrap">
+ <div class="eyebrow rv">02 · Couleurs et typographie</div>
+ <h2 class="rv">Quatre couleurs <em>prises dans le plateau.</em></h2>
+ <div class="pal">
+  <div class="sw rv" style="background:var(--esp);color:var(--creme)"><b>Brun torréfié</b><span>#2B1A12 · fonds, textes</span></div>
+  <div class="sw rv" style="background:var(--rouge);color:var(--creme)"><b>Rouge jambon</b><span>#A23A2C · couleur signature</span></div>
+  <div class="sw rv" style="background:var(--creme);color:var(--esp);border:1px solid var(--creme2)"><b>Crème beurre</b><span>#F5EBDD · respiration</span></div>
+  <div class="sw rv" style="background:var(--basilic);color:var(--creme)"><b>Vert basilic</b><span>#4F6B3A · accent frais</span></div>
+ </div>
+ <div class="types">
+  <div class="tc rv"><div class="eyebrow">Titres · Fraunces</div><div class="Aa serif" style="font-style:italic;font-weight:500">Aa</div><p>Une serif douce et gourmande, avec un italique qui rappelle l'écriture à la main. Pour les titres, les noms de plateaux et les phrases fortes.</p>
+   <div class="scale"><div><span class="serif" style="font-size:1.8rem;font-style:italic">Le plateau du vendredi</span><small>Titre</small></div><div><span class="serif" style="font-size:1.2rem">Tranché le matin, livré le soir</span><small>Sous-titre</small></div></div></div>
+  <div class="tc rv"><div class="eyebrow">Textes · DM Sans</div><div class="Aa" style="font-weight:600;letter-spacing:-.04em">Aa</div><p>Simple et très lisible sur téléphone, pour les prix, les infos de livraison et les légendes.</p>
+   <div class="scale"><div><span style="font-weight:700;letter-spacing:.3em;font-size:.8rem">LIVRAISON À DOMICILE</span><small>Étiquette</small></div><div><span style="font-size:.95rem">Commandez sur WhatsApp, on s'occupe du reste.</span><small>Texte</small></div></div></div>
+ </div>
+ <div class="pattern rv" id="pat" role="img" aria-label="Motif de marque"></div>
+</div></section>
+
+<section id="applications" class="grain"><div class="wrap">
+ <div class="eyebrow rv">03 · Applications</div>
+ <h2 class="rv">La marque, <em>dans la main du client.</em></h2>
+ <div class="apps">
+  <div class="app rv" style="background:var(--creme2)"><div class="box"><div class="ribbon"></div><div class="sticker"><svg viewBox="0 0 150 84" style="width:66%;color:#A23A2C;--hole:#2B1A12;--s:#F5EBDD"><use href="#ico"/></svg></div></div><small style="color:var(--esp)">Boîte de livraison + autocollant</small></div>
+  <div class="app rv" style="background:var(--rouge)"><div class="menu">
+   <div style="text-align:center"><svg viewBox="0 0 150 84" style="width:44px;margin:0 auto;color:#A23A2C;--hole:#F5EBDD;--s:#F5EBDD"><use href="#ico"/></svg><div class="serif" style="font-style:italic;font-size:1.3rem;margin-top:4px">La carte</div></div>
+   <div class="it"><span><b>Plateau Découverte</b><br>pour 2 personnes</span></div>
+   <div class="it"><span><b>Plateau Famille</b><br>pour 4 à 6 personnes</span></div>
+   <div class="it"><span><b>Plateau Fête</b><br>dot, mariage, anniversaire</span></div>
+   <div class="it" style="border:0"><span><b>À la coupe</b><br>jambon, saucisson, fromages</span></div>
+  </div><small style="color:var(--creme)">Carte des plateaux</small></div>
+  <div class="app rv" style="background:var(--basilic)"><div class="wa">
+   <div style="display:flex;align-items:center;gap:8px;font-weight:700;font-size:.85rem;color:#2b2b2b"><svg viewBox="0 0 150 84" style="width:30px;color:#A23A2C;--hole:#efe7dc;--s:#F5EBDD"><use href="#ico"/></svg>Saveur Service</div>
+   <div class="bub me">Bonjour, je veux un plateau pour samedi 🙏<small>10:02</small></div>
+   <div class="bub">Avec plaisir ! Pour combien de personnes ? Voici nos 3 plateaux 👇<small>10:03</small></div>
+   <div class="bub">✅ Commande confirmée. Livraison samedi à 17 h. Bonne soirée !<small>10:09</small></div>
+  </div><small style="color:var(--creme)">Commande sur WhatsApp</small></div>
+ </div>
+</div></section>
+
+<section id="gestion" style="padding-top:0"><div class="wrap">
+ <div class="eyebrow rv">04 · Modèle de gestion de la page</div>
+ <h2 class="rv">Une image mère, <em>neuf publications.</em></h2>
+ <p class="lead rv">Voici la page Instagram telle qu'on la gère : chaque publication est découpée dans la même image, puis habillée aux couleurs de la marque. La page reste belle, reconnaissable et facile à produire chaque semaine.</p>
+
+ <div class="board grain rv">
+  <div class="bmeta"><div class="l">
+   <div><b>Projet</b><span>Instagram + Facebook</span></div><div><b>Pour</b><span>Saveur Service, Goma</span></div><div><b>Services</b><span>Identité, contenus, gestion</span></div><div><b>Style</b><span>Gourmand et chaleureux</span></div></div>
+   <svg viewBox="0 0 150 84" style="width:52px;color:#A23A2C;--hole:#2B1A12;--s:#F5EBDD"><use href="#ico"/></svg></div>
+
+  <div class="igwrap">
+   <div class="ig">
+    <div class="hd"><span>‹</span><span>saveurservice.goma</span><span>⋯</span></div>
+    <div class="pr"><div class="av"><div><svg viewBox="0 0 150 84" style="width:72%;color:#F5EBDD;--hole:#A23A2C;--s:#A23A2C"><use href="#ico"/></svg></div></div>
+     <div class="stats"><div><b>3</b><span>posts / sem.</span></div><div><b>7</b><span>stories / sem.</span></div><div><b>1</b><span>action</span></div></div></div>
+    <div class="bio"><b>SAVEUR SERVICE</b><br>Charcuterie artisanale à Goma<br>Plateaux pour vos soirées et vos fêtes<br>Livraison à domicile ↓<br><a>wa.me/243960395980</a></div>
+    <div class="btns"><span>Suivre</span><span>Commander</span><span>+</span></div>
+    <div class="hl">
+     <div><i style="background-image:url(plateau-carre.jpg)"></i>Plateaux</div>
+     <div><i class="t" style="background:var(--rouge);font-style:italic">La</i>Carte</div>
+     <div><i style="background-image:url(jambon.jpg)"></i>À la coupe</div>
+     <div><i class="t" style="background:var(--basilic);font-style:italic">S</i>Livraison</div>
+     <div><i style="background-image:url(camembert.jpg)"></i>Avis</div>
+    </div>
+    <div class="igtabs"><span class="on"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18"/><path d="M3 9h18M3 15h18M9 3v18M15 3v18"/></svg></span><span><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="4"/><path d="M10 9l5 3-5 3z"/></svg></span><span><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="4"/><circle cx="12" cy="10" r="3"/><path d="M7 18c1-3 9-3 10 0"/></svg></span></div>
+    <div class="grid">
+     <div class="p"><img src="jambon.jpg" alt=""><div class="ov" style="color:#fff;background:linear-gradient(180deg,rgba(43,26,18,.55),transparent 45%)"><div class="tag"><span>Saveur Service</span><span>01</span></div><div class="tl fz-l" style="margin-top:8%;font-style:italic">Tranché<br>le matin.</div></div></div>
+     <div class="p" style="background:var(--creme)"><div class="ov" style="color:var(--esp);justify-content:space-between"><div class="tag"><span>Le rituel</span><span>02</span></div><div class="tl fz-m">Un plateau,<br><em style="color:var(--rouge)">et la soirée<br>commence.</em></div><svg viewBox="0 0 150 84" style="width:30%;color:#A23A2C;--hole:#F5EBDD;--s:#F5EBDD"><use href="#ico"/></svg></div></div>
+     <div class="p"><img src="fromage.jpg" alt=""><div class="ov" style="justify-content:flex-end;color:#fff;background:linear-gradient(0deg,rgba(43,26,18,.7),transparent 50%)"><div class="mini">Le duo du vendredi</div><div class="tl fz-m" style="font-style:italic;margin-top:4px">Un vin rouge,<br>un fromage affiné.</div></div></div>
+     <div class="p" style="background:var(--rouge)"><div class="ov" style="color:var(--creme);justify-content:center;align-items:center;text-align:center"><svg viewBox="0 0 150 84" style="width:52%;color:#F5EBDD;--hole:#A23A2C;--s:#A23A2C"><use href="#ico"/></svg><div class="tl fz-m" style="font-style:italic;margin-top:8%">Saveur</div><div class="mini" style="letter-spacing:.4em;margin-top:3%">Service</div></div></div>
+     <div class="p" style="background:var(--creme)"><img src="plateau-carre.jpg" alt="" style="height:66%;object-fit:cover"><div class="ov" style="top:auto;height:34%;padding:7% 9%;color:var(--esp);justify-content:center"><div class="mini" style="color:var(--rouge)">Plateau Famille</div><div class="tl fz-m" style="margin-top:3%">4 à 6 personnes</div><div class="mini" style="margin-top:5%">Commander sur WhatsApp →</div></div></div>
+     <div class="p" style="background:var(--basilic)"><div class="ov" style="color:var(--creme);justify-content:space-between"><div class="tag"><span>Goma</span><span>06</span></div><div class="tl fz-l" style="font-style:italic">Livré<br>chez vous.</div><div class="mini">Livraison à domicile · tous les jours</div></div></div>
+     <div class="p"><img src="tomates.jpg" alt=""><div class="ov" style="color:#fff;background:linear-gradient(180deg,rgba(20,10,6,.75),transparent 45%)"><div class="tl fz-m" style="font-style:italic">Olives, raisins,<br>le temps de partager.</div></div></div>
+     <div class="p" style="background:var(--esp)"><div class="ov" style="color:var(--creme);justify-content:space-between;text-align:center;align-items:center"><div class="mini" style="color:#E6B49A">Question du jour</div><div class="tl fz-l">Fromage<br><em style="color:#E6B49A;font-size:.7em">ou</em><br>charcuterie ?</div><div class="mini">Répondez en commentaire</div></div></div>
+     <div class="p"><img src="salami.jpg" alt=""><div class="ov" style="justify-content:flex-end;color:#fff;background:linear-gradient(0deg,rgba(162,58,44,.85),transparent 55%)"><div class="tl fz-m" style="font-style:italic">Fait à Goma,<br>à la main.</div></div></div>
+    </div>
+   </div>
+
+   <div class="side">
+    <h3>1 image → 9 publications</h3>
+    <p>On découpe l'image mère en cadrages serrés : jambon, saucisson, fromages, olives. Chaque cadrage devient une publication. Entre les photos, des cartes typographiques aux couleurs de la marque.</p>
+    <div class="mother" style="max-width:440px"><img src="mere.jpg" alt="Image mère, avec les cadrages des publications" style="aspect-ratio:4/5">
+     <div class="fr" style="left:30.3%;top:21.4%;width:41%;height:41%"><span>01</span></div>
+     <div class="fr" style="left:5.3%;top:42.8%;width:39.2%;height:39.2%"><span>09</span></div>
+     <div class="fr" style="left:41.9%;top:41.4%;width:29.4%;height:29.2%"><span>05</span></div>
+     <div class="fr" style="left:66%;top:33.5%;width:33%;height:32.8%"><span>07</span></div>
+    </div>
+
+    <div class="week">
+     <div><b>Lun</b>Le produit en gros plan</div>
+     <div><b>Mar</b>Coulisses : la découpe</div>
+     <div><b>Mer</b>Le plateau de la semaine</div>
+     <div><b>Jeu</b>Question ou sondage</div>
+     <div><b>Ven</b>Offre du week-end</div>
+     <div><b>Sam</b>Livraisons en story</div>
+     <div><b>Dim</b>Une idée de soirée</div>
+    </div>
+
+    <div style="margin-top:22px"><span class="pill">Le produit</span><span class="pill">Les moments : soirées, dot, mariages</span><span class="pill">Les coulisses</span><span class="pill">La communauté</span></div>
+
+    <div class="flow">
+     <div><i>1</i>Une publication ou une story donne envie</div>
+     <div><i>2</i>Le client écrit « Je veux un plateau » sur WhatsApp</div>
+     <div><i>3</i>Réponse rapide avec la carte et les photos</div>
+     <div><i>4</i>Paiement Mobile Money, livraison à domicile</div>
+     <div><i>5</i>Photo du client et avis, repartagés en story</div>
+    </div>
+
+    <div class="kp"><div><b>Messages</b><span>reçus chaque semaine</span></div><div><b>Commandes</b><span>confirmées</span></div><div><b>Panier</b><span>moyen par commande</span></div></div>
+   </div>
+  </div>
+ </div>
+</div></section>
+
+<footer class="foot"><div class="wrap"><div class="vc" style="font-size:1rem">VC<i>.</i> Studio · par Vitriya Consulting</div><div>Proposition d'identité pour Saveur Service · Goma</div></div></footer>
+<a class="back" href="../index.html">&larr; Studio</a>
+
+<script>
+// motif : icône répétée sur le rouge
+(function(){const s=`<svg xmlns='http://www.w3.org/2000/svg' width='180' height='150' viewBox='0 0 180 150'><g fill='%23F5EBDD' opacity='.9'><path transform='translate(20 20) scale(.6)' d='M50 6h86a12 12 0 0 1 12 12v48a12 12 0 0 1-12 12H50a12 12 0 0 1-12-12V52H15a10 10 0 0 1 0-20h23V18A12 12 0 0 1 50 6z'/><path transform='translate(110 95) rotate(180 25 25) scale(.42)' d='M50 6h86a12 12 0 0 1 12 12v48a12 12 0 0 1-12 12H50a12 12 0 0 1-12-12V52H15a10 10 0 0 1 0-20h23V18A12 12 0 0 1 50 6z'/></g><g fill='%234F6B3A'><path transform='translate(20 20) scale(.6)' d='M66 28c7-12 21-13 27-11c-4 8-15 15-27 11z'/></g></svg>`;
+document.getElementById('pat').style.backgroundImage=`url("data:image/svg+xml,${s.replace(/#/g,'%23')}")`;})();
+// apparition au défilement
+(function(){const els=document.querySelectorAll('.rv');if(!('IntersectionObserver' in window)){els.forEach(e=>e.classList.add('in'));return}
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{threshold:.12});els.forEach(e=>io.observe(e));})();
+</script>
+</body></html>

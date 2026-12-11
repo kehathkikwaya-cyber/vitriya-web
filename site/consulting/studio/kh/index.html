@@ -1,0 +1,285 @@
+<!doctype html>
+<html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Maison Kehavie · VC Studio</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800&display=swap">
+<style>
+:root{--foret:#1A3C30;--foret2:#10281f;--sauge:#95B5A6;--sauge2:#DCE8E2;--blanc:#fff;--ink:#14231d;--mut:#5c7068;color-scheme:light}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:#F4F7F5;color:var(--ink);font-family:Outfit,system-ui,sans-serif;-webkit-font-smoothing:antialiased}
+img{max-width:100%;display:block}
+.wrap{max-width:1180px;margin:0 auto;padding-left:max(18px,env(safe-area-inset-left,0px));padding-right:max(18px,env(safe-area-inset-right,0px))}
+.eyebrow{font-size:.7rem;font-weight:600;letter-spacing:.22em;text-transform:uppercase;color:var(--foret)}
+h2{font-weight:700;font-size:clamp(2rem,5.4vw,3.6rem);line-height:1;letter-spacing:-.04em;margin:.3em 0 .35em;text-wrap:balance}
+h2 em{font-style:normal;font-weight:300;color:var(--sauge)}
+.lead{font-size:clamp(1rem,2vw,1.14rem);line-height:1.6;color:#4b5f57;max-width:58ch;font-weight:400}
+section{padding-block:clamp(56px,9vw,110px)}
+.dot{color:var(--sauge)}
+/* top */
+.top{position:sticky;top:env(safe-area-inset-top,0px);z-index:20;background:rgba(26,60,48,.93);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);color:#fff}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);background:var(--foret);z-index:21}
+.top .wrap{display:flex;justify-content:space-between;align-items:center;gap:12px;padding-block:12px}
+.top a{color:#fff;text-decoration:none;font-size:.84rem;font-weight:500;opacity:.85}
+.top nav{min-width:0;display:flex;gap:4px;overflow-x:auto;scrollbar-width:none}.top nav a{padding:7px 11px;border-radius:99px;white-space:nowrap}.top nav a:hover{background:rgba(255,255,255,.1)}
+.vc{font-weight:700;font-size:.85rem;white-space:nowrap}.vc i{font-style:normal;color:#EF0606}
+/* hero */
+.hero{background:var(--foret);color:#fff;padding-block:0;overflow:hidden;background-image:radial-gradient(60% 50% at 85% 10%,rgba(149,181,166,.28),transparent 70%)}
+.hero .meta{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px 24px;padding-block:28px 0;font-size:.7rem;letter-spacing:.14em;text-transform:uppercase}
+@media(min-width:760px){.hero .meta{grid-template-columns:repeat(4,minmax(0,1fr))}}
+.hero .meta b{display:block;color:var(--sauge);font-weight:600;margin-bottom:4px}.hero .meta span{opacity:.92;letter-spacing:.02em;text-transform:none;font-size:.9rem}
+.hero h1{font-weight:700;font-size:clamp(3.2rem,11vw,8.6rem);line-height:.92;letter-spacing:-.06em;margin:44px 0 18px}
+.hero h1 em{font-style:normal;font-weight:300;color:var(--sauge)}
+.hero .sub{font-size:1.06rem;opacity:.88;max-width:52ch;line-height:1.6;margin:0 0 36px;font-weight:300}
+.heroimg{position:relative;border-radius:32px 32px 0 0;overflow:hidden;display:grid;place-items:center;aspect-ratio:16/8.2}
+.heroimg>img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.heroimg::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(16,40,31,.82),rgba(16,40,31,.25) 60%,rgba(16,40,31,.1))}
+.heroimg .in{position:absolute;z-index:1;left:clamp(20px,5vw,60px);bottom:clamp(20px,5vw,56px);right:20px;color:#fff}
+.heroimg .in img{width:clamp(180px,30vw,380px)}
+.heroimg .in p{margin:12px 0 0;font-size:clamp(1rem,2.4vw,1.6rem);font-weight:300;line-height:1.2;max-width:22ch}.heroimg .in p b{font-weight:700}
+@media(max-width:600px){.heroimg{aspect-ratio:4/5}.heroimg>img{object-position:62% 50%}.heroimg::after{background:linear-gradient(0deg,rgba(16,40,31,.9),rgba(16,40,31,.1) 65%)}}
+/* mood */
+.mood{display:grid;gap:12px;margin-top:28px;grid-template-columns:1fr 1fr}.mood img{width:100%;height:100%;object-fit:cover;border-radius:22px;aspect-ratio:4/5}.mood img:first-child{grid-column:1/-1}
+@media(min-width:760px){.mood{grid-template-columns:1.3fr 1fr 1fr;grid-template-rows:repeat(2,minmax(0,1fr))}.mood img:first-child{grid-column:auto;grid-row:1/3;aspect-ratio:auto}}
+/* logos */
+.logos{display:grid;gap:12px;grid-template-columns:1fr;margin-top:30px}
+@media(min-width:760px){.logos{grid-template-columns:1.3fr 1fr 1fr}}
+.lp{border-radius:24px;min-height:260px;display:grid;place-items:center;padding:28px;position:relative;overflow:hidden}
+.lp small,.oi small,.app>small{position:absolute;left:20px;bottom:16px;font-size:.66rem;letter-spacing:.16em;text-transform:uppercase;opacity:.8;z-index:1}
+.lp.big{min-height:340px}
+.onimg{display:grid;gap:12px;margin-top:12px;grid-template-columns:1fr}@media(min-width:760px){.onimg{grid-template-columns:1fr 1fr}}
+.oi{position:relative;border-radius:24px;overflow:hidden;aspect-ratio:16/10;display:grid;place-items:center}.oi>img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}.oi>*:not(img):not(small){position:relative;z-index:1}
+.cons{display:grid;gap:12px;margin-top:12px;grid-template-columns:repeat(auto-fit,minmax(220px,1fr))}
+.cons div{background:#fff;border:1px solid #dfe8e3;border-radius:20px;padding:20px;font-size:.92rem;line-height:1.5;color:#4b5f57}.cons b{display:block;color:var(--foret);font-weight:700;font-size:1.08rem;margin-bottom:4px;letter-spacing:-.01em}
+/* palette */
+.pal{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-top:28px}
+@media(min-width:760px){.pal{grid-template-columns:2.2fr 1.2fr 1fr}}
+.sw{border-radius:22px;min-height:220px;padding:18px;display:flex;flex-direction:column;justify-content:flex-end;font-size:.8rem;min-width:0}
+.sw b{font-weight:700;font-size:1.35rem;display:block;margin-bottom:6px;letter-spacing:-.02em}.sw span{opacity:.8}
+@media(max-width:600px){.pal{grid-template-columns:1fr 1fr}.pal .sw:first-child{grid-column:1/-1}}
+.types{display:grid;gap:12px;margin-top:12px;grid-template-columns:1fr}
+@media(min-width:760px){.types{grid-template-columns:1.4fr 1fr}}
+.tc{background:#fff;border:1px solid #dfe8e3;border-radius:24px;padding:28px;min-width:0}
+.tc .Aa{font-size:clamp(4.5rem,12vw,8rem);line-height:.9;margin:8px 0 14px;letter-spacing:-.06em;color:var(--foret);font-weight:700}
+.tc p{color:#4b5f57;line-height:1.55;margin:0}
+.scale{margin-top:18px;border-top:1px solid #dfe8e3}
+.scale div{display:flex;justify-content:space-between;align-items:baseline;gap:12px;padding:12px 0;border-bottom:1px solid #dfe8e3}
+.scale small{color:var(--mut);font-size:.72rem;letter-spacing:.1em;text-transform:uppercase;white-space:nowrap}
+/* charte */
+.pages{display:flex;gap:12px;overflow-x:auto;scroll-snap-type:x mandatory;padding:4px 0 10px;margin-top:28px;scrollbar-width:thin;align-items:flex-start}
+.pages button{flex:0 0 auto;scroll-snap-align:start;border:0;border-radius:16px;overflow:hidden;padding:0;background:var(--foret);cursor:zoom-in;box-shadow:0 14px 30px rgba(16,40,31,.16)}
+.pages img{height:clamp(180px,34vw,300px);width:auto;max-width:none}
+.lb{position:fixed;inset:0;z-index:50;background:rgba(8,20,15,.94);display:grid;place-items:center;padding:16px}
+.lb img{max-width:min(1400px,100%);max-height:80vh;border-radius:12px}
+.lb .c{position:absolute;top:calc(14px + env(safe-area-inset-top,0px));right:16px}
+.lb .nv{position:absolute;bottom:calc(18px + env(safe-area-inset-bottom,0px));left:0;right:0;display:flex;justify-content:center;gap:10px}
+.lb button,.lb span{font:600 .85rem Outfit,sans-serif;background:rgba(255,255,255,.12);color:#fff;border:1px solid rgba(255,255,255,.25);border-radius:99px;padding:9px 16px;cursor:pointer}
+/* applications */
+.apps{display:grid;gap:12px;margin-top:28px;grid-template-columns:1fr}
+@media(min-width:760px){.apps{grid-template-columns:repeat(3,minmax(0,1fr))}}
+.app{border-radius:26px;min-height:500px;position:relative;overflow:hidden;display:grid;place-items:center;padding:34px 24px 60px}
+.phone{width:min(230px,70%);aspect-ratio:9/16;border-radius:34px;padding:8px;background:#0b1612;box-shadow:0 34px 60px rgba(0,0,0,.3),inset 0 0 0 1.5px #2c3c36}
+.phone img{width:100%;height:100%;object-fit:cover;border-radius:27px}
+.card{width:min(300px,84%);border-radius:14px;overflow:hidden;box-shadow:0 34px 60px rgba(0,0,0,.28);transform:rotate(-2.5deg)}
+.wa{width:min(320px,88%);background:#ECE5DD;border-radius:22px;padding:14px;box-shadow:0 30px 50px rgba(0,0,0,.25)}
+.wa .h{display:flex;align-items:center;gap:8px;font-weight:600;font-size:.86rem;color:#1b1b1b}.wa .h img{width:30px;border-radius:50%}
+.bub{background:#fff;border-radius:16px 16px 16px 4px;padding:10px 12px;font-size:.8rem;line-height:1.45;margin-top:8px;color:#2b2b2b}.bub.me{background:#D9FDD3;border-radius:16px 16px 4px 16px;margin-left:18%}
+.bub small{display:block;color:#8a8a8a;font-size:.64rem;margin-top:3px}
+/* board */
+.board{background:var(--foret);color:#fff;border-radius:32px;padding:clamp(20px,4vw,40px);margin-top:28px;background-image:radial-gradient(60% 50% at 10% 0%,rgba(149,181,166,.25),transparent 70%)}
+.bmeta{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;font-size:.7rem;letter-spacing:.08em;text-transform:uppercase}
+.bmeta div b{display:block;font-weight:600;color:var(--sauge)}.bmeta div span{opacity:.8;text-transform:none;letter-spacing:.01em;font-size:.86rem}
+.bmeta .l{display:flex;gap:clamp(16px,3vw,40px);flex-wrap:wrap}
+.igwrap{display:grid;grid-template-columns:minmax(0,1fr);gap:36px;margin-top:34px;align-items:start}
+@media(min-width:980px){.igwrap{grid-template-columns:minmax(0,500px) minmax(0,1fr)}}
+.ig{width:100%;max-width:500px;margin:0 auto}
+.ig .hd{display:flex;justify-content:space-between;align-items:center;font-weight:600;font-size:1.04rem;margin-bottom:18px}
+.ig .pr{display:flex;align-items:center;gap:22px}
+.ig .av{width:96px;height:96px;border-radius:50%;padding:3px;background:conic-gradient(from 200deg,var(--sauge),#fff,var(--sauge));flex:none}
+.ig .av img{width:100%;height:100%;border-radius:50%;border:3px solid var(--foret)}
+.ig .stats{flex:1;display:grid;grid-template-columns:repeat(3,1fr);text-align:center}.ig .stats b{display:block;font-size:1.15rem}.ig .stats span{font-size:.76rem;opacity:.78}
+.ig .bio{margin:16px 0 14px;font-size:.93rem;line-height:1.5}.ig .bio b{font-weight:700}.ig .bio a{color:#cfe3da}
+.ig .btns{display:grid;grid-template-columns:1fr 1fr 44px;gap:8px}.ig .btns span{background:rgba(255,255,255,.1);border-radius:10px;padding:10px;text-align:center;font-size:.86rem;font-weight:600}
+.hl{display:flex;gap:14px;overflow-x:auto;padding:18px 0 14px;scrollbar-width:none}
+.hl div{flex:none;text-align:center;font-size:.68rem;letter-spacing:.06em}
+.hl i{display:grid;place-items:center;width:64px;height:64px;border-radius:50%;border:2px solid var(--sauge);margin:0 auto 6px;background-size:cover;background-position:center;font-style:normal;font-weight:700}
+.igtabs{display:flex;justify-content:space-around;background:#fff;color:var(--foret);border-radius:10px 10px 0 0;padding:10px 0}.igtabs span{opacity:.4;display:grid}.igtabs span.on{opacity:1}
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:2px;background:var(--foret)}
+.grid img{width:100%;aspect-ratio:4/5;object-fit:cover}
+.side h3{font-weight:700;font-size:1.6rem;margin:0 0 6px;letter-spacing:-.03em}
+.side p{color:#d3e2db;line-height:1.6;margin:0 0 18px;font-size:.96rem;font-weight:300}
+.tmpl{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;max-width:460px}
+.tmpl img{border-radius:10px;aspect-ratio:4/5;object-fit:cover;width:100%}
+.tmpl div{font-size:.7rem;opacity:.75;margin-top:4px;text-align:center}
+.week{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:6px;margin-top:22px}
+.week div{background:rgba(255,255,255,.07);border-radius:14px;padding:10px 8px;min-height:112px;font-size:.74rem;line-height:1.35;color:#e3eee9}
+.week b{display:block;font-weight:700;color:var(--sauge);font-size:.92rem;margin-bottom:6px}
+@media(max-width:620px){.week{grid-template-columns:repeat(2,minmax(0,1fr))}.week div{min-height:auto}}
+.flow{display:grid;gap:8px;margin-top:22px}
+.flow div{display:grid;grid-template-columns:34px minmax(0,1fr);gap:12px;align-items:center;background:rgba(255,255,255,.07);border-radius:14px;padding:12px;font-size:.9rem;color:#eef5f2}
+.flow i{width:34px;height:34px;border-radius:50%;background:var(--sauge);color:var(--foret);display:grid;place-items:center;font-style:normal;font-weight:700;font-size:.82rem}
+.kp{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-top:22px}
+.kp div{border:1px solid rgba(149,181,166,.4);border-radius:16px;padding:14px;min-width:0}.kp b{display:block;font-size:clamp(1.05rem,3.4vw,1.45rem);font-weight:700;color:#fff;letter-spacing:-.02em;overflow-wrap:anywhere}.kp span{font-size:.76rem;color:#c6d8d0}
+.pill{display:inline-block;border:1px solid rgba(149,181,166,.5);border-radius:99px;padding:5px 11px;font-size:.74rem;margin:0 6px 6px 0;color:#e3eee9}
+.foot{background:var(--foret);color:#fff;padding-block:40px calc(40px + env(safe-area-inset-bottom,0px))}
+.foot .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;align-items:center;font-size:.86rem;opacity:.9}
+.back{position:fixed;z-index:30;left:max(12px,env(safe-area-inset-left,0px));bottom:calc(16px + env(safe-area-inset-bottom,0px));background:rgba(26,60,48,.93);color:#fff;text-decoration:none;font-weight:600;font-size:13px;padding:11px 15px;border-radius:99px;box-shadow:0 8px 22px rgba(0,0,0,.25);backdrop-filter:blur(10px)}
+@media(prefers-reduced-motion:no-preference){.rv{opacity:0;transform:translateY(18px);transition:opacity .8s cubic-bezier(.2,.8,.2,1),transform .8s cubic-bezier(.2,.8,.2,1)}.rv.in{opacity:1;transform:none}}
+</style></head><body>
+
+<div class="top"><div class="wrap">
+ <div class="vc">VC<i>.</i> Studio · Maison Kehavie</div>
+ <nav><a href="#ambiance">Ambiance</a><a href="#identite">Identité</a><a href="#couleurs">Couleurs</a><a href="#charte">Brandbook</a><a href="#applications">Applications</a><a href="#gestion">Gestion</a></nav>
+</div></div>
+
+<header class="hero">
+ <div class="wrap">
+  <div class="meta">
+   <div><b>Maison</b><span>Marque propre d'ARK</span></div>
+   <div><b>Métier</b><span>Santé masculine, prévention, consultation</span></div>
+   <div><b>Services</b><span>Identité, contenus, gestion, suivi</span></div>
+   <div><b>Ton</b><span>Le grand frère, discret et respectueux</span></div>
+  </div>
+  <h1>kehavie<span class="dot">.</span><br><em>c'est ton tour.</em></h1>
+  <p class="sub">Notre propre maison. Tout le monde compte sur lui : sa femme, ses enfants, son travail. Maison Kehavie lui rappelle de prendre soin de lui, avec une consultation et un suivi sur WhatsApp. Ici, toute la marque et la manière dont on gère ses pages.</p>
+  <div class="heroimg"><img src="m-verre-l.jpg" alt="Un homme assis le soir, un verre à la main">
+   <div class="in"><img src="logo-blanc.png" alt="Maison Kehavie"><p>Tout le monde compte sur toi. <b>Aujourd'hui, c'est ton tour.</b></p></div></div>
+ </div>
+</header>
+
+<section id="ambiance" style="background:var(--foret);color:#fff;padding-top:0"><div class="wrap">
+ <div class="eyebrow rv" style="color:var(--sauge);padding-top:clamp(40px,6vw,70px)">00 · L'ambiance</div>
+ <h2 class="rv">La vraie vie du soir, <em>et le rituel du matin.</em></h2>
+ <p class="lead rv" style="color:#d3e2db">Deux mondes dans le moodboard. Les scènes de couple, chaudes et intimes, qui parlent de ce que les hommes vivent sans le dire. Et le rituel du matin, clair et calme, sur fond de sauge. Jamais vulgaire, jamais de promesse de guérison.</p>
+ <div class="mood"><img class="rv" src="m-verre.jpg" alt="Un homme pensif le soir"><img class="rv" src="m-message.jpg" alt="Une femme lit un message"><img class="rv" src="m-sauge.jpg" alt="Le rituel sur fond sauge"><img class="rv" src="m-nuit.jpg" alt="Un homme fatigué la nuit"><img class="rv" src="m-rituel.jpg" alt="Le rituel du matin"></div>
+</div></section>
+
+<section id="identite"><div class="wrap">
+ <div class="eyebrow rv">01 · Le logo</div>
+ <h2 class="rv">Un nom simple, <em>un point qui rassure.</em></h2>
+ <p class="lead rv">Un mot en minuscules, rond et solide, qui parle comme un ami et pas comme un laboratoire. Le point sauge à la fin dit : « c'est réglé, on s'en occupe ». Seul, le k. devient l'icône de la marque.</p>
+ <div class="logos">
+  <div class="lp big rv" style="background:var(--foret)"><img src="logo-blanc.png" alt="Maison Kehavie" style="width:min(400px,86%)"><small style="color:#fff">Logo principal</small></div>
+  <div class="lp rv" style="background:var(--sauge)"><img src="logo-foret.png" alt="" style="width:min(300px,88%)"><small style="color:var(--foret)">Sur sauge</small></div>
+  <div class="lp rv" style="background:#fff;border:1px solid #dfe8e3"><img src="icone-k.png" alt="" style="width:150px"><small style="color:var(--foret)">Icône · photo de profil</small></div>
+ </div>
+ <div class="onimg">
+  <div class="oi rv"><img src="m-message-l.jpg" alt=""><div style="position:absolute;inset:0;background:linear-gradient(0deg,rgba(16,40,31,.85),rgba(16,40,31,.2) 70%)"></div><div style="position:absolute;left:clamp(18px,4vw,36px);bottom:clamp(40px,6vw,56px);right:18px;color:#fff"><img src="icone-k.png" alt="" style="width:64px;margin-bottom:12px"><div style="font-size:clamp(1.3rem,3vw,2rem);font-weight:300;line-height:1.1">Le message qu'elle<br><b style="font-weight:700">n'ose pas t'envoyer.</b></div></div><small style="color:#fff">Icône sur l'image · la nuit</small></div>
+  <div class="oi rv"><img src="m-sauge-l.jpg" alt=""><div style="position:absolute;inset:0;background:linear-gradient(90deg,rgba(220,232,226,.9),rgba(220,232,226,.15) 62%)"></div><div style="position:absolute;left:clamp(18px,4vw,36px);top:50%;transform:translateY(-50%);color:var(--foret)"><img src="logo-foret.png" alt="" style="width:clamp(150px,22vw,240px)"><div style="margin-top:10px;font-size:.9rem;font-weight:500">Le rituel du matin.</div></div><small style="color:var(--foret)">Logo sur l'image · le rituel</small></div>
+ </div>
+ <div class="cons">
+  <div class="rv"><b>Toujours en minuscules</b>« kehavie. » ne crie jamais. C'est la voix d'un grand frère, pas d'une publicité.</div>
+  <div class="rv"><b>Le point sauge</b>Il ne change jamais de couleur. C'est la signature, même sur une photo.</div>
+  <div class="rv"><b>Jamais « patron », jamais « guérir »</b>On parle de prévention, de consultation et de suivi. Pas de promesse.</div>
+ </div>
+</div></section>
+
+<section id="couleurs" style="background:#fff"><div class="wrap">
+ <div class="eyebrow rv">02 · Couleurs et typographie</div>
+ <h2 class="rv">Trois couleurs, <em>une seule police.</em></h2>
+ <div class="pal">
+  <div class="sw rv" style="background:var(--foret);color:#fff"><b>Forêt</b><span>#1A3C30 · 55 % · fonds, textes, logo</span></div>
+  <div class="sw rv" style="background:var(--sauge);color:var(--foret)"><b>Sauge</b><span>#95B5A6 · 30 % · accents, le point</span></div>
+  <div class="sw rv" style="background:#fff;color:var(--foret);border:1px solid #dfe8e3"><b>Blanc</b><span>#FFFFFF · 15 % · respiration</span></div>
+ </div>
+ <div class="types">
+  <div class="tc rv"><div class="eyebrow">Toute la marque · Outfit</div><div class="Aa">Aa<span class="dot">.</span></div><p>Une seule famille, en plusieurs graisses. Le gras pour ce qui compte, le léger pour la voix douce. C'est ce contraste qui fait la marque.</p>
+   <div class="scale"><div><span style="font-size:1.7rem;font-weight:700;letter-spacing:-.04em">tout le monde compte sur toi.</span><small>Titre</small></div><div><span style="font-size:1.3rem;font-weight:300;color:var(--sauge)">aujourd'hui, c'est ton tour.</span><small>Réponse</small></div></div></div>
+  <div class="tc rv" style="background:var(--foret);border:0;color:#fff"><div class="eyebrow" style="color:var(--sauge)">La règle du contraste</div>
+   <div style="font-size:clamp(2rem,5vw,3rem);line-height:1;letter-spacing:-.05em;margin:16px 0 18px"><b>tu tiens</b><br><span style="font-weight:300;color:var(--sauge)">combien de temps ?</span></div>
+   <p style="color:#d3e2db">Chaque titre a deux voix : la question directe en gras, la suite en léger. On la reconnaît dans le fil d'actualité sans voir le nom.</p></div>
+ </div>
+</div></section>
+
+<section id="charte" style="background:var(--sauge2)"><div class="wrap">
+ <div class="eyebrow rv">03 · Le brandbook</div>
+ <h2 class="rv">Quatorze pages <em>pour ne jamais improviser.</em></h2>
+ <p class="lead rv">Concept, cible, ton de voix, logo et variantes, couleurs, typographie, grille de post, posts et stories, objets de marque. Touchez une page pour l'agrandir.</p>
+ <div class="pages rv"><button data-lb="kh" data-i="1"><img loading="lazy" src="01.jpg" alt="Page 1"></button><button data-lb="kh" data-i="2"><img loading="lazy" src="02.jpg" alt="Page 2"></button><button data-lb="kh" data-i="3"><img loading="lazy" src="03.jpg" alt="Page 3"></button><button data-lb="kh" data-i="4"><img loading="lazy" src="04.jpg" alt="Page 4"></button><button data-lb="kh" data-i="5"><img loading="lazy" src="05.jpg" alt="Page 5"></button><button data-lb="kh" data-i="6"><img loading="lazy" src="06.jpg" alt="Page 6"></button><button data-lb="kh" data-i="7"><img loading="lazy" src="07.jpg" alt="Page 7"></button><button data-lb="kh" data-i="8"><img loading="lazy" src="08.jpg" alt="Page 8"></button><button data-lb="kh" data-i="9"><img loading="lazy" src="09.jpg" alt="Page 9"></button><button data-lb="kh" data-i="10"><img loading="lazy" src="10.jpg" alt="Page 10"></button><button data-lb="kh" data-i="11"><img loading="lazy" src="11.jpg" alt="Page 11"></button><button data-lb="kh" data-i="12"><img loading="lazy" src="12.jpg" alt="Page 12"></button><button data-lb="kh" data-i="13"><img loading="lazy" src="13.jpg" alt="Page 13"></button><button data-lb="kh" data-i="14"><img loading="lazy" src="14.jpg" alt="Page 14"></button></div>
+</div></section>
+
+<section id="applications"><div class="wrap">
+ <div class="eyebrow rv">04 · Applications</div>
+ <h2 class="rv">De la story <em>à la consultation.</em></h2>
+ <div class="apps">
+  <div class="app rv" style="background:var(--sauge)"><div class="phone"><img src="a-story.jpg" alt="Story Maison Kehavie"></div><small style="color:var(--foret)">Story · le compteur des 30 matins</small></div>
+  <div class="app rv" style="background:var(--foret)"><div class="card"><img src="a-catalogue.jpg" alt="Catalogue WhatsApp : l'essai 10 matins"></div><small style="color:#fff">Catalogue WhatsApp</small></div>
+  <div class="app rv" style="background:var(--sauge2)"><div class="wa">
+   <div class="h"><img src="avatar.jpg" alt="">Maison Kehavie</div>
+   <div class="bub me">Je veux ma consultation<small>21:04</small></div>
+   <div class="bub">Bonsoir, merci de votre confiance. Tout reste entre nous. Trois petites questions pour commencer 🙏<small>21:05</small></div>
+   <div class="bub">Voici votre suivi pour les 10 prochains matins. Je vous écris chaque semaine.<small>21:18</small></div>
+  </div><small style="color:var(--foret)">Consultation privée sur WhatsApp</small></div>
+ </div>
+</div></section>
+
+<section id="gestion" style="padding-top:0"><div class="wrap">
+ <div class="eyebrow rv">05 · Modèle de gestion des pages</div>
+ <h2 class="rv">Une grille, <em>six publications par jour.</em></h2>
+ <p class="lead rv">Voici la page telle qu'on la gère : des carrousels illustrés et des scènes de vie, toujours sur la même grille verte. Une seule action à la fin de chaque publication : « Je veux ma consultation ».</p>
+
+ <div class="board rv">
+  <div class="bmeta"><div class="l">
+   <div><b>Projet</b><span>3 pages Facebook, Instagram, TikTok</span></div><div><b>Pour</b><span>Hommes et couples, Goma et RDC</span></div><div><b>Services</b><span>Contenus, gestion, suivi client</span></div><div><b>Ton</b><span>Direct, discret, sans honte</span></div></div>
+   <img src="icone-k.png" alt="" style="width:52px"></div>
+
+  <div class="igwrap">
+   <div class="ig">
+    <div class="hd"><span>‹</span><span>maisonkehavie</span><span>⋯</span></div>
+    <div class="pr"><div class="av"><img src="avatar.jpg" alt="Logo Maison Kehavie"></div>
+     <div class="stats"><div><b>6</b><span>posts / jour</span></div><div><b>3</b><span>pages</span></div><div><b>1</b><span>action</span></div></div></div>
+    <div class="bio"><b>Maison Kehavie</b><br>Santé masculine · prévention et consultation<br>Tout le monde compte sur toi. Aujourd'hui, c'est ton tour.<br><a>« Je veux ma consultation » sur WhatsApp ↓</a></div>
+    <div class="btns"><span>Suivre</span><span>Écrire</span><span>+</span></div>
+    <div class="hl">
+     <div><i style="background:var(--sauge);color:var(--foret)">k.</i>Consultation</div>
+     <div><i style="background-image:url(m-rituel.jpg)"></i>Le rituel</div>
+     <div><i style="background:#fff;color:var(--foret)">?</i>Questions</div>
+     <div><i style="background-image:url(m-verre.jpg)"></i>Histoires</div>
+     <div><i style="background:var(--foret2);color:var(--sauge)">07</i>30 matins</div>
+    </div>
+    <div class="igtabs"><span class="on"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18"/><path d="M3 9h18M3 15h18M9 3v18M15 3v18"/></svg></span><span><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="4"/><path d="M10 9l5 3-5 3z"/></svg></span><span><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="4"/><circle cx="12" cy="10" r="3"/><path d="M7 18c1-3 9-3 10 0"/></svg></span></div>
+    <div class="grid"><img loading="lazy" src="g1.jpg" alt=""><img loading="lazy" src="g2.jpg" alt=""><img loading="lazy" src="g3.jpg" alt=""><img loading="lazy" src="a-catalogue.jpg" alt=""><img loading="lazy" src="g5.jpg" alt=""><img loading="lazy" src="g6.jpg" alt=""><img loading="lazy" src="g7.jpg" alt=""><img loading="lazy" src="g8.jpg" alt=""><img loading="lazy" src="g9.jpg" alt=""></div>
+   </div>
+
+   <div class="side">
+    <h3>Une grille → tous les carrousels</h3>
+    <p>L'image mère de Kehavie, c'est la grille verte et le personnage illustré. Chaque carrousel part de trois modèles : la question, l'histoire, l'offre. On change le texte, jamais la forme.</p>
+    <div class="tmpl"><div><img src="g1.jpg" alt=""><div>La question</div></div><div><img src="g5.jpg" alt=""><div>L'histoire</div></div><div><img src="g9.jpg" alt=""><div>L'offre</div></div></div>
+    <div class="week">
+     <div><b>Lun</b>Fatigue et énergie</div>
+     <div><b>Mar</b>Une idée reçue démontée</div>
+     <div><b>Mer</b>Histoire de couple</div>
+     <div><b>Jeu</b>La consultation, étape par étape</div>
+     <div><b>Ven</b>Prévention après 40 ans</div>
+     <div><b>Sam</b>Le rituel et l'offre</div>
+     <div><b>Dim</b>Questions des abonnés</div>
+    </div>
+    <div style="margin-top:22px"><span class="pill">Prévention</span><span class="pill">Idées reçues</span><span class="pill">Histoires de couples</span><span class="pill">Offres</span><span class="pill">Coulisses de la consultation</span></div>
+    <div class="flow">
+     <div><i>1</i>Un carrousel pose une question qu'il n'ose pas poser</div>
+     <div><i>2</i>Il écrit « Je veux ma consultation » sur WhatsApp</div>
+     <div><i>3</i>Consultation privée, sans jugement</div>
+     <div><i>4</i>Choix du rituel, paiement Mobile Money</div>
+     <div><i>5</i>Suivi chaque semaine, puis renouvellement</div>
+    </div>
+    <div class="kp"><div><b>6 900+</b><span>vues TikTok en quelques jours</span></div><div><b>1er client</b><span>le 18 novembre</span></div><div><b>3</b><span>pages : FR, Wellness, lingala-swahili</span></div></div>
+   </div>
+  </div>
+ </div>
+</div></section>
+
+<footer class="foot"><div class="wrap"><div class="vc" style="font-size:1rem">VC<i>.</i> Studio · par Vitriya Consulting</div><div>Maison Kehavie · une maison ARK</div></div></footer>
+<a class="back" href="../index.html">&larr; Studio</a>
+
+<script>
+(function(){const N=14;let i,el;
+function show(){el.querySelector('img').src=document.querySelector(`[data-lb][data-i="${i}"] img`).src;el.querySelector('.cnt').textContent=i+' / '+N}
+function close(){if(el){el.remove();el=null}}
+document.addEventListener('click',e=>{const t=e.target.closest('[data-lb]');if(t){i=+t.dataset.i;el=document.createElement('div');el.className='lb';
+el.innerHTML='<img alt=""><button class="c">Fermer</button><div class="nv"><button data-m="-1">←</button><span class="cnt"></span><button data-m="1">→</button></div>';document.body.appendChild(el);show();return}
+if(el&&e.target.closest('.lb')){const m=e.target.closest('[data-m]');if(m){i=(i-1+(+m.dataset.m)+N)%N+1;show()}else if(e.target.closest('.c')||e.target===el)close()}});
+document.addEventListener('keydown',e=>{if(!el)return;if(e.key==='Escape')close();if(e.key==='ArrowRight'){i=i%N+1;show()}if(e.key==='ArrowLeft'){i=(i-2+N)%N+1;show()}});})();
+(function(){const els=document.querySelectorAll('.rv');if(!('IntersectionObserver' in window)){els.forEach(e=>e.classList.add('in'));return}
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{threshold:.12});els.forEach(e=>io.observe(e));})();
+</script>
+</body></html>
