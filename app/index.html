@@ -2426,7 +2426,8 @@ Object.assign(XA,{
  pay:()=>{S.app='tribe';S.view='abo';close();render();scrollTo(0,0)},
  waitList:(t)=>{const k=t.dataset.plan;window.open('https://wa.me/'+VT_WA+'?text='+encodeURIComponent('Bonjour Vitriya, je veux être sur la liste d’attente '+k+'. Mon nom : '+((CUR&&CUR.name)||'')),'_blank')}
 });
-if(!LIVE){const _ps33=XA.paySend;XA.paySend=(t)=>{DEMOPLAN=PAYSEL;close();toast('Démo : formule '+PAYSEL+' activée.');render()}}
+if(!LIVE){const _ps33=XA.paySend;let VLOGO=null;const vlogo=()=>VLOGO||(VLOGO=fetch('icon-vitriya-192.png').then(r=>r.blob()).then(b=>new Promise(ok=>{const f=new FileReader();f.onload=()=>ok(String(f.result).replace(/^data:[^;,]*/,'data:image/png'));f.onerror=()=>ok('');f.readAsDataURL(b)})).catch(()=>''));
+XA.paySend=(t)=>{DEMOPLAN=PAYSEL;close();toast('Démo : formule '+PAYSEL+' activée.');render()}}
 
 /* v34 : Studio en cours d'activation pour les abonnés (contenus à partir du vendredi 11 décembre) */
 const VT_STUDIO_ON=false,VT_STUDIO_DATE='jeudi 10 décembre';
@@ -2716,6 +2717,21 @@ function offBoot(){const c=offGet();if(c&&c.tok===TOKEN&&c.u){_applyUser54({user
 VT_CAP.Starter=10;VT_CAP.Pro=5;VT_CAP.Business=2;
 /* v58 : Mon business se débloque dès 2,99 $ (Tribe Go) */
 const _lock58=lockScreen;lockScreen=function(name,what){const h=_lock58(name,what);return name==='Mon business'?h.replace('se débloque dès 6,99 $ / mois','se débloque dès 2,99 $ / mois avec Tribe Go'):h};
+/* v59 : reçu d'abonnement envoyé par lien privé WhatsApp au membre, préparé dès la validation */
+const _payInv59=payInvoice;
+function payTel(t){let d=String(t||'').replace(/\D/g,'');if(!d)return '';if(d.startsWith('00'))d=d.slice(2);if(d.startsWith('0'))d='243'+d.slice(1);else if(d.length===9)d='243'+d;return d}
+payInvoice=function(p){_payInv59(p);const D=layer.querySelector('[role=dialog]')||layer;const b=D.querySelector('[data-act=payPdf]');if(b){b.classList.remove('red');b.classList.add('ghost');b.textContent='📄 Télécharger le PDF';b.insertAdjacentHTML('beforebegin',`<button class="btn red" data-act="paySend">${ic('wa')}Envoyer le reçu à ${esc(String(p.name||'').split(' ')[0])}</button>`)}
+ if(LIVE&&TOKEN)XA.paySend(D.querySelector('[data-act=paySend]'))};
+let VLOGO=null;const vlogo=()=>VLOGO||(VLOGO=fetch('icon-vitriya-192.png').then(r=>r.blob()).then(b=>new Promise(ok=>{const f=new FileReader();f.onload=()=>ok(String(f.result).replace(/^data:[^;,]*/,'data:image/png'));f.onerror=()=>ok('');f.readAsDataURL(b)})).catch(()=>''));
+XA.paySend=(t)=>{const p=PAYPDF;if(!p||!t||t.dataset.busy)return;if(!payTel(p.tel))return toast('Pas de numéro WhatsApp pour ce membre.');t.dataset.busy=1;t.disabled=true;
+ const B={name:'VITRIYA',owner:'Vitriya',title:'',sig:'mention',sigt:'Business, in flow.',city:'',tel:'',c1:'#EF0606',c2:'#111111',logo:''};
+ const s={pn:p.name,tel:p.tel||'',lines:[{n:'Abonnement Vitriya '+p.plan+' · '+p.months+' mois (TID '+String(p.ref||'').replace(/^\s*TID\s*[:#]?\s*/i,'')+')',q:1,pr:+p.amount}]};
+ vlogo().then(lg=>{B.logo=lg;return rpc('vt_doc_share',{p_token:TOKEN,p_ref:String(p.invoice_no||('PAY-'+p.id)),p_data:{type:'Reçu',ref:p.invoice_no,d:String(p.validated_at||p.created_at||'').slice(0,10),s,br:B}})}).then(r=>{
+  const url=location.origin+location.pathname+'?doc='+r.id,first=String(p.name||'').split(' ')[0];
+  const txt=`Bonjour ${first} 👋\nTon paiement est bien reçu. Merci pour ta confiance 🙏\n\nVoici ton reçu d’abonnement Vitriya ${p.plan} (${p.invoice_no}) :\n${url}\n\nTu peux l’ouvrir et le télécharger en PDF.\nAccès actif jusqu’au ${fdl(p.paid_until)}.\n— Vitriya`;
+  t.disabled=false;delete t.dataset.busy;const old=layer.querySelector('.card[style*="25D366"]');if(old)old.remove();
+  waReady('[data-act=paySend]',`https://wa.me/${payTel(p.tel)}?text=${encodeURIComponent(txt)}`,url)}).catch(e=>{t.disabled=false;delete t.dataset.busy;toast(e.message)})};
+
 const BILID=(RTID||ENQ)?null:(new URLSearchParams(location.search)).get('bilan');
 if(BILID){[...document.body.children].forEach(e=>{if(!/^(STYLE|SCRIPT|LINK|META|TITLE)$/.test(e.tagName))e.style.display='none'});const pd=document.createElement('div');pd.id='pubform';pd.style.cssText='min-height:100vh;background:#EFEEE8;color:#111;padding:24px max(16px,env(safe-area-inset-right)) 48px max(16px,env(safe-area-inset-left))';pd.innerHTML='<div style="max-width:640px;margin:0 auto"><p style="color:#666;text-align:center;padding:60px 0">Ouverture du bilan…</p></div>';document.body.appendChild(pd);document.body.style.background='#EFEEE8';
  const box=pd.firstChild,A={};
