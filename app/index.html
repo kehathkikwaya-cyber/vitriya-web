@@ -2696,6 +2696,22 @@ Object.assign(XA,{lgSoon:(t,d)=>toast(d.n+' : bientôt disponible.')});
 Object.assign(XA,{bqLg:(t,d)=>{const p=PAT.find(x=>x.id==d.p);if(!p)return;p.lg=d.lg;saveBiz();{const Ly=layer.querySelector('[role=dialog]'),st=Ly?Ly.scrollTop:0;pat2(p.id,S2.ptab||'bilan');const L2=layer.querySelector('[role=dialog]');if(L2)L2.scrollTop=st}toast(d.lg==='sw'?'Bilan et relances partiront en kiswahili.':'Bilan et relances partiront en français.')}});
 const swT=(t,lg)=>lg==='sw'&&SWQ[t]?SWQ[t]:t;
 function swBack(A){const o={};Object.keys(A||{}).forEach(id=>{const v=A[id],q=QBI[id];if(q&&q.o){const f=q.o.find(x=>SWQ[x]===v||x===v);o[id]=f||v}else o[id]=v});return o}
+/* v54 : hors ligne. Copie des données sur le téléphone + synchro au retour du réseau */
+const OFFK='vt-off';let OFFLINE=false;
+const offSnap=()=>JSON.stringify({v:1,PAT,BR,PROD,MYQ,DOCS,RTN,FP,ST,MYC,AREAD});
+function offGet(){try{return JSON.parse(localStorage.getItem(OFFK)||'null')}catch(e){return null}}
+function offPut(dirty){if(!CUR||!TOKEN)return;try{localStorage.setItem(OFFK,JSON.stringify({tok:TOKEN,u:CUR,d:JSON.parse(offSnap()),dirty:!!dirty,t:Date.now()}))}catch(e){}}
+function offBar(on){OFFLINE=on;let b=document.getElementById('offbar');if(!on){if(b)b.remove();return}
+ if(!b){b=document.createElement('div');b.id='offbar';b.setAttribute('role','status');b.style.cssText='position:fixed;left:50%;transform:translateX(-50%);bottom:calc(84px + env(safe-area-inset-bottom));z-index:9999;background:#111;color:#fff;font-family:inherit;font-size:12px;font-weight:600;line-height:1.2;white-space:nowrap;padding:7px 12px;border-radius:999px;display:flex;gap:6px;align-items:center;box-shadow:0 4px 14px rgba(0,0,0,.18);pointer-events:none';document.body.appendChild(b)}
+ b.innerHTML='<span style="width:7px;height:7px;border-radius:50%;background:#EF0606;display:inline-block"></span>Hors ligne · enregistré sur ton téléphone'}
+const _toast54=toast;toast=function(t){if(OFFLINE&&/connexion/i.test(String(t||'')))return;return _toast54(t)};
+const _applyUser54=applyUser;applyUser=function(r,tok){const c=offGet(),mine=c&&c.dirty&&c.tok===tok&&c.d;
+ _applyUser54(mine?Object.assign({},r,{data:c.d}):r,tok);offPut(!!mine);if(mine){LASTSAVE='';liveSave()}};
+liveSave=function(){if(!LIVE||!TOKEN||!CUR)return;const d=offSnap();if(d===LASTSAVE)return;offPut(true);clearTimeout(SAVET);
+ SAVET=setTimeout(()=>{rpc('vt_save',{p_token:TOKEN,p_data:JSON.parse(d)}).then(()=>{LASTSAVE=d;offPut(offSnap()!==d);if(OFFLINE){offBar(false);toast('De retour en ligne : tout est synchronisé.')}}).catch(e=>{if(/connexion/i.test(e.message))offBar(true);else toast(e.message)})},700)};
+addEventListener('offline',()=>{if(LIVE&&TOKEN)offBar(true)});
+addEventListener('online',()=>{const c=offGet();if(c&&c.dirty){LASTSAVE='';liveSave()}else offBar(false)});
+function offBoot(){const c=offGet();if(c&&c.tok===TOKEN&&c.u){_applyUser54({user:c.u,data:c.d},TOKEN);LASTSAVE=c.dirty?'':offSnap();offBar(true);return true}return false}
 const BILID=(RTID||ENQ)?null:(new URLSearchParams(location.search)).get('bilan');
 if(BILID){[...document.body.children].forEach(e=>{if(!/^(STYLE|SCRIPT|LINK|META|TITLE)$/.test(e.tagName))e.style.display='none'});const pd=document.createElement('div');pd.id='pubform';pd.style.cssText='min-height:100vh;background:#EFEEE8;color:#111;padding:24px max(16px,env(safe-area-inset-right)) 48px max(16px,env(safe-area-inset-left))';pd.innerHTML='<div style="max-width:640px;margin:0 auto"><p style="color:#666;text-align:center;padding:60px 0">Ouverture du bilan…</p></div>';document.body.appendChild(pd);document.body.style.background='#EFEEE8';
  const box=pd.firstChild,A={};
@@ -2722,7 +2738,7 @@ if(LIVE)setTimeout(bqPull,4000);
 const h0=(location.hash||'').slice(1);if(h0==='tribe')S.app=h0;
 if(LIVE){S.app='tribe';S.comm=1;S.view='auth';S2.amode=TOKEN?'login':'signup';
  if(QS.get('code')&&!TOKEN){S2.amode='signup';setTimeout(()=>{const c=document.getElementById('s2');if(c)c.value=QS.get('code')},300)}
- if(TOKEN){S.view='load';rpc('vt_me',{p_token:TOKEN}).then(r=>applyUser(r,TOKEN)).catch(()=>{TOKEN=null;try{localStorage.removeItem('vt-token')}catch(e){}S.view='auth';S2.amode='login';render()})}}
+ if(TOKEN){S.view='load';rpc('vt_me',{p_token:TOKEN}).then(r=>applyUser(r,TOKEN)).catch(e=>{if(/connexion/i.test(e&&e.message||'')&&offBoot())return;TOKEN=null;try{localStorage.removeItem('vt-token')}catch(e){}S.view='auth';S2.amode='login';render()})}}
 render();
 }
 </script>
