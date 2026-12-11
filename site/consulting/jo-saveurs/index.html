@@ -58,6 +58,7 @@ button{font:inherit;cursor:pointer}
 .kit figcaption{font-size:13px;margin-top:6px;color:var(--mu)}
 .note{font-size:14px;color:var(--mu)}
 footer{padding:40px 0;font-size:14px}
+.xmas{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px}.xmas figure{margin:0;border-radius:22px;overflow:hidden;aspect-ratio:1;background:#fff}.xmas img{width:100%;height:100%;object-fit:cover}@media(max-width:700px){.xmas{grid-template-columns:repeat(2,minmax(0,1fr))}}
 .mood{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));grid-auto-rows:260px;gap:16px;margin-top:36px}
 .mood figure{margin:0;position:relative;border-radius:22px;overflow:hidden}.mood img{width:100%;height:100%;object-fit:cover}
 .mood .m1{grid-column:span 2;grid-row:span 2}
@@ -102,7 +103,9 @@ footer{padding:40px 0;font-size:14px}
   <figure><img src="img/m-comptoir.jpg" alt="Cupcakes et pâtisseries sur un comptoir en marbre"><figcaption>Le comptoir</figcaption></figure>
   <figure><img src="img/m-noel.jpg" alt="Gâteau de Noël aux fraises à la lueur des bougies"><figcaption>Noël</figcaption></figure>
  </div>
- <p class="note" style="color:rgba(246,239,230,.7);margin-top:14px">Images d’ambiance créées par IA pour montrer l’univers de la marque. Sur la page, Joanna poste ses propres gâteaux, photographiés dans cet esprit : lumière douce, fond crème, gros plan.</p>
+ <h3 style="font-size:30px;margin:56px 0 18px">La collection de Noël</h3>
+ <div class="xmas"><figure><img src="img/n-noeuds.jpg" alt="Gâteau rouge, rosaces vertes et nœuds rouges"></figure><figure><img src="img/n-couronne.jpg" alt="Gâteau rouge avec couronne de crème verte et mini sapins"></figure><figure><img src="img/n-sapin.jpg" alt="Gâteau crème décoré d’un sapin en crème verte et perles"></figure><figure><img src="img/n-buche.jpg" alt="Gâteau rectangulaire crème, guirlandes vertes et rubans rouges"></figure></div>
+ <p class="note" style="color:rgba(246,239,230,.7);margin-top:14px">Photos pour illustration. Sur la page, on poste les vrais gâteaux de Jo Saveurs, photographiés dans cet esprit : lumière douce, fond clair, gros plan.</p>
 </div></section>
 
 <section id="logo"><div class="w">
@@ -159,7 +162,7 @@ footer{padding:40px 0;font-size:14px}
    <div class="bio"><b>Jo Saveurs</b><span class="cat">Pâtisserie</span><br>Gâteaux de fête sur commande<br><i>Le plaisir se savoure.</i><br>Commande 48 h à l’avance · WhatsApp<br><span style="color:#1d4f91">wa.me/243975252736</span></div>
    <div class="bt"><span>Suivre</span><span class="g2b">Écrire sur WhatsApp</span></div>
    <div class="hl"><div><img src="out/une-commander.jpg" alt="">Commander</div><div><img src="out/une-gateaux.jpg" alt="">Gâteaux</div><div><img src="out/une-noel.jpg" alt="">Noël</div><div><img src="out/une-avis.jpg" alt="">Avis</div><div><img src="out/une-livraison.jpg" alt="">Livraison</div></div>
-   <div class="grid9"><img src="out/post-noel.jpg" alt=""><img src="out/post-citation.jpg" alt=""><img src="img/m-decoupe.jpg" alt=""><img src="out/post-carte-gateaux.jpg" alt=""><img src="img/m-fete.jpg" alt=""><img src="out/post-avis-modele.jpg" alt=""><img src="img/m-comptoir.jpg" alt=""><img src="out/statut-comment-commander.jpg" alt=""><img src="img/m-boite.jpg" alt=""></div>
+   <div class="grid9"><img src="out/post-noel.jpg" alt=""><img src="out/post-citation.jpg" alt=""><img src="img/m-decoupe.jpg" alt=""><img src="out/post-carte-gateaux.jpg" alt=""><img src="img/m-fete.jpg" alt=""><img src="out/post-avis-modele.jpg" alt=""><img src="img/n-noeuds.jpg" alt=""><img src="out/statut-comment-commander.jpg" alt=""><img src="img/m-boite.jpg" alt=""></div>
   </div>
   <div class="wk" id="days"></div>
  </div>
@@ -189,7 +192,7 @@ footer{padding:40px 0;font-size:14px}
 <section id="kit" style="background:#fff"><div class="w">
  <div class="k">06 · Le kit</div>
  <h2>Prêt à poster, <em>dès demain.</em></h2>
- <p class="lead">Tous les fichiers sont en JPEG haute définition, envoyés à part dans un dossier. Pour commencer : la photo de profil sur WhatsApp et Instagram, la couverture Facebook, les couvertures des stories à la une, puis le statut de Noël.</p>
+ <p class="lead">Après ta validation, tu reçois tous ces fichiers en haute définition, prêts à poster : photo de profil, couverture Facebook, couvertures des stories à la une, statuts, posts et carte de fidélité.</p>
  <div class="kit" id="kitg" style="margin-top:32px"></div>
 </div></section>
 
@@ -199,7 +202,7 @@ footer{padding:40px 0;font-size:14px}
 <script>{
 const L={disc:()=>logoDisc(),discCream:()=>logoDisc({bg:JS.creme,ink:JS.choco}),discNoRing:()=>logoDisc(),icon:()=>logoIcon(),line:()=>logoLine(),stamp:()=>logoStamp()};
 document.querySelectorAll('[data-l]').forEach(e=>{e.innerHTML=L[e.dataset.l]();const s=e.querySelector('svg');s.style.width='100%';s.style.height='auto';s.style.display='block'});
-document.getElementById('days').innerHTML=[['Lun','Le gâteau du week-end, en gros plan','Post + statut','img/m-decoupe.jpg'],['Mar','Coulisses : la déco en vidéo accélérée','Réel','img/m-comptoir.jpg'],['Mer','Un avis de cliente, avec son accord','Post','out/post-avis-modele.jpg'],['Jeu','Annonce des 10 box du week-end','Statut','out/statut-box-weekend.jpg'],['Ven','Comment commander','Post + à la une','out/statut-comment-commander.jpg'],['Sam','Livraisons et fêtes du jour','Statuts','img/m-fete.jpg'],['Dim','La signature de la semaine','Post','out/post-citation.jpg']].map(([d,t,f,i])=>`<div class="dy"><b>${d}</b><img src="${i}" alt=""><span>${t}<small>${f}</small></span></div>`).join('');
+document.getElementById('days').innerHTML=[['Lun','Le gâteau du week-end, en gros plan','Post + statut','img/m-decoupe.jpg'],['Mar','Coulisses : la déco en vidéo accélérée','Réel','img/n-sapin.jpg'],['Mer','Un avis de cliente, avec son accord','Post','out/post-avis-modele.jpg'],['Jeu','Annonce des 10 box du week-end','Statut','out/statut-box-weekend.jpg'],['Ven','Comment commander','Post + à la une','out/statut-comment-commander.jpg'],['Sam','Livraisons et fêtes du jour','Statuts','img/m-fete.jpg'],['Dim','La signature de la semaine','Post','out/post-citation.jpg']].map(([d,t,f,i])=>`<div class="dy"><b>${d}</b><img src="${i}" alt=""><span>${t}<small>${f}</small></span></div>`).join('');
 document.getElementById('steps').innerHTML=[['Un post ou un statut donne envie'],['La cliente écrit sur WhatsApp'],['Réponse rapide avec modèles et prix'],['Acompte Mobile Money, date réservée'],['Photo de la fête, avis et tampon']].map(([t],i)=>`<div><b>${i+1}</b>${t}</div>`).join('');
 document.getElementById('levers').innerHTML=[['Carte gourmande','1 tampon par commande, le 6e gâteau offert. Glissée dans chaque boîte.'],['Le calendrier des anniversaires','On note la date de chaque fête. L’année suivante, 2 semaines avant : « L’anniversaire de Kevin arrive, on refait le même ? »'],['La photo de la découpe','La cliente envoie la photo ou la vidéo de sa fête, elle gagne un tampon. Ce sont les meilleures preuves.'],['Une boîte qui se filme','Boîte crème, ruban, autocollant et un petit mot écrit à la main. Les clientes filment l’ouverture.'],['3 formules','Essentiel, Fête, Prestige. La plupart choisissent celle du milieu, le panier monte sans forcer.'],['Les dates de fête','Noël, Saint-Valentin, fête des mères, fin d’année scolaire : une offre prête 3 semaines avant.']].map(([t,d])=>`<div class="card"><h3>${t}</h3><p>${d}</p></div>`).join('');
 const K=[['photo-de-profil','Photo de profil'],['couverture-facebook','Couverture Facebook'],['logo-principal-chocolat','Logo sur chocolat'],['logo-principal-creme','Logo sur crème'],['logo-icone','Icône'],['logo-horizontal','Logo horizontal'],['logo-tampon-caramel','Tampon caramel'],['autocollant-boite','Autocollant de boîte'],['statut-noel','Statut Noël'],['statut-box-weekend','Statut box du week-end'],['statut-comment-commander','Statut comment commander'],['post-noel','Post Noël'],['post-citation','Post signature'],['post-carte-gateaux','Post carte des gâteaux'],['post-avis-modele','Modèle post avis'],['carte-fidelite-recto','Carte fidélité recto'],['carte-fidelite-verso','Carte fidélité verso'],['une-commander','À la une : Commander'],['une-gateaux','À la une : Gâteaux'],['une-noel','À la une : Noël'],['une-avis','À la une : Avis'],['une-livraison','À la une : Livraison']];
