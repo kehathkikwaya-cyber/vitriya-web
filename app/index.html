@@ -2712,6 +2712,8 @@ liveSave=function(){if(!LIVE||!TOKEN||!CUR)return;const d=offSnap();if(d===LASTS
 addEventListener('offline',()=>{if(LIVE&&TOKEN)offBar(true)});
 addEventListener('online',()=>{const c=offGet();if(c&&c.dirty){LASTSAVE='';liveSave()}else offBar(false)});
 function offBoot(){const c=offGet();if(c&&c.tok===TOKEN&&c.u){_applyUser54({user:c.u,data:c.d},TOKEN);LASTSAVE=c.dirty?'':offSnap();offBar(true);return true}return false}
+/* v55 : places (Kehath 11 déc) : Starter 10, Pro 5, Business 3, Tribe Go sans limite */
+VT_CAP.Starter=10;VT_CAP.Pro=5;VT_CAP.Business=3;
 const BILID=(RTID||ENQ)?null:(new URLSearchParams(location.search)).get('bilan');
 if(BILID){[...document.body.children].forEach(e=>{if(!/^(STYLE|SCRIPT|LINK|META|TITLE)$/.test(e.tagName))e.style.display='none'});const pd=document.createElement('div');pd.id='pubform';pd.style.cssText='min-height:100vh;background:#EFEEE8;color:#111;padding:24px max(16px,env(safe-area-inset-right)) 48px max(16px,env(safe-area-inset-left))';pd.innerHTML='<div style="max-width:640px;margin:0 auto"><p style="color:#666;text-align:center;padding:60px 0">Ouverture du bilan…</p></div>';document.body.appendChild(pd);document.body.style.background='#EFEEE8';
  const box=pd.firstChild,A={};
