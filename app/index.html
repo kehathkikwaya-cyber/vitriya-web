@@ -1,4 +1,4 @@
-<!doctype html><html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"></head><body><title>Vitriya, prototype</title>
+<!doctype html><html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"></head><body><title>Vitriya</title>
 <meta name="claude:viewport-fit-sides" content="cover">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -430,7 +430,7 @@ function renderChrome(){
  const side=document.getElementById('side'),mt=document.getElementById('mtop'),bn=document.getElementById('bnav');
  const brand=`<button class="brand" data-go="home" aria-label="Accueil Vitriya">${LOGO}<span><b>VITRIYA</b><small>Business, in flow.</small></span></button>`;
  if(S.app==='home'){
-  side.innerHTML=brand+`<nav class="nav"><button aria-current="page" data-go="home">${ic('home')}Mes apps</button><button data-act="catalogue">${ic('grid')}Catalogue</button></nav><div class="foot">${modeBtn()}<div style="margin-top:10px">Prototype de démonstration.<br>Toutes les données sont des exemples.</div></div>`;
+  side.innerHTML=brand+`<nav class="nav"><button aria-current="page" data-go="home">${ic('home')}Mes apps</button><button data-act="catalogue">${ic('grid')}Catalogue</button></nav><div class="foot">${modeBtn()}<div style="margin-top:10px">${LIVE?'Vitriya':'Démo · données d’exemple'}</div></div>`;
   mt.innerHTML=brand+modeBtn();bn.innerHTML='';bn.style.display='none';return;
  }
  bn.style.display='';
@@ -438,7 +438,7 @@ function renderChrome(){
  const role=(S.app==='tribe'&&S.comm&&S2.authed&&(!LIVE||isLead())&&S.view!=='auth'&&S.view!=='load')?`<div class="rolesw" role="group" aria-label="Voir comme">${(LIVE?[['membre','Mon espace'],['leader','Gérer l’équipe']]:[['membre','Membre'],['leader','Chef'],['patient','Patient']]).map(x=>`<button data-role="${x[0]}" ${S.role===x[0]?'aria-pressed="true"':''}>${x[1]}</button>`).join('')}</div>`:'';
  side.innerHTML=brand+`<button class="backb" data-back>← Retour</button><div class="apptag">${S.app==='tribe'&&S.comm?`<img src="${DPTQ}" alt="" style="width:34px;height:36px;object-fit:cover;border-radius:8px;flex:none">`:`<i style="background:${a.c}">${a.l}</i>`}<div><b>${a.n}</b><span>${S.app==='tribe'?(S.comm?COMM:'Communautés sur mesure'):S.app==='admin'?'Espace concepteur':BIZ.n}</span></div></div>`+role+
   `<nav class="nav">${items.map(n=>`<button data-view="${n[0]}" ${S.view===n[0]?'aria-current="page"':''}>${ic(n[2])}${n[1]}${badge(n[0])}</button>`).join('')}</nav>`+
-  `<nav class="nav">${S.app==='tribe'&&S.comm?`<button data-leave>${ic('grid')}Toutes les communautés</button>`:''}<button data-go="home">${ic('home')}Mes apps</button></nav><div class="foot">${modeBtn()}<div style="margin-top:10px">${LIVE?'Vitriya · Tribe Réseau':'Prototype · données d’exemple'}</div></div>`;
+  `<nav class="nav">${S.app==='tribe'&&S.comm?`<button data-leave>${ic('grid')}Toutes les communautés</button>`:''}<button data-go="home">${ic('home')}Mes apps</button></nav><div class="foot">${modeBtn()}<div style="margin-top:10px">${LIVE?'Vitriya':'Démo · données d’exemple'}</div></div>`;
  mt.innerHTML=`<div style="display:flex;gap:6px;align-items:center;min-width:0"><button class="backb sm" data-back aria-label="Retour">←</button>${brand}</div><div style="display:flex;gap:8px;align-items:center">${role}${modeBtn()}</div>`;
  bn.innerHTML=[['__home','Apps','home'],...items].map(n=>n[0]==='__home'?`<button data-go="home">${ic('home')}Apps</button>`:`<button data-view="${n[0]}" ${S.view===n[0]?'aria-current="page"':''}>${ic(n[2])}${SHORT[n[0]]||n[1]}${badge(n[0])}</button>`).join('');
 }
@@ -849,7 +849,7 @@ function applyUser(r,tok){TOKEN=tok;try{localStorage.setItem('vt-token',tok)}cat
  ME.n=CUR.name;ME.exp=CUR.trial_end;ME.essai=CUR.paid_until?null:CUR.trial_end;ME.tel=CUR.tel||'';
  const d=r.data;if(d&&d.v===1){PAT=d.PAT||[];BR=d.BR;PROD=d.PROD||[];MYQ=d.MYQ||JSON.parse(JSON.stringify(DEFQ));DOCS=d.DOCS||[];if(d.RTN)RTN=d.RTN;FP=d.FP||{};if(d.ST)ST=d.ST;MYC=d.MYC||[];AREAD=d.AREAD||[]}
  else{BR={name:CUR.name,title:'',c1:'#EF0606',c2:'#111111',logo:null,owner:CUR.name,tel:CUR.tel||'',city:'Goma'};PAT=[];PROD=[];DOCS=[];MYQ=JSON.parse(JSON.stringify(DEFQ))}
- LASTSAVE=JSON.stringify({v:1,PAT,BR,PROD,MYQ,DOCS,RTN,FP,ST,MYC,AREAD});S.app='tribe';S.comm=1;S.view=GO==='dpt'?'team':'biz';S2.btab='bdash';render();loadComm();setTimeout(rtnPull,2500);if(INSTH)setTimeout(instHelp,600)}
+ LASTSAVE=JSON.stringify({v:1,PAT,BR,PROD,MYQ,DOCS,RTN,FP,ST,MYC,AREAD});if(GO==='dpt'||GO==='business'){S.app='tribe';S.comm=1;S.view=GO==='dpt'?'team':'biz';S2.btab='bdash'}else{S.app='home';S.view=null;S.comm=null;try{history.replaceState(null,'',location.pathname+location.search+'#apps')}catch(e){}}render();loadComm();setTimeout(rtnPull,2500);if(INSTH)setTimeout(instHelp,600)}
 let LASTSAVE='',SAVET=null;
 function liveSave(){if(!LIVE||!TOKEN||!CUR)return;const d=JSON.stringify({v:1,PAT,BR,PROD,MYQ,DOCS,RTN,FP,ST,MYC,AREAD});if(d===LASTSAVE)return;clearTimeout(SAVET);
  SAVET=setTimeout(()=>{rpc('vt_save',{p_token:TOKEN,p_data:JSON.parse(d)}).then(()=>{LASTSAVE=d}).catch(e=>toast(e.message))},700)}
