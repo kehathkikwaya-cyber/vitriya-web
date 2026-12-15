@@ -3,7 +3,7 @@
 (function(){
 const ROOT=location.pathname.startsWith('/os')?'../':'./';
 const FACES=true;
-const NAME='Coach Kehath';
+const NAME='Coach Vi';
 const ls={g:k=>{try{return localStorage.getItem(k)}catch(e){return null}},s:(k,v)=>{try{localStorage.setItem(k,v)}catch(e){}}};
 const css=`
 .vc-ov{position:fixed;inset:0;z-index:9000;pointer-events:none;font-family:'Hanken Grotesk','Inter',Helvetica,Arial,sans-serif;color:#0A0A0A}
