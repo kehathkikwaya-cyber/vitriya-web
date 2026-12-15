@@ -264,7 +264,7 @@ async function shopPage(slug){const root=$('root');root.innerHTML='<div class="e
 let TOKEN=null;try{TOKEN=localStorage.getItem('vt-token')}catch(e){}
 function logout(exp){try{localStorage.removeItem('vt-token')}catch(e){}TOKEN=null;if(exp)toast('Ta session a expiré. Reconnecte-toi.');authPage()}
 function authPage(mode){applyBr(VDEF);mode=mode||'login';const root=$('root');
- root.innerHTML=`<div class="auth"><div class="hero"><div class="logo">V</div><b style="font:700 20px 'Space Grotesk'">Vitriya OS</b></div>
+ root.innerHTML=`<div class="auth"><div class="hero"><div class="logo" style="background:#000"><img src="../icon-vitriya-192.png" alt="Vitriya"></div><b style="font:700 20px 'Space Grotesk'">Vitriya OS</b></div>
  <h1>${mode==='login'?'Connecte-toi':'Ouvre ton commerce'}</h1><p class="lab" style="font-size:15px">${mode==='login'?'Le même compte que Vitriya Tribe.':'Tes clients commandent. Tu reçois. Tu encaisses.'}</p>
  <form id="af" class="card" novalidate>
  ${mode==='signup'?`<label class="fl"><span>Nom de ton commerce</span><input class="in" id="ashop" required placeholder="Ex. Jo Saveurs"></label><label class="fl"><span>Ton nom</span><input class="in" id="aname" autocomplete="name" required></label><label class="fl"><span>Ton numéro WhatsApp</span><input class="in" id="atel" inputmode="tel" autocomplete="tel" placeholder="+243 …"></label>`:''}
