@@ -2802,7 +2802,7 @@ try{if(LIVE&&localStorage.getItem('vt-token')&&!location.search&&(matchMedia('(d
 /* rapport du jour + annonce aux membres + icône, une fois sur l'accueil */
 let H5ONCE=false;const _render65=render;render=function(){_render65.apply(this,arguments);
  if(H5ONCE||!window.VC||!LIVE||!TOKEN||S.app!=='home')return;H5ONCE=true;
- setTimeout(async()=>{if(S.app!=='home')return;const r=await VC.announce('os-launch',{title:'Vitriya OS est là 🎉',text:'Gère ton business : commandes, factures envoyées sur WhatsApp, clients fidèles. Et une seule icône Vitriya sur ton téléphone.',btn:'Découvrir Vitriya OS'});
+ setTimeout(async()=>{if(S.app!=='home')return;const r=await VC.announce('os-launch',{by:'kehath',mood:'hello',title:'Vitriya OS est là 🎉',text:'Gère ton business : commandes, factures envoyées sur WhatsApp, clients fidèles. Et une seule icône Vitriya sur ton téléphone.',btn:'Découvrir Vitriya OS'});
   if(r){location.href='/os/';return}
   const k='vc-rep-'+new Date().toISOString().slice(0,10);if(!VC.ls.g(k)){VC.ls.s(k,'1');const R=rep5();await VC.say(`Salut ${CUR?CUR.name.split(' ')[0]:''} ! Ton rapport du jour : ${R.msg} message(s), ${R.act} action(s) équipe, ${R.pat} patient(s).`,{btn:'Merci !',mood:'happy',auto:12000})}
   VC.install()},900)};

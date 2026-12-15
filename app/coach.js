@@ -59,6 +59,7 @@ const css=`
 .vc-ann .vc-c{background:#000;color:#fff;border-radius:26px;overflow:hidden;width:100%;max-width:420px;position:relative;animation:vcfu .4s both}
 .vc-ann .vc-st{height:260px;display:flex;align-items:center;justify-content:center;background:radial-gradient(circle at 50% 45%,rgba(239,6,6,.42),transparent 62%)}
 .vc-ann .vc-st .vc-face{width:120px;height:120px;animation:vcjump .7s cubic-bezier(.3,1.7,.5,1)}
+.vc-k{background:#fff;border-radius:50%;box-shadow:0 0 0 4px #EF0606,0 12px 30px rgba(0,0,0,.35)}.vc-k img{border-radius:50%}.vc-sig{font-size:13px;color:#999;margin:-6px 0 16px}.vc-sig b{color:#fff}
 .vc-ann .vc-bd{padding:20px}.vc-ann h2{margin:6px 0 6px;font-size:24px;font-weight:800}.vc-ann p{color:#bbb;margin:0 0 16px;font-size:14.5px;line-height:1.45}
 .vc-ann .vc-x{position:absolute;top:12px;right:12px;background:rgba(255,255,255,.15);border:0;color:#fff;border-radius:999px;padding:7px 12px;font:700 12px inherit;font-family:inherit;cursor:pointer}
 `;
@@ -79,7 +80,8 @@ function face(m){m=m||'talk';
   oops:'<path d="M34 42l9 6M43 42l-9 6M57 42l9 6M66 42l-9 6" stroke="#fff" stroke-width="3.5" stroke-linecap="round"/>'}[m]||'';
  const M={happy:'<path d="M37 60q13 13 26 0" stroke="#fff" stroke-width="4" fill="none" stroke-linecap="round"/>',talk:'<ellipse cx="50" cy="63" rx="7" ry="5" fill="#fff"/>',wink:'<path d="M39 61q11 8 22 0" stroke="#fff" stroke-width="4" fill="none" stroke-linecap="round"/>',star:'<path d="M35 58q15 19 30 0z" fill="#fff"/>',think:'<path d="M42 64h14" stroke="#fff" stroke-width="4" stroke-linecap="round"/>',oops:'<ellipse cx="50" cy="64" rx="5" ry="6" fill="#fff"/>'}[m]||'';
  return `<div class="vc-face"><svg viewBox="0 0 100 100"><circle cx="50" cy="50" r="50" fill="#0A0A0A"/><circle cx="26" cy="58" r="6.5" fill="#EF0606" opacity=".75"/><circle cx="74" cy="58" r="6.5" fill="#EF0606" opacity=".75"/>${E}${M}</svg></div>`}
-const faceUrl=m=>FACES?ROOT+'coach/'+fname(m||'talk')+'.png':ROOT+'icon-vitriya-192.png';
+function kface(m){return `<div class="vc-face vc-k"><img src="${ROOT}coach/kehath-${m||'hello'}.png" alt="Kehath"></div>`}
+const faceUrl=m=>FACES?ROOT+'coach/face-'+(m||'talk')+'.png':ROOT+'icon-vitriya-192.png';
 
 /* --- sons --- */
 let AC;const ac=()=>{try{AC=AC||new (window.AudioContext||window.webkitAudioContext)();if(AC.state==='suspended')AC.resume()}catch(e){}return AC};
@@ -136,7 +138,7 @@ function video(scenes,o){o=o||{};return new Promise(res=>{const dur=scenes.lengt
 
 /* annonce (une seule fois par clé) */
 function announce(key,a){if(ls.g('vc-ann-'+key))return Promise.resolve(0);return new Promise(res=>{
- const ov=mk(`<div class="vc-ann"><div class="vc-c"><button class="vc-x" data-r="0">Passer</button><div class="vc-st">${face('star')}</div><div class="vc-bd"><div class="vc-lab" style="color:#999">Nouveau sur Vitriya</div><h2>${a.title}</h2><p>${a.text}</p><button class="vc-b vc-wide" style="max-width:none" data-r="1">${a.btn||'Découvrir'}</button><button class="vc-skip" style="width:100%;margin-top:8px;color:#999" data-r="0">Plus tard</button></div></div></div>`);
+ const ov=mk(`<div class="vc-ann"><div class="vc-c"><button class="vc-x" data-r="0">Passer</button><div class="vc-st">${a.by==='kehath'?kface(a.mood||'hello'):face('star')}</div><div class="vc-bd"><div class="vc-lab" style="color:#999">${a.by==='kehath'?'Le mot de Kehath':'Nouveau sur Vitriya'}</div><h2>${a.title}</h2><p>${a.text}</p>${a.by==='kehath'?'<div class="vc-sig"><b>Kehath</b> &middot; fondateur de Vitriya</div>':''}<button class="vc-b vc-wide" style="max-width:none" data-r="1">${a.btn||'Découvrir'}</button><button class="vc-skip" style="width:100%;margin-top:8px;color:#999" data-r="0">Plus tard</button></div></div></div>`);
  snd.bell();ov.addEventListener('click',e=>{const b=e.target.closest('[data-r]');if(!b)return;ls.s('vc-ann-'+key,'1');if(+b.dataset.r)snd.win();else snd.tap();clear();res(+b.dataset.r)})})}
 
 /* installation de l'icône Vitriya */
@@ -161,5 +163,5 @@ function notify(title,body,mood){try{if('Notification' in window&&Notification.p
 /* page plein écran (choix, etc.) */
 function page(h){const ov=mk(`<div class="vc-page"><div class="vc-col">${h}</div></div>`);return ov}
 
-window.VC={setOutfit,face,snd,say,spot,win,video,announce,install,notify,page,clear,ls,NAME,isStandalone};
+window.VC={face,kface,snd,say,spot,win,video,announce,install,notify,page,clear,ls,NAME,isStandalone};
 })();
