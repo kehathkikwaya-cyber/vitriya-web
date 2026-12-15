@@ -3,6 +3,8 @@
 <title>Vitriya OS</title>
 <meta name="theme-color" content="#151413">
 <link rel="icon" href="../icon-vitriya-192.png">
+<link rel="manifest" href="../manifest-vitriya.json"><link rel="apple-touch-icon" href="../icon-vitriya-192.png"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Vitriya">
+<script src="../coach.js?v=65"></script>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
 <link id="fontlink" rel="stylesheet" href="">
@@ -118,7 +120,7 @@ textarea{min-height:86px;resize:vertical}
 .capr:last-child{border:0}.capr>span{flex:1;font-size:14.5px}.capr>span small{display:block;font-size:12px;color:var(--red);font-weight:600}
 .capr button{width:40px;height:40px;border-radius:10px;background:var(--soft);font-weight:700;font-size:18px;flex:none}
 .capr b{width:3.8em;text-align:center;font-size:15px}
-.vib{position:fixed;right:max(16px,calc((100vw - 1100px)/2 + 16px));bottom:90px;width:60px;height:60px;border-radius:50%;background:var(--dk);color:#fff;font:700 20px "Space Grotesk",sans-serif;box-shadow:0 10px 24px -8px #0008;z-index:7;border:3px solid var(--red)}
+.vib{padding:0;overflow:hidden;position:fixed;right:max(16px,calc((100vw - 1100px)/2 + 16px));bottom:90px;width:60px;height:60px;border-radius:50%;background:var(--dk);color:#fff;font:700 20px "Space Grotesk",sans-serif;box-shadow:0 10px 24px -8px #0008;z-index:7;border:3px solid var(--red)}
 .bub{border-radius:16px;padding:10px 12px;margin:8px 0;font-size:15px;max-width:88%}
 .bub.q{background:var(--red);color:#fff;margin-left:auto}.bub.a{background:var(--card)}
 .auth{max-width:440px;margin:6vh auto;padding:0 16px}
@@ -283,7 +285,7 @@ async function ownerApp(){const root=$('root');root.innerHTML='<div class="empty
  D.brand=D.brand||null;applyBr(D.brand);
  const LINK=BASE+'?s='+SHOP.slug;
  let TODAY=iso(new Date()),ORD=[],CNT={},CLI=null,UNSEEN=0,lastUnseen=null;
- const S={tab:'cmd',jday:TODAY,pay:'Cash',fc:{},img:null,sub:null};
+ const S={tab:['cmd','menu','cli','pil','apps'].includes(Q.get('t'))?Q.get('t'):'cmd',jday:TODAY,pay:'Cash',fc:{},img:null,sub:null};
  const P=id=>D.prods.find(p=>p.id==id);
  const save=async()=>{try{await rpc('vt_shop_save',{p_token:TOKEN,p_data:D})}catch(e){toast(e.message)}};
  const cap=d=>{if(D.set.ex[d]!=null)return +D.set.ex[d];const v=D.set.wk[dow(d)];return v!=null?+v:10};
@@ -299,7 +301,7 @@ async function ownerApp(){const root=$('root');root.innerHTML='<div class="empty
  /* alertes : son + vibration + notification */
  let AC=null;function beep(){try{AC=AC||new (window.AudioContext||window.webkitAudioContext)();[0,.18,.36].forEach((t,i)=>{const o=AC.createOscillator(),g=AC.createGain();o.frequency.value=[880,1175,1568][i];g.gain.setValueAtTime(.0001,AC.currentTime+t);g.gain.exponentialRampToValueAtTime(.3,AC.currentTime+t+.02);g.gain.exponentialRampToValueAtTime(.0001,AC.currentTime+t+.16);o.connect(g).connect(AC.destination);o.start(AC.currentTime+t);o.stop(AC.currentTime+t+.18)})}catch(e){}}
  function alertNew(n){beep();try{navigator.vibrate&&navigator.vibrate([200,100,200])}catch(e){}toast(n>1?n+' nouvelles commandes !':'Nouvelle commande !');
-  try{if('Notification' in window&&Notification.permission==='granted'){navigator.serviceWorker&&navigator.serviceWorker.getRegistration?Promise.resolve(new Notification('Nouvelle commande',{body:'Ouvre Vitriya OS pour la confirmer.',icon:'../icon-vitriya-192.png'})):0}}catch(e){}
+  try{if('Notification' in window&&Notification.permission==='granted'){window.VC?VC.notify('Nouvelle commande','Ouvre Vitriya pour la confirmer.','happy'):new Notification('Nouvelle commande',{body:'Ouvre Vitriya pour la confirmer.',icon:'../icon-vitriya-192.png'})}}catch(e){}
   document.title='('+UNSEEN+') Vitriya OS'}
  document.addEventListener('click',()=>{try{AC=AC||new (window.AudioContext||window.webkitAudioContext)();AC.resume()}catch(e){}},{once:true});
  setInterval(()=>{if(TOKEN&&document.visibilityState==='visible')loadOrders(true)},20000);
@@ -341,7 +343,7 @@ async function ownerApp(){const root=$('root');root.innerHTML='<div class="empty
   apps:()=>{if(S.sub==='marque')return V.marque();const A=[['Agenda','Commandes par jour, places, lien client','cmd'],['Comptoir','Factures, paiements, reçus','cmd'],['Catalogue','Produits, photos, prix','menu'],['Clients','Carte fidélité, relances','cli'],['Pilote','Tes chiffres + conseils de Vi','pil'],['Marque','Logo, couleurs, police','marque']],SOON=[['Stock','Bientôt'],['Équipe','Bientôt'],['Salle','Bientôt'],['Compta','Bientôt']];
    return `<p class="lab">Tes outils Vitriya OS.</p><div class="apps">${A.map(a=>`<button class="appt" data-open="${a[2]}"><i>${a[0][0]}</i><b>Vi ${a[0]}</b><small>${a[1]}</small></button>`).join('')}${SOON.map(a=>`<div class="appt soon"><i>${a[0][0]}</i><b>Vi ${a[0]}</b><small>${a[1]}</small></div>`).join('')}</div>
    <div class="card" style="margin-top:14px"><div class="lab">Alertes</div><p style="margin:0 0 6px;font-size:14.5px">Un son et une vibration à chaque nouvelle commande, tant que cette page est ouverte.</p>${'Notification' in window&&Notification.permission!=='granted'?'<button class="btn g" data-notif="1">Activer les notifications</button>':''}</div>
-   <button class="btn g" data-logout="1">Me déconnecter</button>`},
+   ${window.VC&&!VC.isStandalone()?'<button class="btn" data-inst="1">Mettre Vitriya sur mon téléphone</button>':''}<button class="btn dk" data-onb="1">Choisir mes apps</button><button class="btn g" data-tut="1">Revoir le tuto</button><a class="btn g" href="/?apps" style="text-decoration:none;text-align:center">Toutes mes apps Vitriya</a><button class="btn g" data-logout="1">Me déconnecter</button>`},
   marque:()=>{const Bb=D.brand||JSON.parse(JSON.stringify(VDEF)),L=['Principale','Secondaire','Accent'];S.br=S.br||Bb;const Br=S.br;
    return `<button class="mini" style="margin-bottom:12px" data-open="apps">← Apps</button>
    <div class="card"><label class="fl"><span>Nom de mon commerce</span><input class="in" id="bn" value="${esc(D.name)}"></label><div class="two"><label class="fl" style="flex:1"><span>Ville / adresse</span><input class="in" id="bc" value="${esc(D.city||'')}" placeholder="Ex. Goma"></label><label class="fl" style="flex:1"><span>WhatsApp</span><input class="in" id="bt" inputmode="tel" value="${esc(D.tel||'')}" placeholder="+243 …"></label></div><p class="lab" style="margin:0">Les commandes et messages arrivent sur ce WhatsApp.</p></div>
@@ -353,12 +355,12 @@ async function ownerApp(){const root=$('root');root.innerHTML='<div class="empty
    <button class="btn" data-savebr="1">Enregistrer ma marque</button>`}};
  function pbar(){const Br=S.br;if(!Br||!$('pw'))return;const t=Br.p.reduce((a,b)=>a+(+b||0),0);Br.p.forEach((p,i)=>{const e=$('pb'+i);if(e){e.style.width=(t?p/t*100:0)+'%';e.style.background=Br.c[i]}});$('pw').textContent=t===100?'Total : 100 % ✓':'Total : '+t+' % (vise 100 %)'}
 
- root.innerHTML=`<div class="app"><header class="bar"><div class="logo" id="blogo"></div><div class="tt"><b id="bname"></b><small>Vitriya OS</small></div><button class="mini g" data-sh="link">Mon lien</button></header><main class="body" id="body"></main><nav class="tabs" id="tabs" aria-label="Navigation"></nav><button class="vib" id="vib" aria-label="Ouvrir Coach Vi">Vi</button></div>`;
+ root.innerHTML=`<div class="app"><header class="bar"><div class="logo" id="blogo"></div><div class="tt"><b id="bname"></b><small>Vitriya OS</small></div><button class="mini g" data-sh="link">Mon lien</button></header><main class="body" id="body"></main><nav class="tabs" id="tabs" aria-label="Navigation"></nav><button class="vib" id="vib" aria-label="Ouvrir Coach Kehath">${window.VC?VC.face('wink'):'Vi'}</button></div>`;
  function render(keep){$('blogo').innerHTML=logoH(D.brand,D.name);$('bname').textContent=D.name;
-  $('tabs').innerHTML=TABS.map(t=>`<button aria-pressed="${S.tab===t[0]}" data-tab="${t[0]}">${t[1]}${t[0]==='cmd'&&UNSEEN?`<span class="dot">${UNSEEN}</span>`:''}</button>`).join('');
+  $('tabs').innerHTML=TABS.filter(t=>{const a=D.set.onb&&D.set.onb.apps;return !a||t[0]==='cmd'||t[0]==='apps'||a.includes(t[0])}).map(t=>`<button aria-pressed="${S.tab===t[0]}" data-tab="${t[0]}">${t[1]}${t[0]==='cmd'&&UNSEEN?`<span class="dot">${UNSEEN}</span>`:''}</button>`).join('');
   const y=scrollY;$('body').innerHTML=V[S.tab]();if(keep)scrollTo(0,y);if(S.tab==='apps'&&S.sub==='marque')pbar();
   document.title=UNSEEN?'('+UNSEEN+') '+D.name:D.name+' · Vitriya OS'}
- const go=t=>{S.tab=t;if(t!=='apps')S.sub=null;render();scrollTo(0,0);if(t==='cli')loadCli()};
+ const go=t=>{S.tab=t;if(t!=='apps')S.sub=null;render();scrollTo(0,0);if(t==='cli')loadCli();if(window.__vosEv)__vosEv('tab',t)};
  const O=id=>ORD.find(o=>o.id==id);
  async function setO(id,patch,msg){try{const r=await rpc('vt_order_set',{p_token:TOKEN,p_id:+id,p_patch:patch});const i=ORD.findIndex(o=>o.id==id);if(i>=0)ORD[i]=r;if(msg)toast(msg);loadOrders(true);CLI=null;return r}catch(e){toast(e.message)}}
  const invLink=o=>BASE+'?f='+o.key;
@@ -400,7 +402,7 @@ async function ownerApp(){const root=$('root');root.innerHTML='<div class="empty
    <div class="card"><div class="row"><span>Téléphone</span><b>${esc(c.tel)}</b></div><div class="row"><span>Commandes payées</span><b>${c.nb}</b></div><div class="row"><span>Dernière commande</span><b>${dl(c.last)}</b></div></div>
    ${c.stamps>=g?`<button class="btn" data-gift="${i}">Cadeau offert : carte à 0</button>`:''}<button class="btn g" data-stamp="${i}">+1 tampon à la main</button><a class="btn wa" target="_blank" rel="noopener" href="${waLink(c.tel,'Bonjour '+first(c.n)+' ! ')}">Écrire sur WhatsApp</a>`)},
   vi:()=>{const nw=ORD.filter(o=>o.st==='new'&&o.day>=TODAY).length,due=ORD.filter(o=>o.st==='conf').length;
-   sheet('Coach Vi',`<div class="vi"><div class="lab">Ce que je vois aujourd’hui</div><p>• ${nw} commande(s) à confirmer.</p><p>• ${due} facture(s) à encaisser.</p><p>• ${cnt(TODAY)} commande(s) pour aujourd’hui, sur ${cap(TODAY)||0} places.</p></div>
+   sheet(window.VC?VC.NAME:'Coach Vi',`<div class="vi"><div class="lab">Ce que je vois aujourd’hui</div><p>• ${nw} commande(s) à confirmer.</p><p>• ${due} facture(s) à encaisser.</p><p>• ${cnt(TODAY)} commande(s) pour aujourd’hui, sur ${cap(TODAY)||0} places.</p></div>
    <div id="vchat"></div><div class="lab">Pose-moi une question</div><div class="chips" style="margin:0">${VIQ().map((q,i)=>`<button data-viq="${i}">${esc(q[0])}</button>`).join('')}</div>`)}};
  function VIQ(){const m30=ORD.filter(o=>o.st==='paid'&&o.day>=addD(TODAY,-30));const ca=m30.reduce((s,o)=>s+o.tot,0);const nw=ORD.filter(o=>o.st==='new'&&o.day>=TODAY);
   return [['Que dois-je faire aujourd’hui ?',nw.length?`Confirme d’abord ${nw.length} commande(s) (onglet Commandes). Ensuite, envoie les factures des commandes confirmées, puis relance tes clients dans l’onglet Clients.`:'Rien d’urgent. Partage ton lien en statut WhatsApp avec une belle photo de ton meilleur produit.'],
@@ -410,6 +412,7 @@ async function ownerApp(){const root=$('root');root.innerHTML='<div class="empty
 
  root.addEventListener('click',async e=>{const b=e.target.closest('button');if(!b)return;const d=b.dataset;
   if(b.id==='vib')return SH.vi();
+  if(d.inst)return VC.install(true);if(d.onb)return osOnb(true);if(d.tut){D.set.tut={};save();return osTut()}
   if(d.tab)return go(d.tab);
   if(d.open){if(d.open==='marque'){S.tab='apps';S.sub='marque';S.br=null;render();scrollTo(0,0);return}if(d.open==='apps'){S.sub=null;S.br=null;applyBr(D.brand);return go('apps')}return go(d.open)}
   if(d.jday){S.jday=d.jday;const o=ORD.filter(x=>x.day===d.jday&&!x.seen&&x.st==='new');o.forEach(x=>setO(x.id,{seen:1}));return render(true)}
@@ -440,7 +443,7 @@ async function ownerApp(){const root=$('root');root.innerHTML='<div class="empty
   if(d.copy){try{await navigator.clipboard.writeText(d.copy);toast('Lien copié.')}catch(_){toast(d.copy)}return}
   if(d.fq){const id=d.fq;S.fc[id]=Math.max(0,(S.fc[id]||0)+ +d.v);$('fq'+id).textContent=S.fc[id];$('ftot').textContent=money(Object.entries(S.fc).reduce((s,[k,q])=>s+(P(k)?P(k).p*q:0),0));return}
   if(d.save==='new'){const n=$('fn').value.trim();if(n.length<2){$('ferr').textContent='Écris le nom du client.';return}b.disabled=true;
-   try{const r=await rpc('vt_order_owner_add',{p_token:TOKEN,p_cl:n,p_tel:$('ft').value,p_day:$('fd').value,p_items:Object.entries(S.fc).filter(([,q])=>q>0).map(([id,q])=>({id,q})),p_note:$('fno').value});S.jday=r.day;closeSheet();toast('Commande enregistrée pour le '+dl(r.day)+'.');loadOrders()}catch(x){$('ferr').textContent=x.message;b.disabled=false}return}
+   try{const r=await rpc('vt_order_owner_add',{p_token:TOKEN,p_cl:n,p_tel:$('ft').value,p_day:$('fd').value,p_items:Object.entries(S.fc).filter(([,q])=>q>0).map(([id,q])=>({id,q})),p_note:$('fno').value});S.jday=r.day;closeSheet();toast('Commande enregistrée pour le '+dl(r.day)+'.');loadOrders();if(window.__vosEv)__vosEv('order')}catch(x){$('ferr').textContent=x.message;b.disabled=false}return}
   if(d.wk){const w=+d.wk;D.set.wk[w]=Math.max(0,Math.min(999,(+D.set.wk[w]||0)+ +d.v));$('wkv'+w).textContent=D.set.wk[w]||'Fermé';DAYS().forEach(x=>{const e=$('exv'+x);if(e)e.textContent=cap(x)||'Fermé'});return}
   if(d.ex){const x=d.ex;D.set.ex[x]=Math.max(0,Math.min(999,cap(x)+ +d.v));$('exv'+x).textContent=cap(x)||'Fermé';$('exl'+x).textContent='jour spécial';return}
   if(d.savecap){Object.keys(D.set.ex).forEach(k=>{if(k<TODAY)delete D.set.ex[k]});b.disabled=true;await save();closeSheet();render(true);return toast('Maximum enregistré.')}
@@ -452,7 +455,7 @@ async function ownerApp(){const root=$('root');root.innerHTML='<div class="empty
   if(d.saveprod!=null){const n=$('pn').value.trim(),pr=+$('pp').value;if(!n||!(pr>0))return toast('Il faut un nom et un prix.');
    let p=d.saveprod?P(d.saveprod):null;if(!p){p={id:'p'+Date.now().toString(36),e:'🛍️'};D.prods.push(p)}
    Object.assign(p,{n,p:pr,d:$('pd').value.trim(),cat:$('pc').value,t:+$('pt').value,on:$('pon').checked?1:0});if(S.img)p.img=S.img;
-   b.disabled=true;await save();closeSheet();render(true);return toast(d.saveprod?'Produit modifié.':'Produit ajouté. Il est déjà dans ton lien.')}
+   b.disabled=true;await save();closeSheet();render(true);if(!d.saveprod&&window.__vosEv)__vosEv('prod');return toast(d.saveprod?'Produit modifié.':'Produit ajouté. Il est déjà dans ton lien.')}
   if(d.delprod){if(b.dataset.ok!=='1'){b.dataset.ok='1';b.textContent='Toucher encore pour supprimer';return}D.prods=D.prods.filter(p=>p.id!=d.delprod);await save();closeSheet();render(true);return toast('Produit supprimé.')}
   if(d.savecats){const c=$('catv').value.split('\n').map(x=>x.trim()).filter(Boolean);D.cats=c.length?[...new Set(c)]:['Produits'];await save();closeSheet();render(true);return toast('Catégories enregistrées.')}
   if(d.rw){$('fr').value=d.rw;return}
@@ -460,9 +463,49 @@ async function ownerApp(){const root=$('root');root.innerHTML='<div class="empty
   if(d.gift||d.stamp){const c=CLI[+(d.gift||d.stamp)];const g=+D.set.goal||10;try{const r=await rpc('vt_shop_client_set',{p_token:TOKEN,p_tel:c.tel,p_patch:{adj:d.gift?-g:1}});c.stamps=r.stamps;SH.cli(c);render(true);toast(d.gift?'Cadeau offert. La carte repart.':'+1 tampon.')}catch(x){toast(x.message)}return}
   if(d.viq){const q=VIQ()[+d.viq];$('vchat').insertAdjacentHTML('beforeend',`<div class="bub q">${esc(q[0])}</div><div class="bub a">${esc(q[1])}</div>`);$('vchat').lastElementChild.scrollIntoView({block:'nearest'});return}});
  $('sh').addEventListener('change',async e=>{const t=e.target;if(t.id==='pimg'&&t.files[0]){try{S.img=await shrink(t.files[0],520);$('pprev').innerHTML=`<div class="pic" style="width:76px;height:76px;background-image:url('${S.img}')"></div>`}catch(_){toast('Image illisible.')}}});
- render();await loadOrders();}
+ render();await loadOrders();
+ /* ---------- Coach Kehath : choix des apps + tuto ---------- */
+ try{localStorage.setItem('vt-last','os')}catch(_){}
+ function osOnb(again){return new Promise(res=>{if(!window.VC)return res();
+  const APPS2=[['cmd','Commandes & Agenda','Je reçois mes commandes et je règle mes places par jour',1],['comptoir','Comptoir','J’encaisse et j’envoie mes factures sur WhatsApp',1],['menu','Catalogue','Je mets mes produits et mes prix',1],['cli','Clients','Mes clients reviennent grâce aux tampons',1],['pil','Pilote','Je vois combien je gagne',1],['scan','Scan','Je scanne et j’encaisse en 1 geste',0],['stock','Stock','Je sais ce qui reste et ce qui manque',0],['salle','Salle','Mes clients commandent depuis leur table',0],['equipe','Équipe','Mes employés, avec leurs droits',0]];
+  const ACT={'Sur commande':['cmd','comptoir','menu','cli','pil'],'Boutique':['comptoir','menu','cli','pil','scan','stock'],'Restaurant / café':['cmd','comptoir','menu','cli','pil','salle'],'Salon / service':['cmd','comptoir','cli','pil']};
+  let act=(D.set.onb&&D.set.onb.act)||null,sel=(D.set.onb&&D.set.onb.all)||[];
+  const ov=VC.page('');const col=ov.querySelector('.vc-col');
+  const draw=()=>{col.innerHTML=`<div class="vc-logo"><img src="../icon-vitriya-192.png"><b>VITRIYA OS</b></div><div class="vc-lab">${again?'Tes apps':'Bienvenue'}</div><h1>Que fais-tu&nbsp;?</h1><p class="vc-sub">On coche les bonnes apps pour toi. Tu peux changer quand tu veux.</p>
+   <div style="display:flex;flex-wrap:wrap;gap:8px;margin-bottom:18px">${Object.keys(ACT).map(a=>`<button class="vc-b ${a===act?'k':'g'}" data-act="${a}">${a}</button>`).join('')}</div>
+   ${act?`<div class="vc-lab" style="margin-bottom:10px">Tes apps</div>${APPS2.map(x=>`<button class="vc-ch" data-ap="${x[0]}" style="padding:12px;${sel.includes(x[0])?'border-color:#0A0A0A;background:#FAFAF8':''}"><i class="${x[0]==='comptoir'?'r':''}" style="width:40px;height:40px;border-radius:12px;color:#fff;font-weight:800">${x[1][0]}</i><div><b style="font-size:15px">Vi ${x[1]}${x[3]?'':' <small style="color:#EF0606;font-size:11px">BIENTÔT</small>'}</b><span>${x[2]}</span></div><span class="vc-ar" style="font-size:18px;color:${sel.includes(x[0])?'#EF0606':'#ccc'}">${sel.includes(x[0])?'●':'○'}</span></button>`).join('')}
+   <div style="position:sticky;bottom:0;background:#fff;padding:12px 0 4px"><div style="display:flex;gap:6px;justify-content:center;flex-wrap:wrap;margin-bottom:10px">${sel.map(k=>{const x=APPS2.find(z=>z[0]===k);return `<span style="display:flex;flex-direction:column;align-items:center;font-size:10px;font-weight:700;animation:vcjump .35s both"><i style="width:32px;height:32px;border-radius:10px;background:${k==='comptoir'?'#EF0606':'#0A0A0A'};color:#fff;display:grid;place-items:center;font-style:normal;font-weight:800">${x[1][0]}</i>${x[1].split(' ')[0]}</span>`}).join('')}</div><button class="vc-b vc-wide" style="max-width:none" data-done="1">${again?'Enregistrer':'Ouvrir mon business'}</button></div>`:''}`};
+  draw();
+  ov.addEventListener('click',async e=>{const b=e.target.closest('button');if(!b)return;
+   if(b.dataset.act){act=b.dataset.act;sel=[...ACT[act]];VC.snd.pop();return draw()}
+   if(b.dataset.ap){const k=b.dataset.ap;if(sel.includes(k))sel=sel.filter(x=>x!==k);else{sel.push(k);VC.snd.pop()}return draw()}
+   if(b.dataset.done){const tabs=[];if(sel.includes('menu'))tabs.push('menu');if(sel.includes('cli'))tabs.push('cli');if(sel.includes('pil'))tabs.push('pil');
+    D.set.onb={act,all:sel,apps:tabs};await save();VC.clear();render();if(!again)VC.snd.win();res()}})})}
+ const TUT=()=>D.set.tut||(D.set.tut={});
+ const tdone=k=>{TUT()[k]=1;save()};
+ const prenom=()=>{try{return (JSON.parse(atob(TOKEN.split('.')[1]||''))||{}).n||''}catch(_){return ''}};
+ async function osTut(){if(!window.VC)return;const T=TUT();if(T.off)return;
+  if(!T.hello){const r=await VC.say('Salut ! Moi c’est '+VC.NAME+'. Je te montre ton business en 3 gestes.',{btn:'Montre-moi',skip:1,shade:1,mood:'happy'});if(!r){T.off=1;return save()}tdone('hello')}
+  if(!T.first){if(S.tab!=='cmd')go('cmd');const r=await VC.spot('[data-sh="new"]','Touche « + Je remplis » pour noter ta première commande.');if(!r){T.off=1;return save()}
+   setTimeout(()=>VC.say('Écris le nom du client, choisis le jour et les produits, puis touche « Enregistrer ».',{top:1,auto:6000,mood:'talk'}),350);return}
+ }
+ async function afterFirst(){const T=TUT();if(T.first)return;tdone('first');
+  await VC.win('Bravo !','Ta première commande est notée. Quand tu la confirmes, la facture part sur WhatsApp.','🔥 Jour 1 · Première commande');
+  await VC.install();
+  if(S.tab!=='cmd')go('cmd');await VC.spot('[data-sh="link"]','Voici ton lien. Envoie-le à tes clients : ils commandent seuls, et tu es prévenu.')}
+ const TABT={menu:[['[data-sh="prod"]','Ajoute ton premier produit : une photo, un nom, un prix. Il apparaît tout de suite dans ton lien.']],
+  cli:[[null,'Ici, tes clients. Chaque commande payée = 1 tampon. Au bout de la carte, un cadeau.'],[null,'Ceux qui ne reviennent plus apparaissent ici. Touche « Relancer » : le message part sur WhatsApp.']],
+  pil:[[null,'Ici, tes chiffres des 30 derniers jours et tes meilleurs jours.'],[null,'Une question ? Touche-moi en bas à droite.']],
+  apps:[[null,'Ici, toutes tes apps. Tu ajoutes Stock, Salle et les autres dès qu’elles sont prêtes.']]};
+ window.__vosEv=async(ev,a)=>{if(!window.VC)return;const T=TUT();
+  if(ev==='order'&&!T.first&&!T.off)return afterFirst();
+  if(ev==='prod'&&!T.prod1){tdone('prod1');return VC.win('Ton premier produit est en ligne !','Tes clients le voient déjà dans ton lien.','⭐ Catalogue lancé')}
+  if(ev==='tab'&&TABT[a]&&!T['t_'+a]&&!T.off){tdone('t_'+a);await new Promise(r=>setTimeout(r,250));for(const [sel,txt] of TABT[a]){const r=sel?await VC.spot(sel,txt):await VC.say(txt,{btn:'Suivant',skip:1,mood:'talk'});if(!r){T.off=1;save();break}}}};
+ if(window.VC){if(!D.set.onb)await osOnb();osTut()}
+}
 
 /* ---------- routeur ---------- */
+try{if('serviceWorker' in navigator)navigator.serviceWorker.register('/sw.js').catch(()=>{})}catch(_){}
 if(Q.get('f'))docPage(Q.get('f'));
 else if(Q.get('s'))shopPage(Q.get('s'));
 else if(TOKEN)ownerApp();

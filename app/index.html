@@ -1,4 +1,4 @@
-<!doctype html><html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"></head><body><title>Vitriya</title>
+<!doctype html><html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><script src="coach.js?v=65"></script></head><body><title>Vitriya</title>
 <meta name="claude:viewport-fit-sides" content="cover">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -1442,7 +1442,7 @@ let VIQ=[],VIL=15;
 const OBJ=[['Publier des carrousels',8,20],['Faire des bilans',4,10],['Nouveaux patients',2,5]];
 V.coach=()=>head('Coaching IA','Coach Vi t’aide à atteindre tes objectifs du mois')+
  `<div class="grid g21"><div class="card"><div style="display:flex;justify-content:space-between;align-items:center;gap:10px"><div class="lab">Coach Vi</div><span class="pill p-mut">${VIL-VIQ.length} / ${VIL} questions aujourd’hui</span></div>
- <div class="vichat">${VIQ.length?VIQ.map(m=>`<div class="vq">${esc(m.q)}</div><div class="va">${esc(m.a)}</div>`).join(''):`<div class="va">Salut ${esc((ME.n||'').split(' ')[0])} 👋 Pose-moi une question : une idée de carrousel, comment répondre à un patient, comment tenir ton objectif.</div>`}</div>
+ <div class="vichat">${VIQ.length?VIQ.map(m=>`<div class="vq">${esc(m.q)}</div><div class="va vk">${esc(m.a)}</div>`).join(''):`<div class="va vk">Salut ${esc((ME.n||'').split(' ')[0])} 👋 Pose-moi une question : une idée de carrousel, comment répondre à un patient, comment tenir ton objectif.</div>`}</div>
  <div style="display:flex;gap:8px;margin-top:10px"><input id="viq" placeholder="Écris ta question…" style="flex:1;min-width:0;border:1px solid var(--line);background:var(--soft);border-radius:999px;padding:10px 14px"><button class="btn red" data-act="viAsk" aria-label="Envoyer">${ic('send')}</button></div>
  <div class="filters" style="margin-top:10px">${['Une idée de carrousel pour demain','Comment relancer un patient ?','Fais-moi un mini-programme pour ma semaine'].map(s=>`<button class="chip" data-act="viSug" data-s="${esc(s)}">${s}</button>`).join('')}</div></div>
  <div class="grid" style="align-content:start"><div class="card"><div class="lab">Mes objectifs de novembre</div>${OBJ.map(o=>`<div style="margin-top:12px"><div style="display:flex;justify-content:space-between;font-size:14px"><span>${o[0]}</span><b class="num">${o[1]}/${o[2]}</b></div><div class="bar"><i style="width:${o[1]/o[2]*100}%"></i></div></div>`).join('')}</div>
@@ -2058,7 +2058,7 @@ const QS=new URLSearchParams(location.search);
 const GO=(QS.get('go')||'').toLowerCase();
 const INSTH=location.hash==='#installer';
 const RTID=QS.get('r');
-(function(){if(!LIVE)return;try{const h=document.head,k=GO==='dpt'?'dpt':GO==='business'?'business':'vitriya';const add=(t,a)=>{const e=document.createElement(t);Object.entries(a).forEach(([x,y])=>e.setAttribute(x,y));h.appendChild(e)};
+(function(){if(!LIVE)return;try{const h=document.head,k='vitriya';const add=(t,a)=>{const e=document.createElement(t);Object.entries(a).forEach(([x,y])=>e.setAttribute(x,y));h.appendChild(e)};
  add('link',{rel:'manifest',href:'manifest-'+k+'.json'});add('link',{rel:'apple-touch-icon',href:'icon-'+k+'-192.png'});add('link',{rel:'icon',href:'icon-'+k+'-192.png'});
  add('meta',{name:'apple-mobile-web-app-capable',content:'yes'});add('meta',{name:'mobile-web-app-capable',content:'yes'});add('meta',{name:'apple-mobile-web-app-status-bar-style',content:'black'});add('meta',{name:'theme-color',content:'#000000'});
  add('meta',{name:'apple-mobile-web-app-title',content:k==='dpt'?'DPT Team':k==='business'?'Business':'Vitriya'});
@@ -2210,7 +2210,7 @@ function viLoad(){if(!LIVE||!TOKEN)return;rpc('vt_ai_today',{p_token:TOKEN}).the
 const VIERR={IA_NON_ACTIVEE:'Coach Vi arrive très bientôt. On termine son activation.',QUOTA_ATTEINT:'Tu as utilisé tes questions du jour. À demain !',ABONNEMENT_EXPIRE:'Ton essai est terminé. Active ton abonnement pour continuer avec Coach Vi.',SESSION_EXPIREE:'Ta session a expiré. Reconnecte-toi.',CREDIT_IA_EPUISE:'Coach Vi fait une pause. Réessaie un peu plus tard.',IA_INDISPONIBLE:'Coach Vi n’a pas pu répondre. Réessaie dans un instant.'};
 function viCard28(){const H=VIL2.hist;const first=esc(((CUR&&CUR.name)||ME.n||'').split(' ')[0]);
  return `<div class="card"><div style="display:flex;justify-content:space-between;align-items:center;gap:10px"><div class="lab">Coach Vi</div><span class="pill p-mut">${VIL2.left} / ${VIL2.lim} questions aujourd’hui</span></div>
- <div class="vichat" id="vichat" style="max-height:min(55vh,460px);overflow-y:auto">${H.length?H.map(m=>`<div class="vq">${esc(m.q)}</div><div class="va" style="white-space:pre-wrap">${esc(m.a)}</div>`).join(''):`<div class="va">Salut ${first} 👋 Pose-moi une question : une idée de carrousel, comment répondre à un patient, comment tenir ton objectif.</div>`}${VIL2.busy?'<div class="va" style="opacity:.7">Coach Vi réfléchit…</div>':''}</div>
+ <div class="vichat" id="vichat" style="max-height:min(55vh,460px);overflow-y:auto">${H.length?H.map(m=>`<div class="vq">${esc(m.q)}</div><div class="va vk" style="white-space:pre-wrap">${esc(m.a)}</div>`).join(''):`<div class="va vk">Salut ${first} 👋 Pose-moi une question : une idée de carrousel, comment répondre à un patient, comment tenir ton objectif.</div>`}${VIL2.busy?'<div class="va vk" style="opacity:.7">Coach Vi réfléchit…</div>':''}</div>
  <div style="display:flex;gap:8px;margin-top:10px"><input id="viq" maxlength="1200" placeholder="Écris ta question…" style="flex:1;min-width:0;border:1px solid var(--line);background:var(--soft);border-radius:999px;padding:10px 14px" ${VIL2.busy?'disabled':''}><button class="btn red" data-act="viAsk" aria-label="Envoyer" ${VIL2.busy?'disabled':''}>${ic('send')}</button></div>
  <div class="filters" style="margin-top:10px">${['Une idée de carrousel pour demain','Comment relancer un patient ?','Fais-moi un mini-programme pour ma semaine'].map(s=>`<button class="chip" data-act="viSug" data-s="${esc(s)}">${s}</button>`).join('')}</div>
  <p class="note" style="margin:10px 0 0">Coach Vi donne des conseils business. Il ne remplace pas un médecin et ne promet jamais de guérison.</p></div>`}
@@ -2742,6 +2742,85 @@ function vtAlert(t,b){try{toast(t)}catch(e){}
  try{if('Notification' in window&&Notification.permission==='granted'&&document.visibilityState!=='visible')new Notification(t,{body:b||'',icon:'icon-vitriya-192.png'})}catch(e){}}
 document.addEventListener('click',()=>{try{VTAC=VTAC||new (window.AudioContext||window.webkitAudioContext)();VTAC.resume()}catch(e){}try{if(LIVE&&TOKEN&&'Notification' in window&&Notification.permission==='default')Notification.requestPermission()}catch(e){}},{once:true});
 {const _cp61=chatPull;chatPull=function(){const n0=unreadC();return _cp61().then(()=>{const n1=unreadC();if(n1>n0&&!(onChatV()&&document.visibilityState==='visible'))vtAlert(n1-n0>1?(n1-n0)+' nouveaux messages':'Nouveau message','Discussions de ton équipe')})}}
+/* v65 : nouvel accueil sobre (Mes apps), Coach Kehath, accueil des nouveaux, annonce, icône unique Vitriya */
+(function(){const st=document.createElement('style');st.textContent=`
+.h5{max-width:1100px;margin:0 auto}
+.h5 .hero5{position:relative;border-radius:26px;overflow:hidden;background:#0A0A0A;color:#fff;padding:28px;display:grid;grid-template-columns:1.1fr .9fr;gap:20px}
+.h5 .hero5 h1{font-size:clamp(32px,5vw,54px);line-height:.98;letter-spacing:-.035em;margin:8px 0 10px;font-weight:800;color:#fff}.h5 .hero5 h1 em{font-weight:500}
+.h5 .l5{font-size:11px;letter-spacing:.22em;text-transform:uppercase;color:#9a9a9a;display:flex;align-items:center;gap:8px}.h5 .l5:before{content:"";width:6px;height:6px;border-radius:50%;background:#EF0606}
+.h5 .hero5 p{color:#bdbdbd;margin:0;font-size:15px}
+.h5 .glow5{position:absolute;right:-60px;top:-60px;width:420px;height:420px;border-radius:50%;background:radial-gradient(circle,rgba(239,6,6,.45),transparent 62%);pointer-events:none}
+.h5 .kp5{position:relative;display:grid;grid-template-columns:1fr 1fr;gap:10px;align-content:end}
+.h5 .kp5 div{background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.1);border-radius:18px;padding:14px 16px}.h5 .kp5 div.r{background:#EF0606;border-color:#EF0606}
+.h5 .kp5 b{display:block;font-size:28px;letter-spacing:-.03em;color:#fff}.h5 .kp5 span{font-size:12.5px;color:#d0d0d0}
+.h5 .coach5{display:flex;gap:12px;align-items:center;margin-top:16px;position:relative;cursor:pointer}.h5 .coach5 .vc-face{width:52px;height:52px}
+.h5 .coach5 .t{background:#fff;color:#0A0A0A;border-radius:16px 16px 16px 4px;padding:10px 14px;font-size:14px;font-weight:600;line-height:1.35}.h5 .coach5 .t small{display:block;color:#EF0606;font-size:10.5px;font-weight:800;letter-spacing:.12em}
+.h5 .sec5{display:flex;align-items:baseline;gap:12px;margin:34px 0 14px;flex-wrap:wrap}.h5 .sec5 h2{margin:0;font-size:24px;letter-spacing:-.03em}.h5 .sec5 span{color:var(--mut);font-size:14px}
+.h5 .mine5{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:12px}
+.h5 .big5{display:flex;gap:14px;align-items:center;text-align:left;border:1px solid var(--line);border-radius:22px;padding:18px;background:var(--card);color:var(--ink);cursor:pointer;font:inherit;width:100%;transition:.15s}.h5 .big5:hover{transform:translateY(-2px)}
+.h5 .big5 i{width:54px;height:54px;border-radius:16px;display:grid;place-items:center;flex:none;background:#0A0A0A;font-style:normal;color:#fff;font-weight:800}.h5 .big5 i.r{background:#EF0606}.h5 .big5 i svg{width:26px;height:26px}
+.h5 .big5 b{font-size:17px;display:block}.h5 .big5 p{margin:2px 0 0;font-size:13px;color:var(--mut)}.h5 .big5 .al{color:#EF0606;font-weight:700;font-size:12.5px;margin-top:6px}
+.h5 .big5.add{border-style:dashed}.h5 .big5.add i{background:var(--soft);color:var(--mut)}
+.h5 .grid5{display:grid;grid-template-columns:repeat(auto-fill,minmax(104px,1fr));gap:14px}
+.h5 .ap5{display:flex;flex-direction:column;align-items:center;gap:8px;text-align:center;background:none;border:0;color:var(--ink);font:inherit;cursor:pointer;padding:8px 2px;border-radius:16px}
+.h5 .ap5 i{width:62px;height:62px;border-radius:18px;display:grid;place-items:center;background:#0A0A0A;color:#fff;font-style:normal;font-weight:800;font-size:20px;box-shadow:0 10px 22px -12px rgba(0,0,0,.5)}.h5 .ap5 i.r{background:#EF0606}.h5 .ap5 i svg{width:28px;height:28px}
+.h5 .ap5 b{font-size:13px}.h5 .ap5 small{font-size:11px;color:var(--mut);margin-top:-5px}.h5 .ap5.soon i{opacity:.35}
+@media(max-width:820px){.h5 .hero5{grid-template-columns:1fr;padding:22px}.h5 .grid5{grid-template-columns:repeat(4,1fr);gap:8px}.h5 .ap5 i{width:56px;height:56px}.h5 .ap5 small{display:none}}
+.va.vk{position:relative;margin-left:40px}.va.vk:before{content:"";position:absolute;left:-40px;bottom:0;width:32px;height:32px;border-radius:50%;background:url(coach/face-talk.png) center/cover}
+`;document.head.appendChild(st)})();
+const I5={grid:'<rect x="3" y="3" width="7" height="7" rx="2"/><rect x="14" y="3" width="7" height="7" rx="2"/><rect x="3" y="14" width="7" height="7" rx="2"/><rect x="14" y="14" width="7" height="7" rx="2"/>',tribe:'<circle cx="9" cy="8" r="3.5"/><path d="M2.5 20c.8-3.6 3.4-5.5 6.5-5.5s5.7 1.9 6.5 5.5"/><path d="M16 4.5a3.5 3.5 0 0 1 0 7M18 14.8c1.8.7 3 2.4 3.5 5.2"/>',biz:'<rect x="3" y="7" width="18" height="13" rx="2"/><path d="M8 7V5h8v2M3 12h18"/>',plus:'<path d="M12 5v14M5 12h14"/>',cmd:'<path d="M4 7h16l-1.5 12h-13z"/><path d="M8 7V5a4 4 0 0 1 8 0v2"/>',cat:'<rect x="4" y="3" width="16" height="18" rx="2"/><path d="M8 8h8M8 12h8M8 16h5"/>',cal:'<rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/>',cli:'<circle cx="12" cy="8" r="4"/><path d="M4 21c1-4 4-6 8-6s7 2 8 6"/>',pil:'<path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/>',mq:'<circle cx="12" cy="12" r="9"/><circle cx="8.5" cy="10" r="1.3"/><circle cx="12" cy="7.5" r="1.3"/><circle cx="15.5" cy="10" r="1.3"/>',deal:'<path d="M4 4h10l6 6-10 10-6-6z"/>',shop:'<path d="M3 9l1.5-5h15L21 9M4 9v11h16V9M3 9h18"/>',adm:'<path d="M12 3l8 4v5c0 5-3.5 8-8 9-4.5-1-8-4-8-9V7z"/>'};
+const sv5=k=>'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">'+I5[k]+'</svg>';
+function rep5(){let msg=0,act=0,pat=0;try{msg=unreadC()}catch(e){}try{act=M.filter(waTodo).length}catch(e){}try{pat=(PAT||[]).length}catch(e){}return {msg,act,pat}}
+V.home=()=>{try{localStorage.setItem('vt-last','home')}catch(e){}
+ const fn=LIVE?(CUR?esc(CUR.name.split(' ')[0]):''):'Kehath',R=rep5();
+ const d=new Date().toLocaleDateString('fr-FR',{weekday:'long',day:'numeric',month:'long'});
+ const tip=R.msg?`Tu as ${R.msg} nouveau${R.msg>1?'x':''} message${R.msg>1?'s':''}. Va voir ta tribu.`:R.act?`${R.act} action${R.act>1?'s':''} à faire avec ton équipe aujourd’hui.`:'Ouvre Vitriya OS : tes commandes et tes factures t’attendent.';
+ const os=[['cmd','Comptoir','Commandes, factures','r'],['cat','Catalogue','Produits, prix','menu'],['cal','Agenda','Places par jour','cmd'],['cli','Clients','Tampons, relances','cli'],['pil','Pilote','Tes chiffres','pil'],['mq','Marque','Logo, couleurs','apps']];
+ return `<div class="h5"><section class="hero5"><div class="glow5"></div><div style="position:relative"><div class="l5">${d}</div><h1>Bonjour ${fn}.<br><em>Voici ta journée.</em></h1><p>Tout ton business au même endroit.</p>
+ <div class="coach5" data-act="coachHi">${window.VC?VC.face(R.msg||R.act?'think':'happy'):''}<div class="t"><small>${window.VC?VC.NAME.toUpperCase():'COACH'}</small>${tip}</div></div></div>
+ <div class="kp5"><div class="r"><b>${R.msg}</b><span>Nouveaux messages</span></div><div><b>${R.act}</b><span>Actions équipe</span></div><div><b>${R.pat}</b><span>Patients suivis</span></div><div><b>OS</b><span>Ton business</span></div></div></section>
+ <div class="sec5"><h2>Mes apps</h2><span>Ce que tu utilises</span></div>
+ <div class="mine5"><button class="big5" data-act="goOS"><i class="r">${sv5('grid')}</i><div><b>Vitriya OS</b><p>Gérer ton business</p><div class="al">Commandes, factures, clients</div></div></button>
+ <button class="big5" data-act="goTeam"><i>${sv5('tribe')}</i><div><b>Vi Tribe</b><p>Ton équipe, la formation, les discussions</p>${R.msg?`<div class="al">${R.msg} message${R.msg>1?'s':''}</div>`:''}</div></button>
+ <button class="big5" data-act="goBiz"><i>${sv5('biz')}</i><div><b>Mon business Tribe</b><p>Patients, bilans, factures</p>${R.pat?`<div class="al">${R.pat} patient${R.pat>1?'s':''}</div>`:''}</div></button>
+ ${window.VC&&!VC.isStandalone()?`<button class="big5 add" data-act="instV"><i>${sv5('plus')}</i><div><b>Vitriya sur mon téléphone</b><p>Une icône Vitriya sur ton écran</p></div></button>`:''}</div>
+ ${isAdm()?`<div class="sec5"><h2>Admin</h2><span>Visible par toi seul</span></div><div class="grid5"><button class="ap5" data-open="admin"><i class="r">${sv5('adm')}</i><b>Admin Vitriya</b></button></div>`:''}
+ <div class="sec5"><h2>Vitriya OS</h2><span>Gérer ton business</span></div>
+ <div class="grid5">${os.map(a=>`<button class="ap5" data-act="goOS" data-t="${a[3]==='r'?'cmd':a[3]}"><i class="${a[3]==='r'?'r':''}">${sv5(a[0])}</i><b>${a[1]}</b><small>${a[2]}</small></button>`).join('')}</div>
+ <div class="sec5"><h2>Vitriya Suite</h2><span>Vendre en ligne</span></div>
+ <div class="grid5"><button class="ap5" data-act="goTeam"><i>${sv5('tribe')}</i><b>Vi Tribe</b><small>Communauté</small></button>${[['deal','Vi Deal'],['tribe','Vi Partner'],['shop','Vi Shop'],['cat','Vi Launch']].map(a=>`<button class="ap5 soon" data-act="soon5" data-n="${a[1]}"><i>${sv5(a[0])}</i><b>${a[1]}</b><small>Bientôt</small></button>`).join('')}</div></div>`};
+Object.assign(XA,{
+ goOS:(t)=>{const k=t&&t.dataset&&t.dataset.t;location.href='/os/'+(k?'?t='+k:'')},
+ goTeam:()=>{S.app='tribe';S.comm=1;S.view='team';render();scrollTo(0,0)},
+ goBiz:()=>{S.app='tribe';S.comm=1;S.view='biz';S2.btab='bdash';render();scrollTo(0,0)},
+ instV:()=>window.VC&&VC.install(true),
+ soon5:(t)=>toast((t.dataset.n||'Cette app')+' arrive bientôt.'),
+ coachHi:()=>{if(!window.VC)return;const R=rep5();VC.say(`Ton rapport du jour : ${R.msg} nouveau(x) message(s), ${R.act} action(s) équipe, ${R.pat} patient(s) suivi(s). ${R.msg?'Commence par tes messages.':'Ouvre Vitriya OS pour tes commandes.'}`,{btn:'Merci !',mood:'talk'})}
+});
+/* l'icône Vitriya rouvre le dernier espace */
+try{if(LIVE&&localStorage.getItem('vt-token')&&!location.search&&(matchMedia('(display-mode: standalone)').matches||navigator.standalone)&&localStorage.getItem('vt-last')==='os')location.replace('/os/')}catch(e){}
+/* rapport du jour + annonce aux membres + icône, une fois sur l'accueil */
+let H5ONCE=false;const _render65=render;render=function(){_render65.apply(this,arguments);
+ if(H5ONCE||!window.VC||!LIVE||!TOKEN||S.app!=='home')return;H5ONCE=true;
+ setTimeout(async()=>{if(S.app!=='home')return;const r=await VC.announce('os-launch',{title:'Vitriya OS est là 🎉',text:'Gère ton business : commandes, factures envoyées sur WhatsApp, clients fidèles. Et une seule icône Vitriya sur ton téléphone.',btn:'Découvrir Vitriya OS'});
+  if(r){location.href='/os/';return}
+  const k='vc-rep-'+new Date().toISOString().slice(0,10);if(!VC.ls.g(k)){VC.ls.s(k,'1');const R=rep5();await VC.say(`Salut ${CUR?CUR.name.split(' ')[0]:''} ! Ton rapport du jour : ${R.msg} message(s), ${R.act} action(s) équipe, ${R.pat} patient(s).`,{btn:'Merci !',mood:'happy',auto:12000})}
+  VC.install()},900)};
+/* première visite : vidéo d'accueil puis « Que veux-tu faire ? » */
+function welcome65(){if(!window.VC)return;VC.ls.s('vc-welc','1');
+ VC.video([['Bienvenue sur Vitriya.','Moi, c’est '+VC.NAME+'. Je t’accompagne.','happy'],['Tes commandes, tes factures, tes clients.','Tout dans ton téléphone.','talk'],['Tu vends. Le reste suit tout seul.','On commence ?','wink']],{btn:'Commencer'}).then(()=>{
+  const ov=VC.page(`<div class="vc-logo"><img src="icon-vitriya-192.png"><b>VITRIYA</b></div><div class="vc-lab">Bienvenue</div><h1>Que veux-tu faire&nbsp;?</h1><p class="vc-sub">Tu pourras tout changer plus tard.</p>
+  <button class="vc-ch" data-w="os"><i class="r">${sv5('grid').replace('currentColor','#fff')}</i><div><b>Gérer mon business</b><span>Commandes, factures, clients</span></div><span class="vc-ar">›</span></button>
+  <button class="vc-ch" data-w="suite"><i>${sv5('shop').replace('currentColor','#fff')}</i><div><b>Vendre en ligne</b><span>Boutique, affiliés · bientôt</span></div><span class="vc-ar">›</span></button>
+  <button class="vc-ch" data-w="tribe"><i>${sv5('tribe').replace('currentColor','#fff')}</i><div><b>Rejoindre ma tribu</b><span>J’ai un code d’invitation</span></div><span class="vc-ar">›</span></button>
+  <button class="vc-skip" style="width:100%;margin-top:10px;font-size:14px" data-w="login">J’ai déjà un compte</button>`);
+  ov.addEventListener('click',e=>{const b=e.target.closest('[data-w]');if(!b)return;const w=b.dataset.w;VC.snd.tap();
+   if(w==='os'){location.href='/os/?inscription';return}
+   if(w==='suite'){VC.say('Vitriya Suite ouvre bientôt. Je te préviens dès que c’est prêt !',{btn:'OK',mood:'wink'});return}
+   VC.clear();S2.amode=w==='tribe'?'signup':'login';render()})})}
+if(LIVE&&!TOKEN&&!location.search&&!VC_SEEN())setTimeout(welcome65,300);
+function VC_SEEN(){try{return !!localStorage.getItem('vc-welc')}catch(e){return true}}
+
 const BILID=(RTID||ENQ)?null:(new URLSearchParams(location.search)).get('bilan');
 if(BILID){[...document.body.children].forEach(e=>{if(!/^(STYLE|SCRIPT|LINK|META|TITLE)$/.test(e.tagName))e.style.display='none'});const pd=document.createElement('div');pd.id='pubform';pd.style.cssText='min-height:100vh;background:#EFEEE8;color:#111;padding:24px max(16px,env(safe-area-inset-right)) 48px max(16px,env(safe-area-inset-left))';pd.innerHTML='<div style="max-width:640px;margin:0 auto"><p style="color:#666;text-align:center;padding:60px 0">Ouverture du bilan…</p></div>';document.body.appendChild(pd);document.body.style.background='#EFEEE8';
  const box=pd.firstChild,A={};
