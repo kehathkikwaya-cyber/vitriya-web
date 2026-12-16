@@ -1,0 +1,373 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Pro SARL · maquette</title>
+<meta name="claude:search" content="Maquette cliquable d'une application de mise en relation avec des techniciens disponibles (mécanicien, électricien, plombier, nettoyage, transport). On bascule entre l'espace client, l'espace technicien et l'espace admin avec ses paramètres. Design blanc, vert forêt et noir, responsive téléphone et ordinateur.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light;--g:#0E4D2E;--g2:#E8F1EC;--g3:#16683F;--ink:#0B0B0B;--mut:#6B6F6C;--line:#ECEDEB;--bg:#fff;--soft:#F7F8F7}
+*{box-sizing:border-box;min-width:0}
+html,body{background:#fff}
+body{margin:0;color:var(--ink);font:15px/1.5 Manrope,system-ui,sans-serif;overflow-x:clip;-webkit-font-smoothing:antialiased}
+button,input,select,textarea{font:inherit;color:inherit}
+button{cursor:pointer;border:0;background:none;padding:0}
+input,select,textarea{font-size:16px;width:100%;border:1px solid var(--line);border-radius:14px;padding:13px 14px;background:#fff;outline:0}
+input:focus,select:focus,textarea:focus{border-color:var(--g)}
+:focus-visible{outline:2px solid var(--g);outline-offset:2px}
+svg{flex:none}
+.top{position:sticky;top:0;z-index:30;background:rgba(255,255,255,.92);backdrop-filter:blur(12px);border-bottom:1px solid var(--line)}
+.topin{max-width:1240px;margin:auto;display:flex;align-items:center;gap:16px;padding:12px 20px;flex-wrap:wrap}
+.brand{display:flex;align-items:center;gap:10px;font-weight:800;font-size:18px;letter-spacing:-.02em}
+.tabs{display:flex;background:var(--soft);border-radius:999px;padding:4px;margin-left:auto}
+.tabs button{padding:9px 16px;border-radius:999px;font-weight:600;font-size:14px;color:var(--mut);min-height:40px}
+.tabs button.on{background:var(--ink);color:#fff}
+.note{font-size:12px;color:var(--mut);width:100%;text-align:right;margin-top:-4px}
+main{max-width:1240px;margin:auto;padding:24px 20px 120px}
+h1{font-size:clamp(28px,4.4vw,44px);line-height:1.05;letter-spacing:-.035em;margin:0 0 8px;font-weight:800}
+h2{font-size:20px;letter-spacing:-.02em;margin:0 0 14px;font-weight:800}
+h3{font-size:16px;margin:0;font-weight:700}
+p{margin:0}
+.mut{color:var(--mut)}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:50px;padding:0 20px;border-radius:16px;font-weight:700;background:var(--g);color:#fff;transition:transform .15s}
+.btn:active{transform:scale(.98)}
+.btn.ghost{background:#fff;color:var(--ink);border:1px solid var(--line)}
+.btn.dark{background:var(--ink)}
+.btn.full{width:100%}
+.card{border:1px solid var(--line);border-radius:22px;background:#fff}
+.chip{display:inline-flex;align-items:center;gap:6px;padding:5px 10px;border-radius:999px;background:var(--soft);font-size:12.5px;font-weight:600}
+.chip.g{background:var(--g2);color:var(--g)}
+.dot{width:8px;height:8px;border-radius:50%;background:#19A35B;box-shadow:0 0 0 4px rgba(25,163,91,.15)}
+.row{display:flex;align-items:center;gap:12px}
+.grid{display:grid;gap:16px}
+.back{display:inline-flex;align-items:center;gap:6px;font-weight:600;color:var(--mut);margin-bottom:16px;min-height:40px}
+/* client */
+.hero{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:28px;align-items:stretch;margin-bottom:34px}
+.search{display:flex;align-items:center;gap:10px;border:1px solid var(--line);border-radius:18px;padding:4px 6px 4px 16px;margin:20px 0 14px}
+.search input{border:0;padding:12px 0}
+.urg{background:var(--g);color:#fff;border-radius:26px;padding:26px;display:flex;flex-direction:column;justify-content:space-between;gap:20px;position:relative;overflow:hidden}
+.urg h2{font-size:26px;line-height:1.1;margin:0}
+.urg .btn{background:#fff;color:var(--g)}
+.urg svg.bg{position:absolute;right:-30px;bottom:-30px;opacity:.12;pointer-events:none}.urg>div{position:relative}
+.cats{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:12px;margin-bottom:34px}
+.cat{display:flex;flex-direction:column;align-items:center;gap:10px;padding:18px 8px;border-radius:20px;border:1px solid var(--line);font-weight:600;font-size:13.5px;min-height:44px}
+.cat:hover,.cat.on{border-color:var(--g);background:var(--g2);color:var(--g)}
+.ico{width:46px;height:46px;border-radius:14px;background:var(--soft);display:grid;place-items:center;color:var(--g)}
+.techs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+.tech{padding:16px;display:flex;flex-direction:column;gap:14px;text-align:left}
+.tech:hover{border-color:#cfd6d1}
+.av{width:56px;height:56px;border-radius:18px;display:grid;place-items:center;font-weight:800;font-size:18px;color:#fff;background:var(--ink)}
+.av.lg{width:88px;height:88px;border-radius:26px;font-size:28px}
+.meta{display:flex;gap:8px;flex-wrap:wrap}
+.ver{display:inline-flex;align-items:center;gap:4px;color:var(--g);font-weight:700;font-size:12.5px}
+.filters{display:flex;gap:8px;overflow-x:auto;padding-bottom:6px;margin-bottom:16px}
+.filters button{flex:none;padding:9px 14px;border-radius:999px;border:1px solid var(--line);font-weight:600;font-size:13.5px;min-height:40px}
+.filters button.on{background:var(--ink);color:#fff;border-color:var(--ink)}
+.prof{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:20px}
+.stick{position:sticky;top:90px;padding:22px;display:flex;flex-direction:column;gap:10px;align-self:start}
+.stat{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin:18px 0}
+.stat div{background:var(--soft);border-radius:16px;padding:14px}
+.stat b{display:block;font-size:20px;letter-spacing:-.02em}
+.rev{padding:16px 0;border-top:1px solid var(--line)}
+.steps{display:flex;gap:6px;margin-bottom:20px}
+.steps i{height:4px;flex:1;border-radius:4px;background:var(--line)}
+.steps i.on{background:var(--g)}
+.flow{max-width:560px;margin:auto}
+.opt{display:flex;align-items:center;gap:12px;padding:14px;border:1px solid var(--line);border-radius:16px;font-weight:600;width:100%;text-align:left;min-height:56px}
+.opt.on{border-color:var(--g);background:var(--g2)}
+.otp{display:flex;gap:10px}
+.otp input{text-align:center;font-size:22px;font-weight:800;padding:12px 0}
+.pulse{width:120px;height:120px;border-radius:50%;margin:30px auto;background:var(--g2);display:grid;place-items:center;position:relative}
+.pulse::before,.pulse::after{content:"";position:absolute;inset:0;border-radius:50%;border:2px solid var(--g);animation:p 2s infinite;opacity:0}
+.pulse::after{animation-delay:1s}
+@keyframes p{0%{transform:scale(.8);opacity:.6}100%{transform:scale(1.6);opacity:0}}
+.ok{width:76px;height:76px;border-radius:50%;background:var(--g);color:#fff;display:grid;place-items:center;margin:10px auto 18px}
+.stars{display:flex;gap:8px;justify-content:center;margin:16px 0}
+.stars button{color:#D9DCD9;min-width:44px;min-height:44px}
+.stars button.on{color:var(--g)}
+/* tech */
+.dash{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr) minmax(0,1fr);gap:16px}
+.avail{grid-column:span 2;padding:26px;border-radius:26px;background:var(--ink);color:#fff;display:flex;justify-content:space-between;gap:20px;align-items:center;flex-wrap:wrap}
+.avail.on{background:var(--g)}
+.sw{width:76px;height:44px;border-radius:999px;background:rgba(255,255,255,.25);position:relative;transition:.2s}
+.sw::after{content:"";position:absolute;width:36px;height:36px;border-radius:50%;background:#fff;top:4px;left:4px;transition:.2s}
+.sw.on::after{left:36px}
+.kpi{padding:20px}
+.kpi b{font-size:30px;letter-spacing:-.03em;display:block;margin-top:6px}
+.req{padding:18px;display:flex;flex-direction:column;gap:12px}
+/* admin */
+.adm{display:grid;grid-template-columns:230px minmax(0,1fr);gap:24px}
+.side{display:flex;flex-direction:column;gap:4px;position:sticky;top:90px;align-self:start}
+.side button{display:flex;align-items:center;gap:10px;padding:11px 14px;border-radius:14px;font-weight:600;color:var(--mut);text-align:left;min-height:44px}
+.side button.on{background:var(--soft);color:var(--ink)}
+.side .badge{margin-left:auto;background:var(--g);color:#fff;font-size:11px;border-radius:999px;padding:2px 8px}
+.kpis{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;margin-bottom:20px}
+.bars{display:flex;align-items:flex-end;gap:8px;height:150px;padding-top:10px}
+.bars div{flex:1;display:flex;flex-direction:column;align-items:center;gap:6px;font-size:11px;color:var(--mut);height:100%;justify-content:flex-end}
+.bars span{width:100%;border-radius:8px 8px 4px 4px;background:var(--g2)}
+.bars div:last-child span{background:var(--g)}
+table{width:100%;border-collapse:collapse;font-size:14px}
+th{text-align:left;font-size:12.5px;color:var(--mut);font-weight:600;padding:10px 12px;border-bottom:1px solid var(--line)}
+td{padding:12px;border-bottom:1px solid var(--line);vertical-align:middle}
+.scroll{overflow-x:auto}
+.set{display:grid;grid-template-columns:200px minmax(0,1fr);gap:20px}
+.setnav{display:flex;flex-direction:column;gap:2px}
+.setnav button{text-align:left;padding:10px 12px;border-radius:12px;font-weight:600;font-size:14px;color:var(--mut);min-height:44px}
+.setnav button.on{color:var(--g);background:var(--g2)}
+.field{display:flex;flex-direction:column;gap:6px;margin-bottom:16px}
+.field label{font-size:13px;font-weight:700}
+.field small{color:var(--mut);font-size:12.5px}
+.li{display:flex;align-items:center;gap:12px;padding:12px 0;border-bottom:1px solid var(--line)}
+.li:last-child{border:0}
+.tg{width:48px;height:28px;border-radius:999px;background:#D9DCD9;position:relative;flex:none;transition:.2s}
+.tg::after{content:"";position:absolute;width:22px;height:22px;border-radius:50%;background:#fff;top:3px;left:3px;transition:.2s}
+.tg.on{background:var(--g)}.tg.on::after{left:23px}
+.toast{position:fixed;left:50%;bottom:28px;transform:translate(-50%,120px);background:var(--ink);color:#fff;padding:13px 20px;border-radius:14px;font-weight:600;transition:.3s;z-index:50;max-width:90vw}
+.toast.on{transform:translate(-50%,0)}
+.bnav{display:none}
+.pill{font-size:12px;font-weight:700;padding:4px 10px;border-radius:999px}
+.p-ok{background:var(--g2);color:var(--g)}.p-w{background:#FFF4D6;color:#7A5600}.p-r{background:#FDE7E7;color:#9B1C1C}
+.intro{display:flex;justify-content:space-between;align-items:flex-end;gap:16px;flex-wrap:wrap;margin-bottom:22px}
+@media(max-width:980px){.techs{grid-template-columns:repeat(2,minmax(0,1fr))}.cats{grid-template-columns:repeat(3,minmax(0,1fr))}.dash{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.avail{grid-column:span 2}.kpis{grid-template-columns:repeat(2,minmax(0,1fr))}.adm{grid-template-columns:minmax(0,1fr)}.side{position:static;flex-direction:row;overflow-x:auto}.side button{flex:none}.set{grid-template-columns:minmax(0,1fr)}.setnav{flex-direction:row;overflow-x:auto}.setnav button{flex:none}}
+@media(max-width:700px){.hero,.prof{grid-template-columns:minmax(0,1fr)}.techs{grid-template-columns:minmax(0,1fr)}.dash{grid-template-columns:minmax(0,1fr)}.avail{grid-column:auto}.tabs{margin-left:0;width:100%}.tabs button{flex:1;padding:9px 6px}.note{text-align:left}main{padding:18px 16px 110px}.stick{position:static}
+.bnav{display:flex;position:fixed;bottom:0;left:0;right:0;background:#fff;border-top:1px solid var(--line);z-index:20;padding:6px 8px calc(6px + env(safe-area-inset-bottom))}
+.bnav button{flex:1;display:flex;flex-direction:column;align-items:center;gap:3px;font-size:11px;font-weight:600;color:var(--mut);padding:6px 0;min-height:50px}.bnav button.on{color:var(--g)}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+<meta name="robots" content="noindex,nofollow"><script src="../gate.js"></script></head>
+<body>
+<header class="top"><div class="topin">
+<div class="brand"><svg width="34" height="34" viewBox="0 0 34 34"><rect width="34" height="34" rx="10" fill="#0E4D2E"/><path d="M11 25V9h7a5 5 0 0 1 0 10h-7" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/><path d="M22 8c3-1 5 0 6 1-1 3-3 4-6 4" fill="#7CC59A"/></svg>Pro SARL</div>
+<nav class="tabs" id="tabs"><button data-s="client">Client</button><button data-s="tech">Technicien</button><button data-s="admin">Admin</button></nav>
+<div class="note">Maquette cliquable · noms et chiffres d'exemple</div>
+</div></header>
+<main id="app"></main>
+<nav class="bnav" id="bnav"></nav>
+<div class="toast" id="toast"></div>
+<script>
+{
+const I={
+search:'<path d="M11 19a8 8 0 1 0 0-16 8 8 0 0 0 0 16Zm10 2-4.3-4.3"/>',
+car:'<path d="M5 17h14M6 17v2m12-2v2M4 13l2-6h12l2 6v4H4v-4Zm3 1h.01M17 14h.01"/>',
+bolt:'<path d="M13 2 4 14h7l-1 8 9-12h-7l1-8Z"/>',
+drop:'<path d="M12 3s7 7 7 12a7 7 0 0 1-14 0c0-5 7-12 7-12Z"/>',
+broom:'<path d="M14 4 9 14m-4 0h9l2 7H3l2-7Z"/>',
+truck:'<path d="M3 6h11v10H3zM14 10h4l3 3v3h-7M7 19a2 2 0 1 0 0-.01M17 19a2 2 0 1 0 0-.01"/>',
+saw:'<path d="M4 20 20 4M8 20l-4-4M14 6l4 4"/>',
+phone:'<path d="M5 4h4l2 5-3 2a11 11 0 0 0 5 5l2-3 5 2v4a2 2 0 0 1-2 2A17 17 0 0 1 3 6a2 2 0 0 1 2-2Z"/>',
+wa:'<path d="M4 20l1.5-4A8 8 0 1 1 9 19l-5 1Z"/>',
+pin:'<path d="M12 21s7-6 7-12a7 7 0 0 0-14 0c0 6 7 12 7 12Zm0-9a3 3 0 1 0 0-.01"/>',
+star:'<path d="m12 3 2.7 5.6 6.1.9-4.4 4.3 1 6.1L12 17l-5.4 2.9 1-6.1-4.4-4.3 6.1-.9L12 3Z" fill="currentColor" stroke="none"/>',
+check:'<path d="m5 12 5 5L20 7"/>',
+shield:'<path d="M12 3 4 6v6c0 5 3.5 8 8 9 4.5-1 8-4 8-9V6l-8-3Zm-3 9 2 2 4-4"/>',
+back:'<path d="M15 6l-6 6 6 6"/>',
+alert:'<path d="M12 3 2 20h20L12 3Zm0 6v5m0 3h.01"/>',
+home:'<path d="M4 11 12 4l8 7v9h-5v-6H9v6H4v-9Z"/>',
+list:'<path d="M8 6h12M8 12h12M8 18h12M4 6h.01M4 12h.01M4 18h.01"/>',
+user:'<path d="M12 12a4 4 0 1 0 0-8 4 4 0 0 0 0 8Zm-8 9a8 8 0 0 1 16 0"/>',
+grid:'<path d="M4 4h7v7H4zM13 4h7v7h-7zM4 13h7v7H4zM13 13h7v7h-7z"/>',
+gear:'<path d="M12 15a3 3 0 1 0 0-6 3 3 0 0 0 0 6Zm7.4-3a7 7 0 0 0-.1-1.3l2-1.6-2-3.4-2.4 1a7 7 0 0 0-2.2-1.3L14.4 3h-4l-.3 2.4a7 7 0 0 0-2.2 1.3l-2.4-1-2 3.4 2 1.6a7 7 0 0 0 0 2.6l-2 1.6 2 3.4 2.4-1a7 7 0 0 0 2.2 1.3l.3 2.4h4l.3-2.4a7 7 0 0 0 2.2-1.3l2.4 1 2-3.4-2-1.6c.1-.4.1-.9.1-1.3Z"/>',
+flag:'<path d="M5 21V4m0 0h11l-2 4 2 4H5"/>',
+wallet:'<path d="M3 7h16a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2H3V7Zm0 0 13-3v3m0 7h.01"/>',
+clock:'<path d="M12 21a9 9 0 1 0 0-18 9 9 0 0 0 0 18Zm0-13v5l3 2"/>',
+inbox:'<path d="M3 13h5l1 3h6l1-3h5M5 5h14l2 8v6H3v-6l2-8Z"/>'};
+const ic=(n,s=22,w=1.8)=>`<svg width="${s}" height="${s}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="${w}" stroke-linecap="round" stroke-linejoin="round">${I[n]}</svg>`;
+const CATS=[['meca','Mécanicien','car'],['elec','Électricien','bolt'],['plomb','Plombier','drop'],['net','Nettoyage','broom'],['trans','Transport','truck'],['menu','Menuisier','saw']];
+const T=[
+{id:1,n:'Jean-Paul Mbuyi',c:'meca',q:'Katindo',r:4.9,a:132,p:15,km:1.2,eta:12,on:1,y:9,s:'Moteur, freins, suspension, diagnostic',col:'#0E4D2E'},
+{id:2,n:'Garage Amani',c:'meca',q:'Himbi',r:4.7,a:88,p:20,km:2.4,eta:18,on:1,y:12,s:'Boîte de vitesse, électricité auto',col:'#0B0B0B'},
+{id:3,n:'Patrick Kasereka',c:'meca',q:'Ndosho',r:4.6,a:41,p:10,km:3.1,eta:22,on:0,y:5,s:'Dépannage, pneus, batterie',col:'#3D4A43'},
+{id:4,n:'Divine Electric',c:'elec',q:'Mabanga',r:4.8,a:76,p:10,km:1.8,eta:15,on:1,y:7,s:'Installation, panne, compteur',col:'#16683F'},
+{id:5,n:'Eric Muhindo',c:'plomb',q:'Katindo',r:4.5,a:39,p:10,km:0.9,eta:10,on:1,y:6,s:'Fuites, sanitaires, pompes',col:'#0B0B0B'},
+{id:6,n:'Clean Kivu',c:'net',q:'Himbi',r:4.9,a:54,p:25,km:2.0,eta:40,on:1,y:4,s:'Maisons, bureaux, après chantier',col:'#0E4D2E'},
+{id:7,n:'Kivu Transport',c:'trans',q:'Birere',r:4.6,a:63,p:20,km:3.5,eta:30,on:0,y:8,s:'Déménagement, livraison camion',col:'#3D4A43'},
+{id:8,n:'Atelier Bois Doux',c:'menu',q:'Mabanga',r:4.7,a:29,p:15,km:2.7,eta:45,on:1,y:10,s:'Portes, meubles, réparations',col:'#16683F'}];
+const Q=['Tous les quartiers','Katindo','Himbi','Ndosho','Mabanga','Birere','Les Volcans','Murara'];
+const cn=c=>CATS.find(x=>x[0]==c)[1];
+const ini=n=>n.split(/[\s-]/).map(w=>w[0]).slice(0,2).join('');
+const S={sp:'client',v:'home',cat:null,q:0,t:null,u:{step:0,cat:'meca',desc:'',ph:''},rate:0,
+ tk:{step:0,av:true,left:7200,req:[{id:'PRO-4587',n:'Client · Himbi',p:'Voiture ne démarre plus, bruit au démarreur.',km:2.1,st:'new'},{id:'PRO-4581',n:'Client · Katindo',p:'Vidange + contrôle freins.',km:1.0,st:'done'}],tab:'home'},
+ ad:{v:'dash',set:'cat',pend:[{n:'Samuel Bahati',c:'Électricien',q:'Ndosho',d:'Aujourd\'hui 05:02'},{n:'Mama Furaha Services',c:'Nettoyage',q:'Himbi',d:'Hier 18:40'},{n:'Moto Express Goma',c:'Transport',q:'Birere',d:'Hier 14:12'}],
+ cats:CATS.map(c=>({n:c[1],on:true})),qs:Q.slice(1).map(n=>({n,on:true})),
+ pay:[['M-Pesa',true],['Airtel Money',true],['Orange Money',true],['Carte bancaire',false]],
+ cfg:{sub:7,boost:3,com:10,comOn:false,avh:2,rep:3,req:3,lang:'FR + Swahili'}}};
+const $=s=>document.querySelector(s);
+const app=$('#app');
+const toast=m=>{const t=$('#toast');t.textContent=m;t.classList.add('on');clearTimeout(t._);t._=setTimeout(()=>t.classList.remove('on'),2200)};
+const stars=r=>`<span class="row" style="gap:4px;color:var(--g)">${ic('star',15)}<b style="color:var(--ink)">${r}</b></span>`;
+const tcard=t=>`<button class="card tech" data-go="prof" data-id="${t.id}">
+<div class="row"><div class="av" style="background:${t.col}">${ini(t.n)}</div><div style="flex:1"><h3>${t.n}</h3><div class="mut" style="font-size:13.5px">${cn(t.c)} · ${t.q}</div></div></div>
+<div class="meta">${t.on?'<span class="chip g"><span class="dot"></span>Disponible</span>':'<span class="chip">Occupé</span>'}<span class="chip">${ic('pin',14)}${t.km} km</span><span class="chip">${ic('star',13)}${t.r} (${t.a})</span></div>
+<div class="row" style="justify-content:space-between"><span class="mut" style="font-size:13.5px">À partir de <b style="color:var(--ink)">${t.p} $</b></span><span class="ver">${ic('shield',15)}Vérifié</span></div></button>`;
+
+function client(){
+ const v=S.v;
+ if(v=='home'){const av=T.filter(t=>t.on);return `
+ <section class="hero"><div>
+ <span class="chip g"><span class="dot"></span>${av.length} techniciens disponibles à Goma</span>
+ <h1 style="margin-top:16px">Un technicien de confiance, maintenant.</h1>
+ <p class="mut" style="font-size:16px">Sans compte. Vous appelez, il arrive.</p>
+ <div class="search">${ic('search',20)}<input id="q" placeholder="Mécanicien, électricien, plombier…" aria-label="Rechercher"><button class="btn" style="min-height:44px" data-go="list">Chercher</button></div>
+ <div class="row" style="flex-wrap:wrap;gap:8px"><span class="mut" style="font-size:13px">Votre quartier</span><select id="qsel" style="width:auto;padding:8px 12px;border-radius:999px">${Q.map((x,i)=>`<option value="${i}" ${i==S.q?'selected':''}>${x}</option>`).join('')}</select></div>
+ </div>
+ <div class="urg"><svg class="bg" width="220" height="220" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.2">${I.alert}</svg>
+ <div><span class="chip" style="background:rgba(255,255,255,.15);color:#fff">Urgence 24h/24</span><h2 style="margin-top:14px">En panne ?<br>On envoie votre demande à 3 techniciens proches.</h2></div>
+ <div><button class="btn full" data-go="urg">${ic('alert',20)}Demander de l'aide maintenant</button><p style="font-size:13px;opacity:.8;margin-top:10px">Le premier qui accepte vous appelle, avec son temps d'arrivée.</p></div></div>
+ </section>
+ <h2>Services</h2>
+ <div class="cats">${CATS.map(c=>`<button class="cat" data-cat="${c[0]}"><span class="ico">${ic(c[2],24)}</span>${c[1]}</button>`).join('')}</div>
+ <div class="intro"><div><h2 style="margin:0">Disponibles maintenant</h2><p class="mut">Triés par distance</p></div><button class="btn ghost" data-go="list">Tout voir</button></div>
+ <div class="techs">${av.sort((a,b)=>a.km-b.km).slice(0,6).map(tcard).join('')}</div>`}
+ if(v=='list'){let l=T.filter(t=>(!S.cat||t.c==S.cat)&&(!S.q||t.q==Q[S.q]));l.sort((a,b)=>b.on-a.on||a.km-b.km);return `
+ <button class="back" data-go="home">${ic('back',18)}Accueil</button>
+ <div class="intro"><div><h1>${S.cat?cn(S.cat)+'s':'Tous les techniciens'}</h1><p class="mut">${l.filter(t=>t.on).length} disponibles · ${Q[S.q]}</p></div><button class="btn" data-go="urg">${ic('alert',18)}Urgence</button></div>
+ <div class="filters"><button data-cat="" class="${!S.cat?'on':''}">Tous</button>${CATS.map(c=>`<button data-cat="${c[0]}" class="${S.cat==c[0]?'on':''}">${c[1]}</button>`).join('')}</div>
+ <div class="filters">${Q.map((x,i)=>`<button data-q="${i}" class="${S.q==i?'on':''}">${x}</button>`).join('')}</div>
+ <div class="techs">${l.map(tcard).join('')||'<p class="mut">Personne dans ce quartier pour l\'instant. Essayez « Tous les quartiers ».</p>'}</div>`}
+ if(v=='prof'){const t=T.find(x=>x.id==S.t);return `
+ <button class="back" data-go="list">${ic('back',18)}Retour</button>
+ <div class="prof"><div>
+ <div class="row" style="gap:18px;align-items:flex-start"><div class="av lg" style="background:${t.col}">${ini(t.n)}</div><div><h1 style="font-size:32px">${t.n}</h1><p class="mut">${cn(t.c)} · ${t.q}, Goma</p><div class="meta" style="margin-top:10px">${t.on?'<span class="chip g"><span class="dot"></span>Disponible maintenant</span>':'<span class="chip">Occupé</span>'}<span class="ver">${ic('shield',16)}Identité vérifiée par Pro SARL</span></div></div></div>
+ <div class="stat"><div><b>${t.r}</b><span class="mut" style="font-size:13px">${t.a} avis</span></div><div><b>${t.y} ans</b><span class="mut" style="font-size:13px">d'expérience</span></div><div><b>~${t.eta} min</b><span class="mut" style="font-size:13px">pour arriver</span></div></div>
+ <div class="card" style="padding:20px;margin-bottom:16px"><h3 style="margin-bottom:8px">Spécialités</h3><p class="mut">${t.s}</p><h3 style="margin:16px 0 8px">Tarifs indicatifs</h3><div class="li"><span style="flex:1">Diagnostic / déplacement</span><b>${t.p} $</b></div><div class="li"><span style="flex:1">Intervention</span><b>sur devis</b></div><p class="mut" style="font-size:13px;margin-top:6px">Prix final convenu avec le technicien avant le travail.</p></div>
+ <div class="card" style="padding:4px 20px"><div class="rev"><div class="row" style="justify-content:space-between"><b>Aline M.</b>${stars(5)}</div><p class="mut">Arrivé en 15 minutes à Katindo, réparation propre.</p></div><div class="rev"><div class="row" style="justify-content:space-between"><b>Christian K.</b>${stars(4)}</div><p class="mut">Bon diagnostic, prix correct.</p></div></div>
+ <p class="mut" style="font-size:12px;margin-top:8px">Avis d'exemple.</p>
+ </div>
+ <aside class="card stick"><h3>Contacter ${t.n.split(' ')[0]}</h3><p class="mut" style="font-size:13.5px">Gratuit, sans compte.</p>
+ <button class="btn full" data-act="call">${ic('phone',20)}Appeler</button>
+ <button class="btn full dark" data-act="wa">${ic('wa',20)}WhatsApp</button>
+ <button class="btn ghost full" data-go="urg">Envoyer une demande écrite</button>
+ <p class="mut" style="font-size:12.5px;margin-top:6px;text-align:center">+243 97• ••• ••• · numéro visible au clic</p>
+ <button class="back" style="margin:0;justify-content:center;font-size:13px" data-act="rep">${ic('flag',16)}Signaler ce technicien</button></aside></div>`}
+ if(v=='urg'){const u=S.u,st=[0,1,2,3];const bar=`<div class="steps">${st.map(i=>`<i class="${i<=u.step?'on':''}"></i>`).join('')}</div>`;
+  if(u.step==0)return `<div class="flow"><button class="back" data-go="home">${ic('back',18)}Annuler</button>${bar}<h1>De quoi avez-vous besoin ?</h1><p class="mut" style="margin-bottom:18px">Étape 1 sur 3</p><div class="grid">${CATS.map(c=>`<button class="opt ${u.cat==c[0]?'on':''}" data-uc="${c[0]}"><span class="ico" style="width:40px;height:40px">${ic(c[2],20)}</span>${c[1]}</button>`).join('')}</div><button class="btn full" style="margin-top:20px" data-un>Continuer</button></div>`;
+  if(u.step==1)return `<div class="flow"><button class="back" data-ub>${ic('back',18)}Retour</button>${bar}<h1>Où êtes-vous, et que se passe-t-il ?</h1><p class="mut" style="margin-bottom:18px">Étape 2 sur 3</p>
+  <div class="field"><label>Quartier</label><select id="uq">${Q.slice(1).map(x=>`<option>${x}</option>`).join('')}</select><small>Ou utilisez votre position (dans l'app réelle).</small></div>
+  <div class="field"><label>Repère (facultatif)</label><input placeholder="Ex. près de la station Engen"></div>
+  <div class="field"><label>Le problème en une phrase</label><textarea id="ud" rows="3" placeholder="Ex. la voiture ne démarre plus">${u.desc}</textarea><small>Vous pouvez aussi envoyer une note vocale ou une photo.</small></div>
+  <button class="btn full" data-un>Continuer</button></div>`;
+  if(u.step==2)return `<div class="flow"><button class="back" data-ub>${ic('back',18)}Retour</button>${bar}<h1>Votre numéro, pour qu'on vous rappelle</h1><p class="mut" style="margin-bottom:18px">Étape 3 sur 3 · une seule fois, l'app s'en souvient.</p>
+  <div class="field"><label>Numéro WhatsApp ou téléphone</label><input inputmode="tel" value="+243 " id="uph"></div>
+  <div class="field"><label>Code reçu par WhatsApp</label><div class="otp">${[1,2,3,4].map(()=>`<input maxlength="1" inputmode="numeric" aria-label="chiffre">`).join('')}</div><small>Démo : tapez n'importe quel code.</small></div>
+  <button class="btn full" data-un>Envoyer ma demande</button></div>`;
+  if(u.step==3)return `<div class="flow" style="text-align:center"><div class="pulse">${ic(CATS.find(c=>c[0]==u.cat)[2],40)}</div><h1>Demande envoyée à 3 ${cn(u.cat).toLowerCase()}s proches</h1><p class="mut">Le premier qui accepte vous appelle. En moyenne moins de 3 minutes.</p><button class="btn full" style="margin-top:24px" data-un>Voir la suite (démo)</button></div>`;
+  const t=T.find(x=>x.c==u.cat&&x.on)||T[0];
+  return `<div class="flow"><div style="text-align:center"><div class="ok">${ic('check',36,2.4)}</div><h1>${t.n} arrive</h1><p class="mut">Arrivée estimée dans <b style="color:var(--ink)">${t.eta} minutes</b> · demande PRO-4587</p></div>
+  <div class="card" style="padding:18px;margin:22px 0"><div class="row"><div class="av" style="background:${t.col}">${ini(t.n)}</div><div style="flex:1"><h3>${t.n}</h3><span class="ver">${ic('shield',14)}Vérifié · ${t.r}</span></div><button class="btn" style="min-height:44px;padding:0 14px" data-act="call">${ic('phone',18)}</button></div>
+  <div style="margin-top:18px">${[['Demande envoyée','05:31',1],['Acceptée par '+t.n.split(' ')[0],'05:33',1],['En route','05:34',1],['Sur place','',0],['Terminé, donner un avis','',0]].map(x=>`<div class="li"><span style="width:22px;height:22px;border-radius:50%;display:grid;place-items:center;background:${x[2]?'var(--g)':'var(--line)'};color:#fff">${x[2]?ic('check',13,3):''}</span><span style="flex:1;${x[2]?'font-weight:600':'color:var(--mut)'}">${x[0]}</span><span class="mut" style="font-size:13px">${x[1]}</span></div>`).join('')}</div></div>
+  <button class="btn full" data-go="rate">Intervention terminée</button></div>`}
+ if(v=='rate')return `<div class="flow" style="text-align:center"><h1>Comment s'est passée l'intervention ?</h1><p class="mut">Votre avis protège les autres clients.</p><div class="stars">${[1,2,3,4,5].map(i=>`<button data-r="${i}" class="${i<=S.rate?'on':''}" aria-label="${i} étoiles">${ic('star',36)}</button>`).join('')}</div><textarea rows="3" placeholder="Un mot sur le technicien (facultatif)"></textarea><div class="grid" style="margin-top:16px"><button class="btn full" data-act="sent">Envoyer mon avis</button><button class="back" style="justify-content:center" data-act="rep">${ic('flag',16)}Le technicien n'est pas venu</button></div></div>`;
+}
+
+function tech(){
+ const k=S.tk;
+ if(k.step<5){const bar=`<div class="steps">${[0,1,2,3,4].map(i=>`<i class="${i<=k.step?'on':''}"></i>`).join('')}</div>`;const nx=l=>`<button class="btn full" style="margin-top:8px" data-tn>${l}</button>`;
+  const head=(t,s)=>`<div class="flow">${k.step?`<button class="back" data-tb>${ic('back',18)}Retour</button>`:''}${bar}<h1>${t}</h1><p class="mut" style="margin-bottom:20px">${s}</p>`;
+  if(k.step==0)return head('Recevez des clients près de chez vous','Inscription technicien · 3 minutes')+`<div class="card" style="padding:18px;margin-bottom:18px">${[['Clients de votre quartier','Ils vous appellent directement.'],['Badge Vérifié','Les clients font confiance plus vite.'],['Vous gérez votre disponibilité','Un bouton, et vous êtes visible.']].map(x=>`<div class="li"><span class="ico" style="width:36px;height:36px">${ic('check',18)}</span><div><b>${x[0]}</b><p class="mut" style="font-size:13.5px">${x[1]}</p></div></div>`).join('')}</div><div class="field"><label>Votre numéro</label><input inputmode="tel" value="+243 "><small>Vous recevez un code par WhatsApp.</small></div>${nx('Recevoir le code')}</div>`;
+  if(k.step==1)return head('Votre profil','Étape 2 sur 5')+`<div class="field"><label>Nom ou nom de l'atelier</label><input value="Jean-Paul Mbuyi"></div><div class="field"><label>Photo de profil</label><input type="file" accept="image/*"><small>Visage bien visible, ou logo de l'atelier.</small></div><div class="field"><label>Années d'expérience</label><input inputmode="numeric" value="9"></div>${nx('Continuer')}</div>`;
+  if(k.step==2)return head('Métier et zones','Étape 3 sur 5')+`<div class="field"><label>Métier principal</label><select>${CATS.map(c=>`<option>${c[1]}</option>`).join('')}</select></div><div class="field"><label>Spécialités</label><input value="Moteur, freins, diagnostic"></div><div class="field"><label>Quartiers où vous intervenez</label><div class="filters" style="flex-wrap:wrap">${Q.slice(1).map((x,i)=>`<button class="${i<3?'on':''}" data-tog>${x}</button>`).join('')}</div></div><div class="field"><label>Prix de départ (diagnostic / déplacement)</label><input inputmode="numeric" value="15 $"></div>${nx('Continuer')}</div>`;
+  if(k.step==3)return head('Vérification d\'identité','Étape 4 sur 5 · visible uniquement par Pro SARL')+`<div class="field"><label>Carte d'électeur ou passeport (recto)</label><input type="file" accept="image/*"></div><div class="field"><label>Selfie avec la pièce</label><input type="file" accept="image/*"></div><div class="field"><label>Personne de référence (facultatif)</label><input placeholder="Nom et numéro"></div>${nx('Envoyer pour validation')}</div>`;
+  return head('Choisissez votre abonnement','Étape 5 sur 5 · votre profil est en cours de validation (24 h max)')+`<div class="grid">${[['Standard',S.ad.cfg.sub,'Profil visible, badge Vérifié, demandes illimitées',1],['Mis en avant',S.ad.cfg.sub+S.ad.cfg.boost,'En haut de la liste dans vos quartiers',0]].map(x=>`<button class="opt ${x[3]?'on':''}" data-tog style="align-items:flex-start;flex-direction:column;gap:4px"><span class="row" style="justify-content:space-between;width:100%"><b>${x[0]}</b><b>${x[1]} $ / mois</b></span><span class="mut" style="font-size:13.5px;font-weight:500">${x[2]}</span></button>`).join('')}</div>
+  <h3 style="margin:22px 0 10px">Payer avec</h3><div class="grid" style="grid-template-columns:repeat(3,minmax(0,1fr))">${S.ad.pay.filter(p=>p[1]).map((p,i)=>`<button class="opt ${i==0?'on':''}" data-tog style="justify-content:center;font-size:13.5px">${p[0]}</button>`).join('')}</div>${nx('Payer et activer')}</div>`}
+ const fm=s=>`${Math.floor(s/3600)} h ${String(Math.floor(s%3600/60)).padStart(2,'0')}`;
+ const nw=k.req.filter(r=>r.st=='new');
+ return `<div class="intro"><div><p class="mut">Bonjour Jean-Paul</p><h1>Votre journée</h1></div><span class="chip g">${ic('shield',15)}Vérifié · abonnement actif jusqu'au 15 janv.</span></div>
+ <div class="dash">
+ <div class="avail ${k.av?'on':''}"><div><h2 style="margin:0;font-size:26px">${k.av?'Vous êtes disponible':'Vous êtes invisible'}</h2><p style="opacity:.85">${k.av?`Visible des clients encore ${fm(k.left)}. Ensuite, l'app vous masque toute seule.`:'Activez pour recevoir des clients maintenant.'}</p></div><button class="sw ${k.av?'on':''}" data-av aria-label="Disponibilité"></button></div>
+ <div class="card kpi"><span class="mut">Note moyenne</span><b>4,9</b><span class="mut" style="font-size:13px">132 avis</span></div>
+ <div class="card kpi"><span class="mut">Demandes ce mois</span><b>38</b><span class="mut" style="font-size:13px">+9 vs novembre</span></div>
+ <div class="card kpi"><span class="mut">Revenus déclarés</span><b>412 $</b><span class="mut" style="font-size:13px">ce mois</span></div>
+ <div class="card kpi"><span class="mut">Temps de réponse</span><b>2 min</b><span class="mut" style="font-size:13px">plus rapide que 80 %</span></div>
+ </div>
+ <h2 style="margin-top:30px">Demandes ${nw.length?`<span class="pill p-ok">${nw.length} nouvelle</span>`:''}</h2>
+ <div class="techs">${k.req.map(r=>`<div class="card req"><div class="row" style="justify-content:space-between"><b>${r.id}</b><span class="pill ${r.st=='new'?'p-w':r.st=='ok'?'p-ok':'p-ok'}">${r.st=='new'?'Nouvelle':r.st=='ok'?'Acceptée':'Terminée'}</span></div><p>${r.p}</p><p class="mut" style="font-size:13.5px">${r.n} · ${r.km} km</p>${r.st=='new'?`<div class="row"><button class="btn" style="flex:1" data-acc="${r.id}">Accepter · j'arrive en 15 min</button><button class="btn ghost" data-ref="${r.id}">Refuser</button></div>`:r.st=='ok'?`<button class="btn dark full" data-act="call">${ic('phone',18)}Appeler le client</button>`:''}</div>`).join('')}</div>
+ <p class="mut" style="font-size:13px;margin-top:20px"><button class="back" style="margin:0" data-treset>Revoir l'inscription technicien</button></p>`;
+}
+
+function admin(){
+ const a=S.ad,v=a.v;
+ const nav=[['dash','Tableau de bord','grid'],['val','Techniciens à valider','shield',a.pend.length],['req','Demandes et litiges','inbox'],['tech','Techniciens','user'],['set','Paramètres','gear']];
+ let body='';
+ if(v=='dash')body=`<div class="intro"><div><h1>Bonjour l'équipe Pro SARL</h1><p class="mut">Mercredi 16 décembre · Goma</p></div><button class="btn" data-av2="val">${a.pend.length} techniciens à valider</button></div>
+ <div class="kpis">${[['Techniciens actifs','128','+14 ce mois'],['Disponibles maintenant','37','sur 128'],['Demandes aujourd\'hui','64','délai moyen 2 min'],['Abonnements ce mois','896 $','128 × 7 $']].map(x=>`<div class="card kpi"><span class="mut">${x[0]}</span><b>${x[1]}</b><span class="mut" style="font-size:13px">${x[2]}</span></div>`).join('')}</div>
+ <div class="grid" style="grid-template-columns:minmax(0,1.4fr) minmax(0,1fr)">
+ <div class="card" style="padding:20px"><h3>Demandes par jour</h3><div class="bars">${[[38,'Jeu'],[44,'Ven'],[52,'Sam'],[31,'Dim'],[47,'Lun'],[58,'Mar'],[64,'Mer']].map(x=>`<div><b style="color:var(--ink);font-size:12px">${x[0]}</b><span style="height:${x[0]*1.6}px"></span>${x[1]}</div>`).join('')}</div></div>
+ <div class="card" style="padding:20px"><h3 style="margin-bottom:6px">Métiers les plus demandés</h3>${[['Mécanicien',42],['Électricien',24],['Plombier',16],['Transport',10],['Nettoyage',8]].map(x=>`<div style="margin-top:12px"><div class="row" style="justify-content:space-between;font-size:14px"><span>${x[0]}</span><b>${x[1]} %</b></div><div style="height:8px;border-radius:8px;background:var(--soft);margin-top:6px"><div style="height:100%;width:${x[1]*2}%;background:var(--g);border-radius:8px"></div></div></div>`).join('')}</div></div>
+ <p class="mut" style="font-size:12px;margin-top:10px">Chiffres d'exemple.</p>`;
+ if(v=='val')body=`<h1>Techniciens à valider</h1><p class="mut" style="margin-bottom:20px">Vérifiez la pièce d'identité et le selfie, puis validez. Le technicien est prévenu par WhatsApp.</p>
+ <div class="techs">${a.pend.map((p,i)=>`<div class="card req"><div class="row"><div class="av">${ini(p.n)}</div><div><h3>${p.n}</h3><p class="mut" style="font-size:13.5px">${p.c} · ${p.q}</p></div></div>
+ <div class="grid" style="grid-template-columns:1fr 1fr;gap:8px">${['Pièce d\'identité','Selfie'].map(x=>`<div style="aspect-ratio:4/3;border-radius:14px;background:var(--soft);display:grid;place-items:center;font-size:12.5px;color:var(--mut)">${x}</div>`).join('')}</div>
+ <p class="mut" style="font-size:13px">Inscrit ${p.d}</p><div class="row"><button class="btn" style="flex:1" data-val="${i}">Valider</button><button class="btn ghost" data-rej="${i}">Refuser</button></div></div>`).join('')||'<p class="mut">Tout est validé.</p>'}</div>`;
+ if(v=='req')body=`<h1>Demandes et litiges</h1><p class="mut" style="margin-bottom:20px">Toutes les demandes passées par l'app.</p><div class="card scroll"><table><thead><tr><th>Demande</th><th>Métier</th><th>Technicien</th><th>Quartier</th><th>Statut</th></tr></thead><tbody>${[['PRO-4587','Mécanicien','Jean-Paul Mbuyi','Himbi','En route','p-ok'],['PRO-4586','Électricien','Divine Electric','Mabanga','Terminée','p-ok'],['PRO-4585','Plombier','Eric Muhindo','Katindo','Terminée','p-ok'],['PRO-4584','Mécanicien','Patrick Kasereka','Ndosho','Signalée : absent','p-r'],['PRO-4583','Transport','Kivu Transport','Birere','Sans réponse','p-w']].map(r=>`<tr><td><b>${r[0]}</b></td><td>${r[1]}</td><td>${r[2]}</td><td>${r[3]}</td><td><span class="pill ${r[5]}">${r[4]}</span></td></tr>`).join('')}</tbody></table></div>
+ <div class="card" style="padding:20px;margin-top:16px"><div class="row" style="justify-content:space-between;flex-wrap:wrap"><div><h3>Signalement · PRO-4584</h3><p class="mut">Le client dit que Patrick Kasereka n'est pas venu. 2e signalement ce mois (suspension auto à ${a.cfg.rep}).</p></div><div class="row"><button class="btn ghost" data-act="warn">Avertir</button><button class="btn dark" data-act="susp">Suspendre</button></div></div></div>`;
+ if(v=='tech')body=`<h1>Techniciens</h1><p class="mut" style="margin-bottom:20px">Abonnements, statuts et badges.</p><div class="card scroll"><table><thead><tr><th>Nom</th><th>Métier</th><th>Quartier</th><th>Note</th><th>Abonnement</th><th>Statut</th></tr></thead><tbody>${T.map((t,i)=>`<tr><td><b>${t.n}</b></td><td>${cn(t.c)}</td><td>${t.q}</td><td>${t.r}</td><td>${i==2?'<span class="pill p-w">Expire dans 2 j</span>':'<span class="pill p-ok">Actif</span>'}</td><td>${t.on?'Disponible':'Hors ligne'}</td></tr>`).join('')}</tbody></table></div>`;
+ if(v=='set'){const sn=[['cat','Catégories et services'],['zone','Quartiers'],['money','Abonnements et commission'],['pay','Moyens de paiement'],['trust','Confiance et disponibilité'],['txt','Textes et langues'],['notif','Notifications']];
+  const tg=(on,attr)=>`<button class="tg ${on?'on':''}" ${attr} aria-label="Activer"></button>`;
+  const f=(l,id,val,h)=>`<div class="field"><label for="${id}">${l}</label><input id="${id}" data-cfg="${id}" value="${val}" inputmode="decimal">${h?`<small>${h}</small>`:''}</div>`;
+  let c='';const s=a.set;
+  if(s=='cat')c=`<h2>Catégories et services</h2><p class="mut" style="margin-bottom:12px">Ajoutez, renommez ou masquez un métier. Il apparaît tout de suite dans l'app.</p>${a.cats.map((x,i)=>`<div class="li"><input value="${x.n}" style="padding:10px 12px" data-catn="${i}">${tg(x.on,`data-catt="${i}"`)}</div>`).join('')}<div class="row" style="margin-top:14px"><input id="newcat" placeholder="Nouveau métier, ex. Peintre"><button class="btn" data-addcat>Ajouter</button></div>`;
+  if(s=='zone')c=`<h2>Quartiers</h2><p class="mut" style="margin-bottom:12px">Les quartiers proposés aux clients et aux techniciens.</p>${a.qs.map((x,i)=>`<div class="li"><span style="flex:1;font-weight:600">${x.n}</span>${tg(x.on,`data-qt="${i}"`)}</div>`).join('')}<div class="row" style="margin-top:14px"><input id="newq" placeholder="Nouveau quartier"><button class="btn" data-addq>Ajouter</button></div>`;
+  if(s=='money')c=`<h2>Abonnements et commission</h2>${f('Abonnement technicien ($ / mois)','sub',a.cfg.sub,'Appliqué aux nouveaux abonnements et aux renouvellements.')}${f('Option « Mis en avant » (+ $ / mois)','boost',a.cfg.boost)}<div class="li"><div style="flex:1"><b>Commission sur paiement dans l'app</b><p class="mut" style="font-size:13px">Désactivée au lancement.</p></div>${tg(a.cfg.comOn,'data-com')}</div>${f('Taux de commission (%)','com',a.cfg.com)}`;
+  if(s=='pay')c=`<h2>Moyens de paiement</h2><p class="mut" style="margin-bottom:12px">Ceux proposés aux techniciens pour payer l'abonnement.</p>${a.pay.map((p,i)=>`<div class="li"><span style="flex:1;font-weight:600">${p[0]}</span>${tg(p[1],`data-pt="${i}"`)}</div>`).join('')}<div class="field" style="margin-top:14px"><label>Numéro de réception M-Pesa</label><input value="+243 81• ••• •••"></div>`;
+  if(s=='trust')c=`<h2>Confiance et disponibilité</h2>${f('Disponibilité automatique (heures)','avh',a.cfg.avh,'Après ce délai, le technicien est masqué s\'il ne confirme pas.')}${f('Techniciens contactés par demande urgente','req',a.cfg.req)}${f('Signalements avant suspension automatique','rep',a.cfg.rep)}<div class="li"><div style="flex:1"><b>Pièce d'identité obligatoire</b></div>${tg(1,'data-x')}</div><div class="li"><div style="flex:1"><b>Selfie avec la pièce</b></div>${tg(1,'data-x')}</div><div class="li"><div style="flex:1"><b>Personne de référence</b></div>${tg(0,'data-x')}</div>`;
+  if(s=='txt')c=`<h2>Textes et langues</h2><div class="field"><label>Titre de l'accueil</label><input value="Un technicien de confiance, maintenant."></div><div class="field"><label>Titre de l'accueil (swahili)</label><input value="Fundi wa kuaminika, sasa hivi."></div><div class="field"><label>Message de bienvenue technicien</label><textarea rows="3">Bienvenue sur Pro SARL. Votre profil est en cours de validation.</textarea></div><div class="field"><label>Numéro du support</label><input value="+243 97• ••• •••"></div>`;
+  if(s=='notif')c=`<h2>Notifications</h2>${[['Technicien validé','Votre profil est validé. Activez « Disponible » pour recevoir des clients.'],['Abonnement bientôt expiré','Votre abonnement expire dans 3 jours. Renouvelez pour rester visible.'],['Nouvelle demande','Nouvelle demande près de vous : {probleme}. Répondez vite.']].map(x=>`<div class="field"><label>${x[0]} · WhatsApp</label><textarea rows="2">${x[1]}</textarea></div>`).join('')}`;
+  body=`<h1>Paramètres</h1><p class="mut" style="margin-bottom:20px">Tout se règle ici, sans développeur et sans appeler les techniciens.</p><div class="set"><div class="setnav">${sn.map(x=>`<button data-set="${x[0]}" class="${s==x[0]?'on':''}">${x[1]}</button>`).join('')}</div><div class="card" style="padding:22px">${c}<button class="btn" style="margin-top:12px" data-save>Enregistrer</button></div></div>`}
+ return `<div class="adm"><nav class="side">${nav.map(n=>`<button data-av2="${n[0]}" class="${v==n[0]?'on':''}">${ic(n[2],19)}${n[1]}${n[3]?`<span class="badge">${n[3]}</span>`:''}</button>`).join('')}</nav><div>${body}</div></div>`;
+}
+
+function bnav(){
+ const b=$('#bnav');
+ if(S.sp=='client')b.innerHTML=[['home','Accueil','home'],['list','Techniciens','list'],['urg','Urgence','alert']].map(x=>`<button data-go="${x[0]}" class="${S.v==x[0]?'on':''}">${ic(x[2],22)}${x[1]}</button>`).join('');
+ else b.innerHTML='';
+}
+function render(){
+ document.querySelectorAll('#tabs button').forEach(b=>b.classList.toggle('on',b.dataset.s==S.sp));
+ app.innerHTML=S.sp=='client'?client():S.sp=='tech'?tech():admin();
+ bnav();
+}
+function go(sp){S.sp=sp;if(location.hash!='#'+sp)history.replaceState(null,'','#'+sp);render();scrollTo(0,0)}
+document.addEventListener('click',e=>{
+ const el=e.target.closest('button');if(!el)return;const d=el.dataset;
+ if(d.s){go(d.s);return}
+ if(d.go){S.v=d.go;if(d.id)S.t=+d.id;if(d.go=='urg')S.u.step=0;if(d.go=='list'){const q=$('#q');if(q&&q.value){const m=CATS.find(c=>c[1].toLowerCase().startsWith(q.value.toLowerCase().slice(0,4)));if(m)S.cat=m[0]}}render();scrollTo(0,0);return}
+ if(d.cat!==undefined){S.cat=d.cat||null;S.v='list';render();return}
+ if(d.q!==undefined){S.q=+d.q;render();return}
+ if(d.uc){S.u.cat=d.uc;render();return}
+ if(d.un!==undefined){if(S.u.step==1){const t=$('#ud');if(t)S.u.desc=t.value}S.u.step++;render();scrollTo(0,0);if(S.u.step==3)setTimeout(()=>{if(S.v=='urg'&&S.u.step==3){S.u.step=4;render()}},2600);return}
+ if(d.ub!==undefined){S.u.step--;render();return}
+ if(d.r){S.rate=+d.r;render();return}
+ if(d.tn!==undefined){S.tk.step++;render();scrollTo(0,0);if(S.tk.step==5)toast('Abonnement payé. Profil validé par l\'admin (démo).');return}
+ if(d.tb!==undefined){S.tk.step--;render();return}
+ if(d.treset!==undefined){S.tk.step=0;render();scrollTo(0,0);return}
+ if(d.tog!==undefined){if(el.classList.contains('opt')){el.parentElement.querySelectorAll('.opt').forEach(o=>o.classList.remove('on'));el.classList.add('on')}else el.classList.toggle('on');return}
+ if(d.av!==undefined){S.tk.av=!S.tk.av;S.tk.left=7200;render();toast(S.tk.av?'Vous êtes visible des clients.':'Vous êtes masqué.');return}
+ if(d.acc){S.tk.req.find(r=>r.id==d.acc).st='ok';render();toast('Le client est prévenu : vous arrivez.');return}
+ if(d.ref){S.tk.req=S.tk.req.filter(r=>r.id!=d.ref);render();toast('Demande transmise au technicien suivant.');return}
+ if(d.av2){S.ad.v=d.av2;render();scrollTo(0,0);return}
+ if(d.val){const p=S.ad.pend.splice(+d.val,1)[0];render();toast(p.n+' est validé et prévenu par WhatsApp.');return}
+ if(d.rej){const p=S.ad.pend.splice(+d.rej,1)[0];render();toast(p.n+' refusé, avec le motif envoyé.');return}
+ if(d.set){S.ad.set=d.set;render();return}
+ if(d.catt){const c=S.ad.cats[+d.catt];c.on=!c.on;el.classList.toggle('on');return}
+ if(d.qt){const c=S.ad.qs[+d.qt];c.on=!c.on;el.classList.toggle('on');return}
+ if(d.pt){const c=S.ad.pay[+d.pt];c[1]=!c[1];el.classList.toggle('on');return}
+ if(d.com!==undefined){S.ad.cfg.comOn=!S.ad.cfg.comOn;el.classList.toggle('on');return}
+ if(d.x!==undefined){el.classList.toggle('on');return}
+ if(d.addcat!==undefined){const i=$('#newcat');if(i.value.trim()){S.ad.cats.push({n:i.value.trim(),on:true});render();toast('Métier ajouté.')}return}
+ if(d.addq!==undefined){const i=$('#newq');if(i.value.trim()){S.ad.qs.push({n:i.value.trim(),on:true});render();toast('Quartier ajouté.')}return}
+ if(d.save!==undefined){document.querySelectorAll('[data-cfg]').forEach(i=>{const n=parseFloat(i.value);if(!isNaN(n))S.ad.cfg[i.dataset.cfg]=n});toast('Paramètres enregistrés. Appliqués tout de suite dans l\'app.');return}
+ const A={call:'Appel lancé (dans l\'app réelle).',wa:'Ouverture de WhatsApp (dans l\'app réelle).',rep:'Signalement envoyé à l\'admin.',sent:'Merci, avis publié.',warn:'Avertissement envoyé par WhatsApp.',susp:'Technicien suspendu, masqué des clients.'};
+ if(d.act){toast(A[d.act]);if(d.act=='sent'){S.v='home';S.rate=0;render();scrollTo(0,0)}}
+});
+document.addEventListener('change',e=>{if(e.target.id=='qsel'){S.q=+e.target.value}});
+document.addEventListener('input',e=>{const t=e.target;if(t.closest('.otp')&&t.value&&t.nextElementSibling)t.nextElementSibling.focus()});
+setInterval(()=>{if(S.tk.av&&S.tk.left>60){S.tk.left-=60;if(S.sp=='tech'&&S.tk.step>=5){const p=document.querySelector('.avail p');if(p)p.textContent=`Visible des clients encore ${Math.floor(S.tk.left/3600)} h ${String(Math.floor(S.tk.left%3600/60)).padStart(2,'0')}. Ensuite, l'app vous masque toute seule.`}}},60000);
+S.tk.step=5;
+const h=location.hash.slice(1);go(['client','tech','admin'].includes(h)?h:'client');
+addEventListener('hashchange',()=>{const h=location.hash.slice(1);if(['client','tech','admin'].includes(h)&&h!=S.sp)go(h)});
+}
+</script>
+</body>
+</html>
