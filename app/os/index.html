@@ -4,7 +4,7 @@
 <meta name="theme-color" content="#151413">
 <link rel="icon" href="../icon-vitriya-192.png">
 <link rel="manifest" href="../manifest-vitriya.json"><link rel="apple-touch-icon" href="../icon-vitriya-192.png"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Vitriya">
-<script src="../coach.js?v=67"></script>
+<script src="../coach.js?v=68"></script>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
 <link id="fontlink" rel="stylesheet" href="">
@@ -464,6 +464,7 @@ async function ownerApp(){const root=$('root');root.innerHTML='<div class="empty
   if(d.viq){const q=VIQ()[+d.viq];$('vchat').insertAdjacentHTML('beforeend',`<div class="bub q">${esc(q[0])}</div><div class="bub a">${esc(q[1])}</div>`);$('vchat').lastElementChild.scrollIntoView({block:'nearest'});return}});
  $('sh').addEventListener('change',async e=>{const t=e.target;if(t.id==='pimg'&&t.files[0]){try{S.img=await shrink(t.files[0],520);$('pprev').innerHTML=`<div class="pic" style="width:76px;height:76px;background-image:url('${S.img}')"></div>`}catch(_){toast('Image illisible.')}}});
  render();await loadOrders();
+ try{if(window.VC&&D.set.onb&&D.set.onb.act)VC.setOutfit(D.set.onb.act)}catch(_){}
  /* ---------- Coach Kehath : choix des apps + tuto ---------- */
  try{localStorage.setItem('vt-last','os')}catch(_){}
  function osOnb(again){return new Promise(res=>{if(!window.VC)return res();
@@ -480,7 +481,7 @@ async function ownerApp(){const root=$('root');root.innerHTML='<div class="empty
    if(b.dataset.act){act=b.dataset.act;sel=[...ACT[act]];VC.snd.pop();return draw()}
    if(b.dataset.ap){const k=b.dataset.ap;if(sel.includes(k))sel=sel.filter(x=>x!==k);else{sel.push(k);VC.snd.pop()}return draw()}
    if(b.dataset.done){const tabs=[];if(sel.includes('menu'))tabs.push('menu');if(sel.includes('cli'))tabs.push('cli');if(sel.includes('pil'))tabs.push('pil');
-    D.set.onb={act,all:sel,apps:tabs};await save();VC.clear();render();if(!again)VC.snd.win();res()}})})}
+    D.set.onb={act,all:sel,apps:tabs};try{VC.setOutfit(act)}catch(_){}await save();VC.clear();render();if(!again)VC.snd.win();res()}})})}
  const TUT=()=>D.set.tut||(D.set.tut={});
  const tdone=k=>{TUT()[k]=1;save()};
  const prenom=()=>{try{return (JSON.parse(atob(TOKEN.split('.')[1]||''))||{}).n||''}catch(_){return ''}};

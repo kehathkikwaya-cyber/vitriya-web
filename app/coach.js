@@ -65,8 +65,12 @@ const css=`
 const st=document.createElement('style');st.textContent=css;document.head.appendChild(st);
 
 /* --- visage --- */
+const OUTS={chef:1,boutique:1,pro:1};
+function outfit(){const o=ls.g('vc-out');return OUTS[o]?o:''}
+function setOutfit(act){const o=/restau|caf/i.test(act||'')?'chef':/boutique/i.test(act||'')?'boutique':act?'pro':'';if(o)ls.s('vc-out',o)}
+function fname(m){const o=outfit();return o&&/^(talk|happy|star|wink)$/.test(m)?'face-'+o+'-'+m:'face-'+m}
 function face(m){m=m||'talk';
- if(FACES)return `<div class="vc-face"><img src="${ROOT}coach/face-${m}.png" alt="${NAME}"></div>`;
+ if(FACES)return `<div class="vc-face"><img src="${ROOT}coach/${fname(m)}.png" alt="${NAME}"></div>`;
  const E={happy:'<path d="M34 46q5-6 10 0M56 46q5-6 10 0" stroke="#fff" stroke-width="4" fill="none" stroke-linecap="round"/>',
   talk:'<circle cx="39" cy="45" r="5.5" fill="#fff"/><circle cx="61" cy="45" r="5.5" fill="#fff"/><circle cx="40" cy="46" r="2.6" fill="#0A0A0A"/><circle cx="62" cy="46" r="2.6" fill="#0A0A0A"/>',
   wink:'<circle cx="39" cy="45" r="5.5" fill="#fff"/><circle cx="40" cy="46" r="2.6" fill="#0A0A0A"/><path d="M55 46h11" stroke="#fff" stroke-width="4" stroke-linecap="round"/>',
@@ -75,7 +79,7 @@ function face(m){m=m||'talk';
   oops:'<path d="M34 42l9 6M43 42l-9 6M57 42l9 6M66 42l-9 6" stroke="#fff" stroke-width="3.5" stroke-linecap="round"/>'}[m]||'';
  const M={happy:'<path d="M37 60q13 13 26 0" stroke="#fff" stroke-width="4" fill="none" stroke-linecap="round"/>',talk:'<ellipse cx="50" cy="63" rx="7" ry="5" fill="#fff"/>',wink:'<path d="M39 61q11 8 22 0" stroke="#fff" stroke-width="4" fill="none" stroke-linecap="round"/>',star:'<path d="M35 58q15 19 30 0z" fill="#fff"/>',think:'<path d="M42 64h14" stroke="#fff" stroke-width="4" stroke-linecap="round"/>',oops:'<ellipse cx="50" cy="64" rx="5" ry="6" fill="#fff"/>'}[m]||'';
  return `<div class="vc-face"><svg viewBox="0 0 100 100"><circle cx="50" cy="50" r="50" fill="#0A0A0A"/><circle cx="26" cy="58" r="6.5" fill="#EF0606" opacity=".75"/><circle cx="74" cy="58" r="6.5" fill="#EF0606" opacity=".75"/>${E}${M}</svg></div>`}
-const faceUrl=m=>FACES?ROOT+'coach/face-'+(m||'talk')+'.png':ROOT+'icon-vitriya-192.png';
+const faceUrl=m=>FACES?ROOT+'coach/'+fname(m||'talk')+'.png':ROOT+'icon-vitriya-192.png';
 
 /* --- sons --- */
 let AC;const ac=()=>{try{AC=AC||new (window.AudioContext||window.webkitAudioContext)();if(AC.state==='suspended')AC.resume()}catch(e){}return AC};
@@ -157,5 +161,5 @@ function notify(title,body,mood){try{if('Notification' in window&&Notification.p
 /* page plein écran (choix, etc.) */
 function page(h){const ov=mk(`<div class="vc-page"><div class="vc-col">${h}</div></div>`);return ov}
 
-window.VC={face,snd,say,spot,win,video,announce,install,notify,page,clear,ls,NAME,isStandalone};
+window.VC={setOutfit,face,snd,say,spot,win,video,announce,install,notify,page,clear,ls,NAME,isStandalone};
 })();
