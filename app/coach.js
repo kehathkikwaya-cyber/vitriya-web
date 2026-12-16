@@ -138,7 +138,7 @@ function video(scenes,o){o=o||{};return new Promise(res=>{const dur=scenes.lengt
 
 /* annonce (une seule fois par clé) */
 function announce(key,a){if(ls.g('vc-ann-'+key))return Promise.resolve(0);return new Promise(res=>{
- const ov=mk(`<div class="vc-ann"><div class="vc-c"><button class="vc-x" data-r="0">Passer</button><div class="vc-st">${a.by==='kehath'?kface(a.mood||'hello'):face('star')}</div><div class="vc-bd"><div class="vc-lab" style="color:#999">${a.by==='kehath'?'Le mot de Kehath':'Nouveau sur Vitriya'}</div><h2>${a.title}</h2><p>${a.text}</p>${a.by==='kehath'?'<div class="vc-sig"><b>Kehath</b> &middot; fondateur de Vitriya</div>':''}<button class="vc-b vc-wide" style="max-width:none" data-r="1">${a.btn||'Découvrir'}</button><button class="vc-skip" style="width:100%;margin-top:8px;color:#999" data-r="0">Plus tard</button></div></div></div>`);
+ const ov=mk(`<div class="vc-ann"><div class="vc-c"><button class="vc-x" data-r="0">Passer</button><div class="vc-st">${a.by==='kehath'?kface(a.mood||'hello'):face('star')}</div><div class="vc-bd"><div class="vc-lab" style="color:#999">${a.by==='kehath'?'Le mot de Kehath':'Nouveau sur Vitriya'}</div><h2>${a.title}</h2><p>${a.text}</p>${a.by==='kehath'?'<div class="vc-sig"><b>Kehath</b> &middot; co-fondateur de Vitriya</div>':''}<button class="vc-b vc-wide" style="max-width:none" data-r="1">${a.btn||'Découvrir'}</button><button class="vc-skip" style="width:100%;margin-top:8px;color:#999" data-r="0">Plus tard</button></div></div></div>`);
  snd.bell();ov.addEventListener('click',e=>{const b=e.target.closest('[data-r]');if(!b)return;ls.s('vc-ann-'+key,'1');if(+b.dataset.r)snd.win();else snd.tap();clear();res(+b.dataset.r)})})}
 
 /* installation de l'icône Vitriya */
