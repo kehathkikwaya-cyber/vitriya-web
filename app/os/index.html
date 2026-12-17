@@ -481,6 +481,15 @@ async function ownerApp(){const root=$('root');root.innerHTML='<div class="empty
    <div style="display:flex;flex-wrap:wrap;gap:8px;margin-bottom:18px">${Object.keys(ACT).map(a=>`<button class="vc-b ${a===act?'k':'g'}" data-act="${a}">${a}</button>`).join('')}</div>
    ${act?`<div class="vc-lab" style="margin-bottom:10px">Tes apps</div>${APPS2.map(x=>`<button class="vc-ch" data-ap="${x[0]}" style="padding:12px;${sel.includes(x[0])?'border-color:#0A0A0A;background:#FAFAF8':''}"><i class="${x[0]==='comptoir'?'r':''}" style="width:40px;height:40px;border-radius:12px;color:#fff;font-weight:800">${x[1][0]}</i><div><b style="font-size:15px">Vi ${x[1]}${x[3]?'':' <small style="color:#EF0606;font-size:11px">BIENTÔT</small>'}</b><span>${x[2]}</span></div><span class="vc-ar" style="font-size:18px;color:${sel.includes(x[0])?'#EF0606':'#ccc'}">${sel.includes(x[0])?'●':'○'}</span></button>`).join('')}
    <div style="position:sticky;bottom:0;background:#fff;padding:12px 0 4px"><div style="display:flex;gap:6px;justify-content:center;flex-wrap:wrap;margin-bottom:10px">${sel.map(k=>{const x=APPS2.find(z=>z[0]===k);return `<span style="display:flex;flex-direction:column;align-items:center;font-size:10px;font-weight:700;animation:vcjump .35s both"><i style="width:32px;height:32px;border-radius:10px;background:${k==='comptoir'?'#EF0606':'#0A0A0A'};color:#fff;display:grid;place-items:center;font-style:normal;font-weight:800">${x[1][0]}</i>${x[1].split(' ')[0]}</span>`}).join('')}</div><button class="vc-b vc-wide" style="max-width:none" data-done="1">${again?'Enregistrer':'Ouvrir mon business'}</button></div>`:''}`};
+  const WHY={cmd:['Tu auras besoin de réserver tes commandes','Tes clients réservent à l’avance pour un jour précis, et tu règles combien tu peux en faire par jour.'],menu:['Tu auras besoin de ton menu avec tes prix','Tes clients voient tes produits sur ton lien et commandent directement. La commande t’arrive, puis tout continue sur WhatsApp.'],comptoir:['Tu auras besoin d’encaisser','Quand on te paie, la facture ou le reçu part sur WhatsApp en 1 geste.'],cli:['Tu auras besoin de faire revenir tes clients','Chaque achat donne un tampon. Au bout de la carte, un cadeau. Et tu relances ceux qui ne reviennent plus.'],pil:['Tu auras besoin de voir combien tu gagnes','Tes chiffres du mois et tes meilleurs jours, en un coup d’œil.']};
+  let qi=0,ql=[];
+  const finish=async()=>{const tabs=[];if(sel.includes('menu'))tabs.push('menu');if(sel.includes('cli'))tabs.push('cli');if(sel.includes('pil'))tabs.push('pil');
+   D.set.onb={act,all:sel,apps:tabs};try{VC.setOutfit(act)}catch(_){}await save();VC.clear();render();if(!again)VC.snd.win();res()};
+  const propose=()=>{if(!ql.length){ql=(ACT[act]||[]).filter(k=>WHY[k]);sel=[];qi=0;try{VC.setOutfit(act)}catch(_){}}
+   if(qi>=ql.length)return finish();const k=ql[qi],w=WHY[k];
+   col.innerHTML=`<div class="vc-logo"><img src="../icon-vitriya-192.png"><b>VITRIYA OS</b></div><div class="vc-lab">Outil ${qi+1} sur ${ql.length}</div><div style="margin:8px 0 14px">${VC.face?VC.face('happy'):''}</div><h1 style="font-size:26px">${w[0]}</h1><p class="vc-sub" style="font-size:16px">${w[1]}</p>
+   <div style="display:flex;gap:6px;flex-wrap:wrap;margin:6px 0 18px">${sel.map(x=>`<span style="padding:6px 12px;border-radius:999px;background:#0A0A0A;color:#fff;font-size:12px;font-weight:700;animation:vcjump .35s both">✓ ${(WHY[x]||[''])[0].replace(/^Tu auras besoin (de |d’)/,'')}</span>`).join('')}</div>
+   <button class="vc-b vc-wide" style="max-width:none;margin-bottom:10px" data-pyes="1">Oui, ajoute-le</button><button class="vc-b g vc-wide" style="max-width:none" data-pno="1">Pas maintenant</button>`};
   const hist=[];let turns=0,chat=!again;
   const drawChat=()=>{col.innerHTML=`<div class="vc-logo"><img src="../icon-vitriya-192.png"><b>VITRIYA OS</b></div><div class="vc-lab">Bienvenue</div><h1>Dis-moi ce que tu fais</h1><p class="vc-sub">Écris avec tes mots. Je règle Vitriya pour toi.</p>
    <div id="vcg" style="display:flex;flex-direction:column;gap:10px;margin-bottom:14px">${hist.map(m=>`<div style="align-self:${m.r==='a'?'flex-start':'flex-end'};max-width:88%;padding:10px 14px;border-radius:16px;background:${m.r==='a'?'#F3F2EE':'#0A0A0A'};color:${m.r==='a'?'#0A0A0A':'#fff'};font-size:15px;line-height:1.4">${esc(m.t)}</div>`).join('')}</div>
@@ -490,13 +499,15 @@ async function ownerApp(){const root=$('root');root.innerHTML='<div class="empty
    const a=await osAsk(v,'onb',hist.slice(0,-2));hist.pop();
    if(!a){chat=false;VC.snd.oops&&VC.snd.oops();return draw()}
    const m=a.match(/\[ACT:([^\]]+)\]/),clean=a.replace(/\[ACT:[^\]]+\]/,'').trim();hist.push({r:'a',t:clean});
-   if(m&&ACT[m[1].trim()]){act=m[1].trim();sel=[...ACT[act]];chat=false;drawChat();await new Promise(r=>setTimeout(r,1800));VC.snd.pop();return draw()}
+   if(m&&ACT[m[1].trim()]){act=m[1].trim();chat=false;drawChat();await new Promise(r=>setTimeout(r,1800));VC.snd.pop();return propose()}
    if(turns>=3){chat=false;return draw()}drawChat();const n=col.querySelector('#vcgi');if(n)n.focus()};
   ov.addEventListener('keydown',e=>{if(chat&&e.key==='Enter'&&e.target.id==='vcgi'){e.preventDefault();sendChat()}});
   chat?drawChat():draw();
   ov.addEventListener('click',async e=>{const b=e.target.closest('button');if(!b)return;
    if(b.dataset.csend)return sendChat();
-   if(b.dataset.act){chat=false;act=b.dataset.act;sel=[...ACT[act]];VC.snd.pop();return draw()}
+   if(b.dataset.pyes){sel.push(ql[qi]);qi++;VC.snd.pop();return propose()}
+   if(b.dataset.pno){qi++;return propose()}
+   if(b.dataset.act){if(chat||!again&&!ql.length){chat=false;act=b.dataset.act;VC.snd.pop();return propose()}act=b.dataset.act;sel=[...ACT[act]];VC.snd.pop();return draw()}
    if(b.dataset.ap){const k=b.dataset.ap;if(sel.includes(k))sel=sel.filter(x=>x!==k);else{sel.push(k);VC.snd.pop()}return draw()}
    if(b.dataset.done){const tabs=[];if(sel.includes('menu'))tabs.push('menu');if(sel.includes('cli'))tabs.push('cli');if(sel.includes('pil'))tabs.push('pil');
     D.set.onb={act,all:sel,apps:tabs};try{VC.setOutfit(act)}catch(_){}await save();VC.clear();render();if(!again)VC.snd.win();res()}})})}
@@ -505,9 +516,10 @@ async function ownerApp(){const root=$('root');root.innerHTML='<div class="empty
  const prenom=()=>{try{return (JSON.parse(atob(TOKEN.split('.')[1]||''))||{}).n||''}catch(_){return ''}};
  async function osTut(){if(!window.VC)return;const T=TUT();if(T.off)return;
   if(!T.hello){const r=await VC.say('Voilà, ton business est prêt ! Tu connais déjà ce genre d’app, ou je te guide pas à pas ? Je te fais faire chaque geste toi-même, comme un cours.',{btn:'Guide-moi',skip:1,shade:1,mood:'happy'});if(!r){T.off=1;return save()}tdone('hello')}
-  if(!T.prod1){if(S.tab!=='menu')go('menu');await new Promise(r=>setTimeout(r,300));const r=await VC.spot('[data-sh="prod"]','Étape 1 : ton catalogue. Touche ici pour ajouter ton premier produit.');if(!r){T.off=1;return save()}
+  const has=k=>{const o=D.set.onb;return !o||!o.all||o.all.includes(k)};
+  if(!T.prod1&&has('menu')){if(S.tab!=='menu')go('menu');await new Promise(r=>setTimeout(r,300));const r=await VC.spot('[data-sh="prod"]','Je te montre ton menu. Touche ici pour ajouter ton premier produit avec son prix.');if(!r){T.off=1;return save()}
    setTimeout(()=>VC.say('Une photo, un nom, un prix. Puis « Enregistrer ». Je reste là.',{top:1,auto:5000,mood:'talk'}),350);return}
-  if(!T.first){if(S.tab!=='cmd')go('cmd');const r=await VC.spot('[data-sh="new"]','Étape 2 : tes commandes. Touche « + Je remplis » pour noter ta première commande.');if(!r){T.off=1;return save()}
+  if(!T.first&&has('cmd')){if(S.tab!=='cmd')go('cmd');const r=await VC.spot('[data-sh="new"]','Je te montre comment enregistrer ta première commande. Touche « + Je remplis ».');if(!r){T.off=1;return save()}
    setTimeout(()=>VC.say('Écris le nom du client, choisis le jour et les produits, puis touche « Enregistrer ».',{top:1,auto:6000,mood:'talk'}),350);return}
  }
  async function afterFirst(){const T=TUT();if(T.first)return;tdone('first');
