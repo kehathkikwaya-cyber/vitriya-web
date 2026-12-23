@@ -22,7 +22,7 @@ p.s{color:#aaa;max-width:560px;font-size:17px;line-height:1.5;margin:0 0 36px}
 <p class="s">Prototypes cliquables sur téléphone et ordinateur.</p>
 <div class="g" id="g"></div></div>
 <script>
-var P=[{id:'pro-sarl',k:'App client · Goma',t:'Pro SARL',d:'Mise en relation avec des techniciens à Goma : espace client, espace technicien et espace admin.'}];
+var P=[{id:'pro-sarl',k:'App client · Goma',t:'Pro SARL',d:'Marketplace de produits et services à Goma. Trois interfaces au choix : client, technicien et administrateur.'}];
 document.getElementById('g').innerHTML=P.map(function(p){return '<div class="c"><div class="k">'+p.k+'</div><h2>'+p.t+'</h2><p>'+p.d+'</p><div class="b"><a href="'+p.id+'/">Ouvrir</a><button data-c="'+p.id+'">Copier le lien</button></div></div>'}).join('');
 document.addEventListener('click',function(e){var b=e.target.closest('[data-c]');if(!b)return;var u=location.origin+'/consulting/portfolio/'+b.dataset.c+'/';
  (navigator.clipboard?navigator.clipboard.writeText(u):Promise.reject()).then(function(){b.textContent='Lien copié ✓'},function(){prompt('Copie ce lien',u)});setTimeout(function(){b.textContent='Copier le lien'},2200)});
