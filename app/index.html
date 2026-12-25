@@ -2840,6 +2840,14 @@ function welcome65(){if(!window.VC)return;VC.ls.s('vc-welc','1');
 if(LIVE&&!TOKEN&&!location.search&&!VC_SEEN())setTimeout(welcome65,300);
 function VC_SEEN(){try{return !!localStorage.getItem('vc-welc')}catch(e){return true}}
 
+/* v82 : annonce animée « Le Studio est ouvert » par Kehath, une seule fois par téléphone, à l'ouverture de Tribe / Mon business */
+let ANST=false;const _render82=render;render=function(){_render82.apply(this,arguments);
+ if(ANST||!LIVE||!TOKEN||!CUR||S.app!=='tribe'||!S.comm||S.view==='auth'||S.view==='load')return;
+ try{if(localStorage.getItem('vt-ann-studio')){ANST=true;return}}catch(e){ANST=true;return}
+ ANST=true;setTimeout(()=>{if(S.app!=='tribe'||document.querySelector('.vc-ov')){ANST=false;return}
+  const s=document.createElement('script');s.src='studio/annonce.js';s.onerror=()=>{ANST=false};s.onload=()=>studioAnnonce({root:'./',locked:!hasPlan()||isGo()}).then(r=>{try{localStorage.setItem('vt-ann-studio','1')}catch(e){}if(r)openStudio82()});document.head.appendChild(s)},900)};
+function openStudio82(){S.view='team';S2.ttab='studio';S2.stab='carr';render();scrollTo(0,0)}
+
 const BILID=(RTID||ENQ)?null:(new URLSearchParams(location.search)).get('bilan');
 if(BILID){[...document.body.children].forEach(e=>{if(!/^(STYLE|SCRIPT|LINK|META|TITLE)$/.test(e.tagName))e.style.display='none'});const pd=document.createElement('div');pd.id='pubform';pd.style.cssText='min-height:100vh;background:#EFEEE8;color:#111;padding:24px max(16px,env(safe-area-inset-right)) 48px max(16px,env(safe-area-inset-left))';pd.innerHTML='<div style="max-width:640px;margin:0 auto"><p style="color:#666;text-align:center;padding:60px 0">Ouverture du bilan…</p></div>';document.body.appendChild(pd);document.body.style.background='#EFEEE8';
  const box=pd.firstChild,A={};
