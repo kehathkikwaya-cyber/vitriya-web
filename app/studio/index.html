@@ -42,7 +42,7 @@ input[type=file]{max-width:100%}
 .note{color:var(--mut);font-size:14.5px;max-width:65ch}
 details{background:var(--soft);border-radius:14px;padding:10px 14px;margin-top:12px}summary{cursor:pointer;min-height:34px;font-weight:700}
 </style></head><body>
-<header><div class="w"><h1>Studio carrousels</h1><p>260 carrousels prêts. Ouvre, mets ta marque, change un texte ou une image, enregistre en HD.</p></div></header>
+<header><div class="w"><a id="back" href="../" hidden style="display:inline-block;padding:10px 0;color:inherit;font-weight:700">← Retour à l’app</a><h1>Studio carrousels</h1><p>260 carrousels prêts. Ouvre, mets ta marque, change un texte ou une image, enregistre en HD.</p></div></header>
 <main class="w">
 <div class="row" id="prods"></div>
 <div class="row" style="margin-top:10px"><select id="sujet" aria-label="Sujet"></select><select id="format" aria-label="Format"></select><span id="n" class="note"></span></div>
@@ -174,9 +174,13 @@ $("file").onchange=async()=>{const f=$("file").files[0];if(!f)return;const u=URL
 $("noimg").onclick=()=>{const k=$("scope").value==="t"?topicKey(cur):cur.id+":"+si;delete I[k];put(k);full()};
 let dl=null;const blob=u=>{const b=atob(u.split(",")[1]),a=new Uint8Array(b.length);for(let i=0;i<b.length;i++)a[i]=b.charCodeAt(i);return new Blob([a],{type:"image/jpeg"})};
 async function save(i){if(dl==="a"){const a=document.createElement("a");a.href=URL.createObjectURL(blob(url(cur,i)));a.download=`${cur.id}-${i+1}.jpg`;document.body.append(a);a.click();a.remove();await new Promise(r=>setTimeout(r,350));return}await dl.save({filename:`${cur.id}-${i+1}.jpg`,data:blob(url(cur,i))})}
+/* téléphone : feuille de partage (Enregistrer les images, WhatsApp, TikTok…) */
+async function share(ix){if(dl!=="a"||!navigator.canShare||!matchMedia("(pointer:coarse)").matches)return false;
+ const files=ix.map(i=>new File([blob(url(cur,i))],`${cur.id}-${i+1}.jpg`,{type:"image/jpeg"}));if(!navigator.canShare({files}))return false;
+ try{await navigator.share({files});$("msg").textContent="C’est prêt."}catch(e){if(e.name==="AbortError")$("msg").textContent="";else if(e.name==="NotAllowedError")$("msg").textContent="Appuie encore une fois pour enregistrer.";else return false}return true}
 const nodl="Enregistrement direct indisponible ici : appuie longtemps sur l’image pour l’enregistrer.";
-$("save1").onclick=async()=>{if(!dl)return $("msg").textContent=nodl;try{await save(si);$("msg").textContent="Diapo envoyée."}catch(e){$("msg").textContent=nodl}};
-$("saveall").onclick=async()=>{if(!dl)return $("msg").textContent=nodl;const n=cur.slides.length;try{for(let i=0;i<n;i++){$("msg").textContent=`Diapo ${i+1} sur ${n}…`;await save(i)}$("msg").textContent="Carrousel complet envoyé."}catch(e){$("msg").textContent="Arrêté. "+nodl}};
+$("save1").onclick=async()=>{if(!dl)return $("msg").textContent=nodl;try{if(await share([si]))return;await save(si);$("msg").textContent="Diapo envoyée."}catch(e){$("msg").textContent=nodl}};
+$("saveall").onclick=async()=>{if(!dl)return $("msg").textContent=nodl;const n=cur.slides.length;try{if(await share([...Array(n).keys()]))return;for(let i=0;i<n;i++){$("msg").textContent=`Diapo ${i+1} sur ${n}…`;await save(i)}$("msg").textContent="Carrousel complet envoyé."}catch(e){$("msg").textContent="Arrêté. "+nodl}};
 $("cap").onclick=async()=>{const h=slides(cur)[0].t.replace(/\*/g,"");const t=h+cur.legende.slice(cur.legende.indexOf("\n"));try{await navigator.clipboard.writeText(t);$("msg").textContent="Légende copiée."}catch(e){$("msg").textContent=t}};
 function brand(){ls("st-brand",B);$("own").setAttribute("aria-pressed",B.own);$("unown").setAttribute("aria-pressed",!B.own);if(D.length)grid()}
 $("cols").replaceChildren(...["Couleur principale","Couleur d’accent","Fond clair"].map((n,i)=>{const d=document.createElement("div");d.className="col";const b=document.createElement("b"),p=document.createElement("input"),h=document.createElement("input");b.textContent=n;p.type="color";h.type="text";h.maxLength=7;h.id="hex"+i;p.id="pic"+i;p.setAttribute("aria-label",n);h.setAttribute("aria-label",n+" (code hexadécimal)");p.value=h.value=B.c[i];const set=v=>{B.c[i]=v;B.own=true;brand()};p.oninput=()=>{h.value=p.value.toUpperCase();set(p.value)};h.oninput=()=>{const v=(h.value[0]==="#"?"":"#")+h.value;if(/^#[0-9a-f]{6}$/i.test(v)){p.value=v;set(v.toLowerCase())}};d.append(b,p,h);return d}));
@@ -185,11 +189,12 @@ $("bname").value=B.name;$("bwa").value=B.wa;$("bname").oninput=()=>{B.name=$("bn
 $("sujet").onchange=$("format").onchange=()=>{lim=24;grid()};$("plus").onclick=()=>{lim+=24;grid()};
 $("prods").replaceChildren(...Object.entries(N).map(([k,n])=>{const b=document.createElement("button");b.dataset.p=k;b.textContent=n;b.onclick=()=>setProd(k);return b}));
 $("styles").replaceChildren(...Object.entries(ST).map(([k,n])=>{const b=document.createElement("button");b.dataset.s=k;b.textContent=n;b.onclick=()=>{(E[cur.id]=E[cur.id]||{}).st=k;ls("st-edit",E);full()};return b}));
+if(!window.claude)$("back").hidden=false;
 (async()=>{$("n").textContent="Chargement…";try{
  const r=await Promise.all([fetch("carrousels.json").then(r=>r.json()),...Object.keys(N).map(k=>load(k+".webp").then(m=>P[k]=m)),...["400 40px Abril","400 40px Archivo","500 40px DM","700 40px DM"].map(f=>document.fonts.load(f))]);D=r[0];
  db=await Promise.race([idb,new Promise(r=>setTimeout(()=>r(null),1500))]);
  if(db)await new Promise(ok=>{const q=db.transaction("img").objectStore("img").openCursor();const w=[];q.onsuccess=()=>{const c=q.result;if(c){const k=c.key;w.push(load(c.value).then(m=>I[k]=m,()=>0));c.continue()}else Promise.all(w).then(ok)};q.onerror=()=>ok()});
- opt($("format"),"Tous les formats",[...new Set(D.map(c=>c.format))].sort());brand();setProd(prod);window.__draw=(i,j)=>url(D[i],j)}catch(e){$("n").textContent="Le chargement a échoué. Recharge la page."}
+ opt($("format"),"Tous les formats",[...new Set(D.map(c=>c.format))].sort());brand();const hp=location.hash.slice(1);setProd(N[hp]?hp:prod);window.__draw=(i,j)=>url(D[i],j)}catch(e){$("n").textContent="Le chargement a échoué. Recharge la page."}
  try{dl=window.claude?await window.claude.use("downloads"):"a"}catch(e){}})();
 }
 </script></body></html>
