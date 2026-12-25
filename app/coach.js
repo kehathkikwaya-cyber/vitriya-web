@@ -60,7 +60,7 @@ const css=`
 .vc-ann .vc-st{height:260px;display:flex;align-items:center;justify-content:center;background:radial-gradient(circle at 50% 45%,rgba(239,6,6,.42),transparent 62%)}
 .vc-ann .vc-st .vc-face{width:120px;height:120px;animation:vcjump .7s cubic-bezier(.3,1.7,.5,1)}
 .vc-k{background:#fff;border-radius:50%;box-shadow:0 0 0 4px #EF0606,0 12px 30px rgba(0,0,0,.35)}.vc-k img{border-radius:50%}.vc-sig{font-size:13px;color:#999;margin:-6px 0 16px}.vc-sig b{color:#fff}
-.vc-ann .vc-bd{padding:20px}.vc-ann h2{margin:6px 0 6px;font-size:24px;font-weight:800}.vc-ann p{color:#bbb;margin:0 0 16px;font-size:14.5px;line-height:1.45}
+.vc-ann .vc-c{max-height:100%;overflow:auto}@media(max-height:640px){.vc-ann{padding:12px}.vc-ann .vc-st{height:150px}.vc-ann .vc-st .vc-face{width:96px;height:96px}}.vc-ann .vc-bd{padding:20px}.vc-ann h2{margin:6px 0 6px;font-size:24px;font-weight:800}.vc-ann p{color:#bbb;margin:0 0 16px;font-size:14.5px;line-height:1.45}
 .vc-ann .vc-x{position:absolute;top:12px;right:12px;background:rgba(255,255,255,.15);border:0;color:#fff;border-radius:999px;padding:7px 12px;font:700 12px inherit;font-family:inherit;cursor:pointer}
 `;
 const st=document.createElement('style');st.textContent=css;document.head.appendChild(st);

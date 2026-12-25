@@ -4,7 +4,7 @@
 <meta name="theme-color" content="#151413">
 <link rel="icon" href="../icon-vitriya-192.png">
 <link rel="manifest" href="../manifest-vitriya.json"><link rel="apple-touch-icon" href="../icon-vitriya-192.png"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Vitriya">
-<script src="../coach.js?v=70"></script>
+<script src="../coach.js?v=79"></script>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
 <link id="fontlink" rel="stylesheet" href="">
@@ -47,7 +47,7 @@ h3.cat{font-size:19px;margin:8px 2px 10px}
 .qty button{background:none;color:var(--ink)}
 .cta{position:fixed;left:max(12px,calc((100vw - 640px)/2));right:max(12px,calc((100vw - 640px)/2));bottom:calc(14px + env(safe-area-inset-bottom));z-index:6;min-height:58px;border-radius:18px;background:var(--red);color:#fff;font-weight:700;font-size:17px;display:flex;justify-content:space-between;align-items:center;padding:0 20px;box-shadow:0 12px 30px -12px #0007}
 .dline{display:flex;gap:8px;overflow-x:auto;padding-bottom:4px}.dline .day{flex:none;width:68px;min-height:64px}
-.vic{background:var(--dk);color:#fff;border-radius:18px;padding:14px;margin-bottom:12px}.vic .top{display:flex;align-items:center;gap:10px;margin-bottom:4px}.vic .top b{flex:1;font-size:17px;line-height:1.25}.vic .top button{width:auto;min-height:38px;border:0;border-radius:99px;background:#ffffff22;padding:0 14px;font-size:14px;font-weight:600;flex:none}.vic .top i{width:42px;height:42px;border-radius:50%;overflow:hidden;flex:none}.vic .top .vc-face{width:42px;height:42px}
+.vic{background:var(--dk);color:#fff;border-radius:18px;padding:14px;margin-bottom:12px}.vic .top{display:flex;align-items:center;gap:10px;margin-bottom:4px}.vic .top small{color:#cfc8c0;font-size:14px;flex:none}.vic .top b{flex:1;font-size:17px;line-height:1.25}.vic .top button{width:auto;min-height:38px;border:0;border-radius:99px;background:#ffffff22;padding:0 14px;font-size:14px;font-weight:600;flex:none}.vic .top i{width:42px;height:42px;border-radius:50%;overflow:hidden;flex:none}.vic .top .vc-face{width:42px;height:42px}
 .vic button{display:flex;align-items:center;gap:10px;width:100%;min-height:46px;text-align:left;border-top:1px solid #ffffff22;font-size:15px;line-height:1.35;padding:6px 0}.vic button span{flex:1}.vic button em{font-style:normal;font-size:12px;font-weight:700;border-radius:99px;padding:3px 9px;background:#ffffff22;flex:none}.vic button em.u{background:var(--red)}.vic button em.i{background:#fff;color:#151413}
 .tiles{display:grid;grid-template-columns:repeat(auto-fill,minmax(104px,1fr));gap:8px;padding-bottom:70px}.tile{background:var(--card);border-radius:16px;overflow:hidden;padding:0 0 8px;text-align:center;position:relative;border:2px solid transparent}.tile .pic{width:100%;aspect-ratio:1.15;border-radius:0}.tile b{display:block;font-size:13.5px;line-height:1.2;padding:6px 6px 0}.tile small{font-weight:700;font-size:14px}.tile.on{border-color:var(--red)}.tile em{position:absolute;top:6px;right:6px;min-width:30px;height:30px;border-radius:99px;background:var(--red);color:#fff;font:700 16px/30px Inter,sans-serif}
 .cal{display:grid;grid-template-columns:repeat(7,1fr);gap:4px;text-align:center}.cal small{font-size:12px;color:var(--mut);padding:4px 0}.cal button{min-height:48px;border-radius:12px;font-weight:600;font-size:15px;line-height:1.1;padding:4px 0;border:2px solid transparent;background:var(--soft)}.cal button i{display:block;font:700 11.5px Inter,sans-serif;color:var(--red);min-height:13px}.cal button.no{background:none;color:#b3ada5;text-decoration:line-through}.cal button.full{background:var(--red);color:#fff}.cal button.full i{color:#fff}.cal button.past{opacity:.45}.cal button[aria-pressed=true]{border-color:var(--ink)}.calh{display:flex;align-items:center;gap:8px;margin-bottom:8px}.calh b{flex:1;text-align:center;font:700 18px "Space Grotesk",sans-serif}.calh button{width:44px;height:44px;border-radius:12px;background:var(--soft);font-size:20px}
@@ -57,6 +57,10 @@ h3.sec{font-size:18px;margin:18px 2px 8px;display:flex;justify-content:space-bet
 .tog i{width:50px;height:30px;border-radius:99px;background:#cfcac3;position:relative;flex:none;transition:.15s}.tog i:after{content:"";position:absolute;width:24px;height:24px;border-radius:50%;background:#fff;top:3px;left:3px;transition:.15s}.tog[aria-checked=true] i{background:var(--ok)}.tog[aria-checked=true] i:after{left:23px}
 .pick{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}.pick button{min-height:48px;border-radius:12px;background:var(--card);border:1.5px solid var(--line);font-weight:600;font-size:14.5px}.pick button[aria-pressed=true]{border-color:var(--red);color:var(--red)}
 .done{text-align:center;padding:26px 16px}.done i{width:64px;height:64px;border-radius:50%;background:var(--ok);color:#fff;font:700 32px/64px Inter,sans-serif;display:block;margin:0 auto 12px}.done h2{font-size:24px;margin-bottom:6px}
+.kh{display:flex;align-items:center;gap:12px;width:100%;text-align:left;background:var(--card);border-radius:18px;padding:12px 14px;margin-bottom:12px}.kh .vc-face,.khp .vc-face{width:48px;height:48px;box-shadow:0 0 0 2px var(--red);flex:none}.kh span{flex:1}.kh small,.khp small{display:block;color:var(--mut);font-size:13.5px}.kh b{display:block;font-size:16px;line-height:1.25}.kh:after{content:"›";font-size:22px;color:var(--mut)}
+.khp{display:flex;align-items:center;gap:14px;margin:0 0 14px}.khp .vc-face{width:64px;height:64px}.khp b{font:700 21px/1.15 "Space Grotesk",sans-serif}
+.idea b{display:block;font-size:17px;line-height:1.25}.idea p{margin:4px 0 0;color:var(--mut);font-size:15px}.idea q{display:block;quotes:none;background:var(--soft);border-radius:14px;padding:12px 14px;margin-top:10px;font-size:15px;overflow-wrap:anywhere}
+.vic .pas{height:6px;border-radius:9px;background:#ffffff2e;margin:10px 0 2px;overflow:hidden}.vic .pas i{display:block;height:100%;width:auto;border-radius:9px;background:var(--red)}.vic .go{justify-content:center;background:var(--red);border:0;border-radius:14px;font-weight:700;min-height:50px;margin-top:10px;text-align:center}.vic .tx{margin:2px 0 0;font-size:15px;color:#e6e0d9}.vic.sm{padding:10px 14px}
 .link{display:block;width:100%;min-height:48px;text-align:center;font-weight:600;text-decoration:underline;color:var(--mut);margin-top:4px}
 .o{background:var(--card);border-radius:18px;padding:14px;margin-bottom:10px}
 .o .h{display:flex;gap:10px;align-items:flex-start}.o .h>div{flex:1}.o .h b{font-size:17px;display:block;line-height:1.25}.o .h small{color:var(--mut);font-size:14px;display:block}.o .h .pr{font:700 19px "Space Grotesk",sans-serif;white-space:nowrap}
@@ -146,7 +150,7 @@ textarea{min-height:86px;resize:vertical}
 .capr:last-child{border:0}.capr>span{flex:1;font-size:14.5px}.capr>span small{display:block;font-size:12px;color:var(--red);font-weight:600}
 .capr button{width:40px;height:40px;border-radius:10px;background:var(--soft);font-weight:700;font-size:18px;flex:none}
 .capr b{width:3.8em;text-align:center;font-size:15px}
-.vib[hidden]{display:none}.vib{padding:0;overflow:hidden;position:fixed;right:max(16px,calc((100vw - 1100px)/2 + 16px));bottom:90px;width:60px;height:60px;border-radius:50%;background:var(--dk);color:#fff;font:700 20px "Space Grotesk",sans-serif;box-shadow:0 10px 24px -8px #0008;z-index:7;border:3px solid var(--red)}
+.vib[hidden]{display:none}.vib{padding:0;overflow:hidden;position:fixed;right:max(16px,calc((100vw - 1100px)/2 + 16px));bottom:calc(84px + env(safe-area-inset-bottom));width:60px;height:60px;border-radius:50%;background:var(--dk);color:#fff;font:700 20px "Space Grotesk",sans-serif;box-shadow:0 10px 24px -8px #0008;z-index:7;border:3px solid var(--red)}
 .bub{border-radius:16px;padding:10px 12px;margin:8px 0;font-size:15px;max-width:88%}
 .bub.q{background:var(--red);color:#fff;margin-left:auto}.bub.a{background:var(--card)}
 .auth{max-width:440px;margin:6vh auto;padding:0 16px}
@@ -358,7 +362,7 @@ async function ownerApp(){const root=$('root');root.innerHTML='<div class="empty
  /* Sur rendez-vous, ce sont les heures qui limitent, pas un nombre par jour */
  const DAYMAX=100;
  const setFree=on=>{D.set.wk=Array(7).fill(on?FREE:act()==='Salon / service'?DAYMAX:10);D.set.ex={}};
- const S={flt:'todo',tab:['cmd','menu','cli','pil','apps','agenda','caisse'].includes(Q.get('t'))?Q.get('t'):act()==='Sur place'?'caisse':'cmd',jday:TODAY,mo:TODAY.slice(0,7),cs:{},psl:'',fc:{},img:null,sub:null};
+ const S={flt:'todo',tab:['cmd','menu','cli','pil','apps','agenda','caisse','play'].includes(Q.get('t'))?Q.get('t'):act()==='Sur place'?'caisse':'cmd',jday:TODAY,mo:TODAY.slice(0,7),cs:{},psl:'',fc:{},img:null,sub:null};
  const P=id=>D.prods.find(p=>p.id==id);
  const save=async()=>{try{await rpc('vt_shop_save',{p_token:TOKEN,p_data:D})}catch(e){toast(e.message)}};
  const cap=d=>{if(D.set.ex[d]!=null)return +D.set.ex[d];const v=D.set.wk[dow(d)];return v!=null?+v:10};
@@ -370,10 +374,10 @@ async function ownerApp(){const root=$('root');root.innerHTML='<div class="empty
 
  async function loadOrders(quiet){try{const r=await rpc('vt_order_list',{p_token:TOKEN,p_from:addD(TODAY,-45),p_to:addD(TODAY,60)});ORD=r.orders;CNT=r.counts||{};TODAY=r.today||TODAY;UNSEEN=+r.unseen||0;
    if(lastUnseen!=null&&UNSEEN>lastUnseen)alertNew(UNSEEN-lastUnseen);lastUnseen=UNSEEN;const typing=/^(INPUT|TEXTAREA|SELECT)$/.test((document.activeElement||{}).tagName||'')||S.sub==='marque';if(!quiet||!($('sh').classList.contains('on')||typing))render(true)}catch(e){if(!quiet)toast(e.message)}}
- async function loadCli(){try{CLI=await rpc('vt_shop_clients',{p_token:TOKEN})}catch(e){CLI=[];toast(e.message)}if(S.tab==='cli'&&!$('sh').classList.contains('on'))render(true)}
+ async function loadCli(){try{CLI=await rpc('vt_shop_clients',{p_token:TOKEN})}catch(e){CLI=[];if(S.tab==='cli')toast(e.message)}if(['cli','cmd','caisse'].includes(S.tab)&&!$('sh').classList.contains('on'))render(true)}
  /* alertes : son + vibration + notification */
  let AC=null;function beep(){try{AC=AC||new (window.AudioContext||window.webkitAudioContext)();[0,.18,.36].forEach((t,i)=>{const o=AC.createOscillator(),g=AC.createGain();o.frequency.value=[880,1175,1568][i];g.gain.setValueAtTime(.0001,AC.currentTime+t);g.gain.exponentialRampToValueAtTime(.3,AC.currentTime+t+.02);g.gain.exponentialRampToValueAtTime(.0001,AC.currentTime+t+.16);o.connect(g).connect(AC.destination);o.start(AC.currentTime+t);o.stop(AC.currentTime+t+.18)})}catch(e){}}
- function alertNew(n){beep();try{navigator.vibrate&&navigator.vibrate([200,100,200])}catch(e){}toast(n>1?n+' nouvelles commandes !':'Nouvelle commande !');
+ function alertNew(n){beep();try{navigator.vibrate&&navigator.vibrate([200,100,200])}catch(e){}toast(W().fem?n>1?n+' nouvelles commandes !':'Nouvelle commande !':n>1?n+' nouveaux rendez-vous !':'Nouveau rendez-vous !');
   try{if('Notification' in window&&Notification.permission==='granted'){window.VC?VC.notify('Nouvelle commande','Ouvre Vitriya pour la confirmer.','happy'):new Notification('Nouvelle commande',{body:'Ouvre Vitriya pour la confirmer.',icon:'../icon-vitriya-192.png'})}}catch(e){}
   document.title='('+UNSEEN+') Vitriya OS'}
  document.addEventListener('click',()=>{try{AC=AC||new (window.AudioContext||window.webkitAudioContext)();AC.resume()}catch(e){}},{once:true});
@@ -399,18 +403,65 @@ async function ownerApp(){const root=$('root');root.innerHTML='<div class="empty
   if(ND()&&g('go').length)B.push(['i','Important',`${n(g('go').length,'commande','commandes')} à livrer`,'go']);
   if(tm.length)B.push(['i','Important',`${n(tm.length,w.one,w.many)} ${w.fem?'à préparer pour demain':'demain'}`,'tom']);
   if(owe.length)B.push(['','Argent',`On te doit ${money(owe.reduce((s,o)=>s+o.tot,0))} : ${names(owe)}`,'owe']);
-  const tl=till();if(has('caisse')&&tl.length)B.push(['','Argent',`${money(tl.reduce((s,o)=>s+o.tot,0))} encaissés aujourd’hui, en ${n(tl.length,'vente','ventes')}`,'till']);
+  const rl=has('cli')?toCall():[];if(rl.length)B.push(['','À relancer',`${n(rl.length,'client ne revient','clients ne reviennent')} plus : ${rl.slice(0,2).map(c=>first(c.n)).join(' et ')}${rl.length>2?'…':''}`,'cli']);
+  const tl=till();if(tl.length)B.push(['','Argent',`${money(tl.reduce((s,o)=>s+o.tot,0))} encaissés aujourd’hui, en ${n(tl.length,'vente','ventes')}`,'till']);
   if(!ND()){const f=DAYS().slice(0,7).find(d=>cap(d)&&cnt(d)>=cap(d)*.8);if(f)B.push(['','À savoir',`${dl(f)} : ${cnt(f)>=cap(f)?'complet':'presque plein ('+cnt(f)+' sur '+cap(f)+')'}`,'cap'])}
   return B}
- const briefH=()=>{const b=brief().slice(0,4),h=new Date().getHours();return `<div class="vic"><div class="top">${window.VC?`<i>${VC.face(b.some(x=>x[0]==='u')?'talk':'happy')}</i>`:''}<b>${h<17?'Bonjour':'Bonsoir'} ! ${b.length?'Voici ta journée.':'Rien d’urgent. Partage ton lien en statut WhatsApp.'}</b><button data-vi="1">Demander</button></div>${b.map(x=>`<button data-jump="${x[3]}"><em class="${x[0]}">${x[1]}</em><span>${esc(x[2])}</span></button>`).join('')}</div>`};
+ const briefH=()=>{const h=new Date().getHours(),b=brief().sort((x,y)=>h>=17?(y[3]==='till')-(x[3]==='till'):0).slice(0,4);return `<div class="vic"><div class="top">${window.VC?`<i>${VC.face(b.some(x=>x[0]==='u')?'talk':'happy')}</i>`:''}<b>${h<17?'Bonjour':'Bonsoir'} ! ${b.length?(h<17?'Voici ta journée.':'Voici le point du soir.'):'Rien d’urgent. Partage ton lien en statut WhatsApp.'}</b><button data-vi="1">Demander</button></div>${b.map(x=>`<button data-jump="${x[3]}"><em class="${x[0]}">${x[1]}</em><span>${esc(x[2])}</span></button>`).join('')}</div>`};
  const one=o=>{const w=W();return `<div class="o"><div class="h"><div><b>${esc(o.cl)}</b><small>${esc(onsite(o)?oIt(o):oTxt(o))}</small><small>${ND()?'':when(o)+' '}${o.st==='new'?'<span class="st new">Nouvelle</span>':o.st==='paid'?'<span class="st paid">Payée</span>':''}</small></div><span class="pr">${needQ(o)?'':money(o.tot)}</span></div>
     <div class="f">${needQ(o)?`<button class="btn" data-quote="${o.id}">Donner le prix</button>`:o.st==='new'?`<button class="btn" data-conf="${o.id}">Confirmer</button>`:o.st==='conf'?`<button class="btn ok" data-cash="${o.id}">${o.liv?'Payée':w.done}</button>`:`<button class="btn g" data-inv="${o.id}">Voir le reçu</button>`}<button class="dot3" data-more="${o.id}" aria-label="Plus d’actions pour ${esc(o.cl)}">⋯</button></div></div>`};
  const dayOrd=d=>ORD.filter(o=>o.day===d&&o.st!=='annulee'&&!onsite(o)).sort(bySl);
  const till=()=>ORD.filter(o=>o.st==='paid'&&o.day===TODAY);
  const csL=()=>Object.entries(S.cs).filter(([id,q])=>q>0&&P(id)),csN=()=>csL().reduce((s,[,q])=>s+q,0),csT=()=>csL().reduce((s,[id,q])=>s+P(id).p*q,0);
+ const daysAgo=d=>Math.round((new Date(TODAY)-new Date(d))/864e5);
+ const toCall=()=>{const rel=+D.set.rel||14;return (CLI||[]).filter(c=>daysAgo(c.last)>=rel&&!(c.rl_at&&daysAgo(iso(c.rl_at))<rel))};
+ /* Premiers pas : un seul geste à la fois, jusqu'à la première vente payée */
+ const ST=()=>D.set.st||(D.set.st={});
+ function steps(){if(ST().ok||ORD.length>4||!(D.set.onb&&D.set.onb.act)||!has('vi'))return null;const w=W(),n=D.prods.length,pd=ORD.some(o=>o.st==='paid'),on=act()==='Sur place';
+  const L=[[!!D.tel,'Donne ton numéro WhatsApp','Tes clients t’écrivent dessus.','Ajouter mon numéro','data-sh="tel"'],
+   [n>=3,`Ajoute 3 ${w.menu.toLowerCase()}`,n?`Tu en as ${n}. Une photo claire aide à vendre.`:'Une photo, un nom, un prix.',`Ajouter ${w.i}`,'data-sh="prod"'],
+   on?[pd,'Fais ta première vente','Touche un produit, puis « Encaisser ».','Ouvrir la caisse','data-tab="caisse"']:[!!ST().lien||ORD.length>0,'Envoie ton lien à 5 personnes','Des clients qui te connaissent déjà.','Envoyer mon lien','data-sh="link"'],
+   on?[!!ST().lien,'Envoie ton lien à 5 personnes','Ils commandent même quand ils sont loin.','Envoyer mon lien','data-sh="link"']:[pd,'Encaisse ta première vente',ORD.length?`Quand le client a payé, touche « ${w.done} ».`:'Elle arrive ici dès qu’un client commande.','','']];
+  const i=L.findIndex(x=>!x[0]);return i<0?null:{i,n:L.length,s:L[i]}}
+ const stepH=()=>{const p=steps();if(!p)return '';return `<div class="vic"><div class="top">${window.VC?`<i>${VC.face('happy')}</i>`:''}<b>${p.s[1]}</b><small>${p.i+1} sur ${p.n}</small></div><p class="tx">${p.s[2]}</p><div class="pas"><i style="width:${Math.max(6,p.i/p.n*100)}%"></i></div>${p.s[3]&&!(p.s[4]==='data-tab="caisse"'&&S.tab==='caisse')?`<button class="go" ${p.s[4]}>${p.s[3]}</button>`:''}${p.i<2?'<button data-tut="1" style="justify-content:center;border:0;text-decoration:underline;min-height:44px">Fais-moi visiter</button>':''}</div>`};
+ /* Le coin de Kehath : idées par catégorie, message prêt à publier en statut */
+ const IDEES={
+  Boutique:[['Montre un produit par jour','Une photo, le prix, ton lien. Le client n’a plus rien à demander.','{prod} à {prix}. Commande ici : {lien}'],
+   ['Annonce ton arrivage','Préviens la veille. Les clients attendent les photos.','Demain, nouvel arrivage chez {nom} 🔥 Garde mon lien, tout sera ici : {lien}'],
+   ['Choisis un jour de livraison','Tu groupes tes courses et tu dépenses moins en transport.','Je livre samedi. Commande avant vendredi soir : {lien}'],
+   ['Montre une cliente contente','Demande d’abord son accord pour la photo.','Merci pour ta confiance 🙏 Toi aussi, fais ton choix ici : {lien}']],
+  'Sur place':[['Dis que tu es ouvert','Un statut chaque matin. Les voisins pensent à toi.','Bonjour ! {nom} est ouvert. Passe, ou commande ici : {lien}'],
+   ['Colle ton QR code à l’entrée','Celui qui passe quand c’est fermé peut quand même commander.',null,'data-sh="qr"','Voir mon QR code'],
+   ['Propose de préparer d’avance','Le client ne fait plus la queue.','Commande maintenant, je prépare, tu passes prendre : {lien}'],
+   ['Donne des tampons','À la caisse, demande le WhatsApp du client. Il gagne un tampon et il revient.',null,'data-sh="fid"','Régler ma carte']],
+  'Sur commande':[['Montre ta dernière création','C’est ta meilleure publicité.','Encore une commande livrée ❤️ La tienne se réserve ici : {lien}'],
+   ['Rappelle les fêtes à venir','Anniversaire, mariage, dot : les gens réservent quand on y pense pour eux.','Une fête bientôt ? Choisis ton jour ici, avant que ce soit complet : {lien}'],
+   ['Dis quand tu es presque complet','Seulement si c’est vrai. Regarde ton agenda.','Il reste peu de places cette semaine. Réserve ici : {lien}'],
+   ['Rappelle les anniversaires','Un client qui a pris un gâteau cette année en voudra un l’an prochain.',null,'data-open="cli"','Voir mes clients']],
+  'Salon / service':[['Montre un avant / après','Demande d’abord l’accord de la cliente.','Avant / après chez {nom} ✨ Prends ton heure ici : {lien}'],
+   ['Remplis tes heures vides','Publie le matin les heures qui restent.','J’ai encore des heures libres aujourd’hui. Prends la tienne : {lien}'],
+   ['Rappelle tes clientes d’avant','Des tresses se refont après quelques semaines. Écris la première.',null,'data-open="cli"','Voir mes clients'],
+   ['Supprime l’attente','Beaucoup partent parce qu’il y a la queue. Montre que chez toi, on a son heure.','Chez {nom}, pas de file. Tu choisis ton heure ici : {lien}']],
+  'Restaurant / café':[['Publie le plat du jour à 10h','Avant que les gens décident où manger.','Aujourd’hui : {prod}, {prix}. Commande ici : {lien}'],
+   ['Va chercher les bureaux','Une commande de groupe vaut plusieurs clients.','Vous êtes au bureau ? Une seule commande pour toute l’équipe : {lien}'],
+   ['Pose ton QR code sur les tables','Le client garde ton lien et recommande de chez lui.',null,'data-sh="qr"','Voir mon QR code'],
+   ['Pense au soir','Un statut à 17h pour ceux qui ne veulent pas cuisiner.','Pas envie de cuisiner ce soir ? Commande ici : {lien}']]};
+ const NEWS=[['Vi Agenda','Ton mois en un regard. Tu fermes un jour en un geste.'],['Vi Caisse','Tu vends sur place en trois gestes.'],['Coach Vi te suit','Il te dit quoi faire en premier, chaque jour.']];
+ const NVER='78';
+ const ideas=()=>IDEES[act()]||IDEES.Boutique,dayI=()=>Math.floor(new Date(TODAY)/864e5)%ideas().length;
+ const fill=m=>{const p=D.prods.find(p=>+p.on!==0&&p.img)||D.prods[0];return m.replace(/\{prod\}/g,p?p.n:'Mes produits').replace(/ à \{prix\}|, \{prix\}/g,x=>p?x.replace('{prix}',money(p.p)):'').replace(/\{nom\}/g,D.name).replace(/\{lien\}/g,LINK)};
+ const ideaH=i=>{const x=ideas()[i];return `<div class="card idea"><b>${x[0]}</b><p>${x[1]}</p>${x[2]?`<q>${esc(fill(x[2]))}</q><button class="btn wa" data-pub="${i}">Publier sur WhatsApp</button>`:`<button class="btn dk" ${x[3]}>${x[4]}</button>`}</div>`};
+ const khRow=()=>window.VC&&has('vi')&&D.prods.length&&!steps()?`<button class="kh" data-open="play">${VC.kface('think')}<span><small>L’idée de Kehath</small><b>${ideas()[dayI()][0]}</b></span></button>`:'';
+ /* On fête la première vente, puis la 10e et la 50e */
+ async function fete(){const n=ORD.filter(o=>o.st==='paid').length;if(!window.VC||![1,10,50].includes(n)||(ST().win||0)>=n)return;ST().win=n;save();closeSheet();await VC.win(n===1?'Ta première vente !':n+' ventes !',n===1?'C’est noté dans tes chiffres. On continue ?':'Tes clients te font confiance.','','Continuer')}
  const V={
+  play:()=>{const k=dayI(),n=ideas().length;return `<button class="mini g" style="margin-bottom:12px" data-open="apps">← Retour</button>
+   <div class="khp">${window.VC?VC.kface('hello'):''}<div><b>Le coin de Kehath</b><small>Co-fondateur de Vitriya</small></div></div>
+   <h3 class="sec">L’idée du jour</h3>${ideaH(k)}<h3 class="sec">Le playbook<small>${esc((CATS.find(c=>c[0]===act())||CATS[0])[1])}</small></h3>${[...Array(n-1)].map((_,i)=>ideaH((k+1+i)%n)).join('')}
+   <h3 class="sec">Nouveau dans Vitriya</h3><div class="card" style="padding-block:4px">${NEWS.map(x=>`<div class="tog"><span>${x[0]}<small>${x[1]}</small></span></div>`).join('')}</div>`},
   caisse:()=>{const ps=D.prods.filter(p=>+p.on!==0),t=till();
-   return `${t.length?`<button class="card" data-sh="till" style="display:flex;width:100%;text-align:left;align-items:center"><span style="flex:1"><span class="lab">Encaissé aujourd’hui</span><b style="display:block;font:700 24px 'Space Grotesk',sans-serif">${money(t.reduce((s,o)=>s+o.tot,0))}</b></span><span class="lab" style="margin:0">${t.length} vente${t.length>1?'s':''} ›</span></button>`:''}
+   const b0=has('vi')&&!steps()?brief().find(x=>x[3]!=='till'):null;
+   return `${stepH()||(b0?`<div class="vic sm"><button data-jump="${b0[3]}" style="border:0"><i style="width:36px;height:36px;flex:none">${window.VC?VC.face('talk').replace('class="vc-face"','class="vc-face" style="width:36px;height:36px"'):''}</i><em class="${b0[0]}">${b0[1]}</em><span>${esc(b0[2])}</span></button></div>`:'')}${t.length?`<button class="card" data-sh="till" style="display:flex;width:100%;text-align:left;align-items:center"><span style="flex:1"><span class="lab">Encaissé aujourd’hui</span><b style="display:block;font:700 24px 'Space Grotesk',sans-serif">${money(t.reduce((s,o)=>s+o.tot,0))}</b></span><span class="lab" style="margin:0">${t.length} vente${t.length>1?'s':''} ›</span></button>`:''}
    ${ps.length?`<p class="lab" style="margin:0 0 8px">Touche ce que le client achète.</p><div class="tiles">${ps.map(p=>{const q=S.cs[p.id];return `<button class="tile${q?' on':''}" data-tile="${esc(p.id)}" aria-label="Ajouter ${esc(p.n)}">${p.img?`<div class="pic" style="background-image:url('${esc(p.img)}')"></div>`:`<div class="pic"><span style="font-size:38px">${esc(p.e||'🛍️')}</span></div>`}<b>${esc(p.n)}</b><small>${money(p.p)}</small>${q?`<em>${q}</em>`:''}</button>`}).join('')}</div>${csN()?`<button class="cta" style="bottom:calc(80px + env(safe-area-inset-bottom))" data-sh="pay"><span>Encaisser</span><span>${money(csT())}</span></button>`:''}`:`<div class="card empty">Commence par ajouter ${W().i}.<button class="btn" data-sh="prod">Ajouter ${W().i}</button></div>`}`},
   agenda:()=>{const m=S.mo,y=+m.slice(0,4),mm=+m.slice(5)-1,n=new Date(y,mm+1,0).getDate(),lead=(new Date(y,mm,1).getDay()+6)%7,d0=S.jday,L=dayOrd(d0),shut=!cap(d0),past=d0<TODAY,SL=slotsOf(D.set),none=L.filter(o=>!SL.includes(slot(o)));
    const MN=['Janvier','Février','Mars','Avril','Mai','Juin','Juillet','Août','Septembre','Octobre','Novembre','Décembre'];
@@ -423,15 +474,14 @@ async function ownerApp(){const root=$('root');root.innerHTML='<div class="empty
   cmd:()=>{const w=W(),G=groups();
    const pd=ORD.filter(o=>o.st==='paid').sort((a,b)=>a.day<b.day?1:a.day>b.day?-1:b.id-a.id),todo=G.reduce((s,g)=>s+g.L.length,0);
    return `${D.tel?'':`<div class="vi"><p><b>Ajoute ton numéro WhatsApp.</b> Sans lui, tes clients ne peuvent pas t’écrire.</p><button class="btn" data-sh="tel">Ajouter mon numéro</button></div>`}
-   ${has('vi')&&ORD.length?briefH():''}
+   ${(!groups().length&&stepH())||(has('vi')&&ORD.length?briefH():stepH())}
    <div class="two" style="margin-bottom:12px"><button class="btn" data-sh="link">Envoyer mon lien</button><button class="btn dk" data-sh="new">+ Noter ${w.fem?'une vente':'un client'}</button></div>
    ${ORD.length?`<div class="seg"><button data-flt="todo" aria-pressed="${S.flt==='todo'}">À faire${todo?' ('+todo+')':''}</button><button data-flt="paid" aria-pressed="${S.flt==='paid'}">Payées</button></div>`:''}
    ${S.flt==='paid'?'<div style="height:12px"></div>'+(pd.map(one).join('')||'<div class="card empty">Pas encore de vente payée.</div>'):
-    G.map(g=>`<h3 class="sec${g.k==='late'?' late':''}" id="g-${g.k}">${g.t}<small>${g.k==='owe'?money(g.L.reduce((s,o)=>s+o.tot,0)):g.L.length}</small></h3>${g.L.map(one).join('')}`).join('')||`<div class="card empty" style="margin-top:12px">${!D.prods.length?`Commence par ajouter ${w.i}.<button class="btn" data-sh="prod">Ajouter ${w.i}</button>`:!ORD.length?'Envoie ton lien à tes clients. Tout arrive ici.':'Tout est fait. Bravo !'}</div>`}`},
+    G.map(g=>`<h3 class="sec${g.k==='late'?' late':''}" id="g-${g.k}">${g.t}<small>${g.k==='owe'?money(g.L.reduce((s,o)=>s+o.tot,0)):g.L.length}</small></h3>${g.L.map(one).join('')}`).join('')||`<div class="card empty" style="margin-top:12px">${!D.prods.length?`Commence par ajouter ${w.i}.<button class="btn" data-sh="prod">Ajouter ${w.i}</button>`:!ORD.length?'Envoie ton lien à tes clients. Tout arrive ici.':'Tout est fait. Bravo !'}</div>`}${khRow()}`},
   menu:()=>`<button class="btn" style="margin:0 0 12px" data-sh="prod">+ Ajouter ${W().i}</button>
    ${D.prods.length?`<div class="card">${D.prods.map(p=>`<button class="mrow${+p.on===0?' hid':''}" data-edit="${esc(p.id)}">${pic(p,60)}<span class="t"><b>${esc(p.n)}</b><small>${money(p.p)}${+p.on===0?' · caché':''}</small></span><span aria-hidden="true" style="color:var(--mut);font-size:22px">›</span></button>`).join('')}</div><button class="link" data-sh="apercu">Voir comme mon client</button>`:'<div class="card empty">Une photo, un nom, un prix. C’est tout.</div>'}`,
-  cli:()=>{if(!CLI){loadCli();return '<div class="empty">Chargement…</div>'}const g=+D.set.goal||10,rel=+D.set.rel||14;const daysAgo=d=>Math.round((new Date(TODAY)-new Date(d))/864e5);
-   const R=CLI.filter(c=>daysAgo(c.last)>=rel&&!(c.rl_at&&daysAgo(iso(c.rl_at))<rel));
+  cli:()=>{if(!CLI){loadCli();return '<div class="empty">Chargement…</div>'}const g=+D.set.goal||10,rel=+D.set.rel||14,R=toCall();
    return `${R.length?`<div class="vi"><p><b>${R.length} client${R.length>1?'s':''} à relancer.</b> Touche « Relancer » : le message est déjà écrit.</p></div>`:''}
    <div class="card"><div class="lab">Mes clients (${CLI.length})</div>${CLI.length?CLI.map((c,i)=>[c,i]).sort((x,y)=>R.includes(y[0])-R.includes(x[0])).map(([c,i])=>{const a=daysAgo(c.last);const due=R.includes(c);return `<div class="ord"><button class="av" data-cli="${i}" aria-label="Voir ${esc(c.n)}">${esc(ini(c.n))}</button><button class="t" style="text-align:left" data-cli="${i}"><b>${esc(c.n)}${has('fid')&&c.stamps>=g?' 🎁':''}</b><small>${has('fid')?Math.min(c.stamps,g)+'/'+g+' tampons · ':''}${a<=0?'aujourd’hui':'il y a '+a+' j'}</small></button>${due?`<button class="mini wa" data-rel="${i}">Relancer</button>`:c.rl_at&&daysAgo(iso(c.rl_at))<rel?'<span class="mini g">Relancé ✓</span>':''}</div>`}).join(''):'<p class="lab" style="margin:0">Tes clients apparaissent ici dès leur première commande.</p>'}</div>
    <button class="link" data-sh="fid">Régler ${has('fid')?'ma carte fidélité et ':''}mon message</button>`},
@@ -451,8 +501,8 @@ async function ownerApp(){const root=$('root');root.innerHTML='<div class="empty
    <div class="vi"><div class="lab">Les conseils de Vi</div>${tips.length?tips.map(t=>`<p>• ${esc(t)}</p>`).join(''):'<p>Tes premiers chiffres arrivent avec tes premières commandes.</p>'}</div>`},
   apps:()=>{if(S.sub==='marque')return V.marque();const row=(at,t,sub)=>`<button class="set" ${at}><span>${t}${sub?`<small>${sub}</small>`:''}</span></button>`;
    if(S.sub==='outils')return V.outils();
-   return `<div class="card" style="padding-block:4px">${has('pil')?row('data-open="pil"','Mes chiffres','Combien j’ai gagné'):''}${row('data-open="marque"','Ma boutique','Nom, WhatsApp, logo, couleurs')}${has('cli')&&!TABS().some(t=>t[0]==='cli')?row('data-open="cli"','Mes clients','Relances et carte fidélité'):''}${ND()?'':row('data-sh="cap"','Mes jours',act()==='Salon / service'?'Heures, jours fermés':'Combien par jour, jours fermés')}${row('data-open="outils"','Mes outils','Ajouter ou enlever')}${row('data-sh="qr"','Mon QR code','À imprimer ou à montrer')}</div>
-   <div class="card" style="padding-block:4px">${'Notification' in window&&Notification.permission!=='granted'?row('data-notif="1"','Activer les alertes','Un signal à chaque commande, page ouverte'):''}${window.VC&&!VC.isStandalone()?row('data-inst="1"','Mettre Vitriya sur mon téléphone',''):''}${window.VC?row('data-tut="1"','Revoir le guide',''):''}<a class="set" href="/?apps"><span>Toutes mes apps Vitriya</span></a>${row('data-logout="1"','Me déconnecter','')}</div>`},
+   return `<div class="card" style="padding-block:4px">${has('pil')?row('data-open="pil"','Mes chiffres','Combien j’ai gagné'):''}${row('data-open="marque"','Ma boutique','Nom, WhatsApp, logo, couleurs')}${has('cli')&&!TABS().some(t=>t[0]==='cli')?row('data-open="cli"','Mes clients','Relances et carte fidélité'):''}${window.VC?row('data-open="play"','Le coin de Kehath','Idées pour vendre, nouveautés'):''}${ND()?'':row('data-sh="cap"','Mes jours',act()==='Salon / service'?'Heures, jours fermés':'Combien par jour, jours fermés')}${row('data-open="outils"','Mes outils','Ajouter ou enlever')}${row('data-sh="qr"','Mon QR code','À imprimer ou à montrer')}</div>
+   <div class="card" style="padding-block:4px">${'Notification' in window&&Notification.permission!=='granted'?row('data-notif="1"','Activer les alertes','Un signal à chaque commande, page ouverte'):''}${window.VC&&!VC.isStandalone()?row('data-inst="1"','Mettre Vitriya sur mon téléphone',''):''}${window.VC?row('data-tut="1"','Faire la visite avec Coach Vi',''):''}<a class="set" href="/?apps"><span>Toutes mes apps Vitriya</span></a>${row('data-logout="1"','Me déconnecter','')}</div>`},
   outils:()=>{const fix=[[W().tab,'Tout ce que tes clients demandent arrive ici'],[W().menu,'Ce que tu vends, avec tes prix'],['Factures et reçus','Partent sur WhatsApp en un geste']],
     T=[['caisse','Vi Caisse','Vendre sur place : tu touches, tu encaisses'],['jour','Vi Agenda','Tes clients choisissent un jour, tu vois ton mois'],['cli','Vi Clients','Qui achète, et qui ne revient plus'],['fid','Vi Fidélité','Une vente payée donne un tampon'],['pil','Vi Chiffres','Combien tu gagnes, ce qui marche'],['vi','Coach Vi','L’urgent et l’important en haut de l’écran']],
     CAT=CATS.find(c=>c[0]===act())||CATS[0];
@@ -472,12 +522,12 @@ async function ownerApp(){const root=$('root');root.innerHTML='<div class="empty
    <button class="btn" data-savebr="1">Enregistrer ma marque</button>`}};
  function pbar(){const Br=S.br;if(!Br||!$('pw'))return;const t=Br.p.reduce((a,b)=>a+(+b||0),0);Br.p.forEach((p,i)=>{const e=$('pb'+i);if(e){e.style.width=(t?p/t*100:0)+'%';e.style.background=Br.c[i]}});$('pw').textContent=t===100?'Total : 100 % ✓':'Total : '+t+' % (vise 100 %)'}
 
- root.innerHTML=`<div class="app"><header class="bar"><div class="logo" id="blogo"></div><div class="tt"><b id="bname"></b><small>Vitriya OS</small></div></header><main class="body" id="body"></main><nav class="tabs" id="tabs" aria-label="Navigation"></nav><button class="vib" id="vib" aria-label="Ouvrir Coach Kehath">${window.VC?VC.face('wink'):'Vi'}</button></div>`;
+ root.innerHTML=`<div class="app"><header class="bar"><div class="logo" id="blogo"></div><div class="tt"><b id="bname"></b><small>Vitriya OS</small></div></header><main class="body" id="body"></main><nav class="tabs" id="tabs" aria-label="Navigation"></nav><button class="vib" id="vib" aria-label="Ouvrir Coach Vi">${window.VC?VC.face('wink'):'Vi'}</button></div>`;
  function render(keep){$('blogo').innerHTML=logoH(D.brand,D.name);$('bname').textContent=D.name;
   $('tabs').innerHTML=TABS().map(t=>`<button aria-pressed="${S.tab===t[0]||(t[0]==='apps'&&!TABS().some(x=>x[0]===S.tab))}" data-tab="${t[0]}">${t[1]}${t[0]==='cmd'&&UNSEEN?`<span class="dot">${UNSEEN}</span>`:''}</button>`).join('');
   const y=scrollY;$('body').innerHTML=V[S.tab]();if(keep)scrollTo(0,y);if(S.tab==='apps'&&S.sub==='marque')pbar();
-  $('vib').hidden=S.sub==='outils'||S.tab==='caisse'||S.tab==='agenda'||(S.tab==='cmd'&&has('vi')&&ORD.length>0);document.title=UNSEEN?'('+UNSEEN+') '+D.name:D.name+' · Vitriya OS'}
- const go=t=>{S.tab=t;if(t!=='apps')S.sub=null;render();scrollTo(0,0);if(t==='cli')loadCli();if(window.__vosEv)__vosEv('tab',t)};
+  $('vib').hidden=S.sub==='outils'||S.tab==='caisse'||S.tab==='agenda'||S.tab==='play'||(S.tab==='cmd'&&has('vi')&&ORD.length>0);document.title=UNSEEN?'('+UNSEEN+') '+D.name:D.name+' · Vitriya OS'}
+ const go=t=>{S.tab=t;if(t!=='apps')S.sub=null;render();scrollTo(0,0);if(t==='cli')loadCli();};
  const O=id=>ORD.find(o=>o.id==id);
  async function setO(id,patch,msg){try{const r=await rpc('vt_order_set',{p_token:TOKEN,p_id:+id,p_patch:patch});const i=ORD.findIndex(o=>o.id==id);if(i>=0)ORD[i]=r;if(msg)toast(msg);loadOrders(true);CLI=null;return r}catch(e){toast(e.message)}}
  const invLink=o=>BASE+'?f='+o.key;
@@ -496,8 +546,8 @@ async function ownerApp(){const root=$('root');root.innerHTML='<div class="empty
    <p class="lab">Payé comment ?</p><div class="seg">${PAYS.map(p=>`<button data-sell="${p}" style="min-height:64px;font-size:16px">${p}</button>`).join('')}</div><p class="err" id="cserr" role="alert"></p>`):closeSheet(),
   till:()=>{const t=till();sheet('Caisse du jour',`<div class="card">${PAYS.map(p=>[p,t.filter(o=>(o.pay||'Cash')===p)]).filter(x=>x[1].length).map(([p,l])=>`<div class="row"><span>${p} · ${l.length}</span><b>${money(l.reduce((s,o)=>s+o.tot,0))}</b></div>`).join('')}<div class="row tot"><b>Total</b><b>${money(t.reduce((s,o)=>s+o.tot,0))}</b></div></div><p class="lab">Compte ton argent le soir : il doit correspondre.</p>`)},
   cash:o=>sheet('Encaisser '+money(o.tot),`<p class="lab">${esc(o.cl)} a payé comment ?</p><div class="seg">${PAYS.map(p=>`<button data-paid="${o.id}" data-by="${p}" style="min-height:64px;font-size:16px">${p}</button>`).join('')}</div>`),
-  link:()=>!D.tel?SH.tel():sheet(ORD.length?'Mon lien':'Ton lien est prêt 🎉',`<div class="card"><div class="lab">Tes clients vont ici pour ${W().link}</div><div class="in" style="display:flex;align-items:center;font-weight:600;word-break:break-all">${esc(LINK)}</div><p class="lab" style="margin:8px 0 0">Ils choisissent, puis t’écrivent sur WhatsApp. Tout est déjà noté ici.</p></div>
-   <a class="btn wa" target="_blank" rel="noopener" href="https://wa.me/?text=${encodeURIComponent('Commande chez '+D.name+' ici 👉 '+LINK)}">Partager sur WhatsApp</a><button class="btn g" data-copy="${esc(LINK)}">Copier le lien</button>`),
+  link:()=>{if(!D.tel)return SH.tel();if(!ST().lien){ST().lien=1;save();render(true)}sheet(ORD.length?'Mon lien':'Ton lien est prêt 🎉',`<div class="card"><div class="lab">Tes clients vont ici pour ${W().link}</div><div class="in" style="display:flex;align-items:center;font-weight:600;word-break:break-all">${esc(LINK)}</div><p class="lab" style="margin:8px 0 0">Ils choisissent, puis t’écrivent sur WhatsApp. Tout est déjà noté ici.</p></div>
+   <a class="btn wa" target="_blank" rel="noopener" href="https://wa.me/?text=${encodeURIComponent('Commande chez '+D.name+' ici 👉 '+LINK)}">Partager sur WhatsApp</a><button class="btn g" data-copy="${esc(LINK)}">Copier le lien</button>`)},
   qr:()=>sheet('QR code à imprimer',`<div class="card" style="text-align:center"><img alt="QR code du lien de commande" width="260" height="260" style="max-width:100%;height:auto" src="https://api.qrserver.com/v1/create-qr-code/?size=520x520&margin=10&data=${encodeURIComponent(LINK)}"><p class="brandf" style="font-size:22px;margin:8px 0 0">${esc(D.name)}</p><p class="lab">Scanne pour commander</p></div><button class="btn dk" onclick="window.print()">Imprimer</button>`),
   cap:()=>{const sal=act()==='Salon / service',H=D.set.h||[8,18],hs=(id,v,a,b)=>`<select id="${id}">${[...Array(b-a+1)].map((_,i)=>`<option value="${a+i}" ${a+i===+v?'selected':''}>${a+i} h</option>`).join('')}</select>`;
    sheet('Mes jours',sal?`<div class="card" style="padding-block:4px">${[1,2,3,4,5,6,0].map(w=>`<button class="tog" role="switch" aria-checked="${!!+D.set.wk[w]}" data-wd="${w}"><span>${WDL[w]}</span><i></i></button>`).join('')}</div>
@@ -539,15 +589,16 @@ async function ownerApp(){const root=$('root');root.innerHTML='<div class="empty
 
  root.addEventListener('click',async e=>{const b=e.target.closest('button');if(!b)return;const d=b.dataset;
   if(b.id==='vib'||d.vi)return SH.vi();
-  if(d.inst)return VC.install(true);if(d.tut){D.set.tut={};save();return osTut()}
+  if(d.inst)return VC.install(true);if(d.tut)return osTut();
   if(d.tab)return go(d.tab);
   if(d.tile){S.cs[d.tile]=(S.cs[d.tile]||0)+1;return render(true)}
   if(d.mo){const x=new Date(+S.mo.slice(0,4),+S.mo.slice(5)-1+ +d.mo,15),m=iso(x).slice(0,7);if(m<addD(TODAY,-31).slice(0,7)||m>addD(TODAY,60).slice(0,7))return;S.mo=m;S.jday=m===TODAY.slice(0,7)?TODAY:m+'-01';return render(true)}
   if(d.cd){S.jday=d.cd;return render(true)}
   if(d.addsl){S.psl=d.addsl;SH.new();S.psl='';return}
   if(d.shut){const x=d.shut;if(cap(x))D.set.ex[x]=0;else{delete D.set.ex[x];if(!cap(x))D.set.ex[x]=act()==='Salon / service'?DAYMAX:10}render(true);toast(cap(x)?'Jour ouvert.':'Jour fermé. Tes clients ne le voient plus.');return save()}
-  if(d.jump){if(d.jump==='cap')return SH.cap();if(d.jump==='till')return SH.till();S.flt='todo';render(true);const e=$('g-'+d.jump);if(e)e.scrollIntoView({behavior:'smooth',block:'start'});return}
+  if(d.jump){if(d.jump==='cap')return SH.cap();if(d.jump==='till')return SH.till();if(d.jump==='cli')return go('cli');S.flt='todo';if(S.tab!=='cmd')go('cmd');render(true);const e=$('g-'+d.jump);if(e)e.scrollIntoView({behavior:'smooth',block:'start'});return}
   if(d.onb)return osOnb();
+  if(d.pub!=null)return goWA('',fill(ideas()[+d.pub][2]));
   if(d.tool){const k=d.tool;if(k==='jour')setFree(!ND());else D.set.tools=Object.assign({},D.set.tools,{[k]:has(k)?0:1});render(true);return save()}
   if(d.open==='outils'){S.sub='outils';render();return scrollTo(0,0)}
   if(d.open){if(d.open==='marque'){S.tab='apps';S.sub='marque';S.br=null;render();scrollTo(0,0);return}if(d.open==='apps'){S.sub=null;S.br=null;applyBr(D.brand);return go('apps')}return go(d.open)}
@@ -592,11 +643,11 @@ async function ownerApp(){const root=$('root');root.innerHTML='<div class="empty
   if(d.sell){const tel=$('cst').value.trim(),nm=$('csn').value.trim();if(tel&&intl(tel).length<11){$('cserr').textContent='Écris le numéro en entier, avec +243.';return}
    b.parentNode.querySelectorAll('button').forEach(x=>x.disabled=true);
    try{const r=await rpc('vt_order_owner_add',{p_token:TOKEN,p_cl:nm.length>1?nm:tel?'Client '+tel.slice(-4):'Sur place',p_tel:tel,p_day:TODAY,p_items:csL().map(([id,q])=>({id,q})),p_note:ONSITE});
-    S.cs={};ORD.push(r);const p=await setO(r.id,{st:'paid',liv:true,pay:d.sell},'Vendu. '+money(r.tot)+' en '+d.sell+'.');render(true);if(p&&p.tel)SH.inv(p);else closeSheet()}
+    S.cs={};ORD.push(r);const p=await setO(r.id,{st:'paid',liv:true,pay:d.sell},'Vendu. '+money(r.tot)+' en '+d.sell+'.');render(true);await fete();if(p&&p.tel)SH.inv(p);else closeSheet()}
    catch(x){$('cserr').textContent=x.message;b.parentNode.querySelectorAll('button').forEach(x=>x.disabled=false)}return}
   if(d.savetel){const t=intl($('mytel').value);if(t.length<11){$('terr').textContent='Écris le numéro en entier, avec +243.';return}D.tel='+'+t;b.disabled=true;await save();closeSheet();render(true);return toast('Numéro enregistré.')}
   if(d.sendinv){const o=O(d.sendinv);if(!o)return;if(!o.tel)return toast('Pas de numéro pour ce client.');goWA(o.tel,`Bonjour ${first(o.cl)} ! Voici ${o.st==='paid'?'ton reçu':'ta facture'} de ${D.name} (${money(o.tot)}) : ${invLink(o)}`);return}
-  if(d.paid){b.disabled=true;const r=await setO(d.paid,{st:'paid',liv:true,pay:d.by||'Cash'},'C’est payé.');if(r)SH.inv(r);return}
+  if(d.paid){b.disabled=true;const r=await setO(d.paid,{st:'paid',liv:true,pay:d.by||'Cash'},'C’est payé.');if(r){await fete();SH.inv(r)}return}
   if(d.cancel){if(b.dataset.ok!=='1'){b.dataset.ok='1';b.textContent='Toucher encore pour annuler';return}await setO(d.cancel,{st:'annulee'},'Commande annulée.');closeSheet();return}
   if(d.saveprod!=null){const n=$('pn').value.trim(),pr=+$('pp').value;if(!n||!(pr>0))return toast('Il faut un nom et un prix.');
    let p=d.saveprod?P(d.saveprod):null;if(!p){p={id:'p'+Date.now().toString(36),e:'🛍️'};D.prods.push(p)}
@@ -611,12 +662,12 @@ async function ownerApp(){const root=$('root');root.innerHTML='<div class="empty
  $('sh').addEventListener('change',async e=>{const t=e.target;if(t.id==='pimg'&&t.files[0]){try{S.img=await shrink(t.files[0],520);$('pprev').innerHTML=`<div class="pic" style="width:76px;height:76px;background-image:url('${S.img}')"></div>`}catch(_){toast('Image illisible.')}}});
  if(D.set.onb&&D.set.onb.act&&!D.set.act){D.set.act=D.set.onb.act;save()}
  if(D.set.onb&&fresh()&&!BYDAY.includes(D.set.onb.act)&&D.set.onb.act){setFree(true);save()}
- render();await loadOrders();
+ render();await loadOrders();if(has('cli'))loadCli();
  try{if(window.VC&&D.set.onb&&D.set.onb.act)outfit(D.set.onb.act)}catch(_){}
  /* ---------- Coach Kehath : choix des apps + tuto ---------- */
  try{localStorage.setItem('vt-last','os')}catch(_){}
  const GFN='https://fcsaydvcjyapmzykkrpb.supabase.co/functions/v1/vt-os-guide';
- const osCtx=()=>`Activité : ${(D.set.onb&&D.set.onb.act)||'inconnue'}. Produits : ${D.prods.length}. Commandes : ${ORD.length}.`;
+ const osCtx=()=>`Activité : ${(D.set.onb&&D.set.onb.act)||'inconnue'}. Onglets : ${TABS().map(t=>t[1]).join(', ')}. Produits : ${D.prods.length}. À faire : ${groups().map(g=>g.t+' '+g.L.length).join(', ')||'rien'}. À relancer : ${toCall().length}. Encaissé aujourd’hui : ${money(till().reduce((s,o)=>s+o.tot,0))}. Idée de vente du jour : ${ideas()[dayI()][0]}.`.slice(0,600);
  async function osAsk(q,mode,hist){try{const r=await fetch(GFN,{method:'POST',headers:{apikey:AKEY,Authorization:'Bearer '+AKEY,'Content-Type':'application/json'},body:JSON.stringify({token:TOKEN,q,mode,hist,ctx:osCtx()})});const j=await r.json();return j&&j.a?String(j.a):null}catch(_){return null}}
  function osOnb(){return new Promise(res=>{if(!window.VC)return res();
   const again=!!(D.set.onb&&D.set.onb.act);
@@ -643,20 +694,15 @@ async function ownerApp(){const root=$('root');root.innerHTML='<div class="empty
    if($('onam')){const n=$('onam').value.trim();if(n.length<2){er.textContent='Écris le nom de ta boutique.';return $('onam').focus()}D.name=n}
    if($('otel')){const t=intl($('otel').value);if(t.length<11){er.textContent='Écris ton numéro WhatsApp, avec +243.';return $('otel').focus()}D.tel='+'+t}
    a=d.act;VC.snd.pop();a==='Boutique'||a==='Sur place'?end():q2()})})}
- const TUT=()=>D.set.tut||(D.set.tut={});
- const tdone=k=>{TUT()[k]=1;save()};
- const prenom=()=>{try{return (JSON.parse(atob(TOKEN.split('.')[1]||''))||{}).n||''}catch(_){return ''}};
- async function osTut(){if(!window.VC)return;const T=TUT();if(T.off)return;
-  if(!T.hello){const r=await VC.say('Ta boutique est prête ! Je te montre ? Ça prend 1 minute.',{btn:'Guide-moi',skip:1,shade:1,mood:'happy'});if(!r){T.off=1;return save()}tdone('hello')}
-  if(!T.prod1){if(S.tab!=='menu')go('menu');await new Promise(r=>setTimeout(r,300));const r=await VC.spot('[data-sh="prod"]','Touche ici pour ajouter ton premier produit.');if(!r){T.off=1;return save()}
-   setTimeout(()=>VC.say('Une photo, un nom, un prix. Puis « Ajouter ».',{top:1,auto:5000,mood:'talk'}),350);return}
-  if(!T.first){if(S.tab!=='cmd')go('cmd');tdone('first');await VC.spot('[data-sh="link"]','Envoie ton lien à tes clients. Ils choisissent, et la commande t’arrive sur WhatsApp.');return}
- }
- const TABT={cli:[[null,'Tes clients arrivent ici tout seuls. Quand l’un d’eux ne revient plus, tu le relances en un geste.']]};
- window.__vosEv=async(ev,a)=>{if(!window.VC)return;const T=TUT();
-  if(0){tdone('prod1');await VC.win('Ton premier produit est en ligne !','Tes clients le voient déjà dans ton lien.','⭐ Catalogue lancé');if(!T.off)osTut();return}
-  if(ev==='tab'&&TABT[a]&&!T['t_'+a]&&!T.off){tdone('t_'+a);await new Promise(r=>setTimeout(r,250));for(const [sel,txt] of TABT[a]){const r=sel?await VC.spot(sel,txt):await VC.say(txt,{btn:'Suivant',skip:1,mood:'talk'});if(!r){T.off=1;save();break}}}};
- if(window.VC){if(!D.set.onb||!D.set.onb.act)await osOnb()}
+  const prenom=()=>{try{return (JSON.parse(atob(TOKEN.split('.')[1]||''))||{}).n||''}catch(_){return ''}};
+ const VIS={caisse:'Ici tu vends sur place. Touche un produit, puis « Encaisser ».',agenda:'Ton mois. Touche un jour pour voir, ajouter ou fermer.',cli:'Tes clients arrivent ici tout seuls. Je te dis qui relancer.',apps:'Tes chiffres, ta boutique, tes outils et les idées de Kehath.'};
+ async function osTut(){if(!window.VC)return;S.sub=null;
+  if(!await VC.say('Je te fais visiter. Touche ce que je te montre.',{btn:'On y va',skip:1,shade:1,mood:'happy'}))return;
+  S.visit=1;for(const t of TABS()){const x=VIS[t[0]]||(t[0]==='cmd'?`Tout ce que tes clients ${W().fem?'commandent':'réservent'} arrive ici, rangé par urgence.`:'Tout ce que tu vends, avec tes prix.');
+   if(!await VC.spot('[data-tab="'+t[0]+'"]',x)){S.visit=0;return}await new Promise(r=>setTimeout(r,350))}
+  S.visit=0;go(TABS()[0][0]);await VC.say('Voilà. Si tu bloques, touche mon visage et pose ta question.',{btn:'Compris',mood:'star'})}
+ if(window.VC){if(!D.set.onb||!D.set.onb.act){D.set.vu=NVER;await osOnb()}
+  else if(D.set.vu!==NVER){D.set.vu=NVER;save();if(ORD.length&&await VC.announce('os'+NVER,{by:'kehath',title:'Vitriya s’adapte à ta façon de vendre',text:'Tu as maintenant Vi Agenda et Vi Caisse. Et Coach Vi te dit chaque jour quoi faire en premier.',btn:'Voir les nouveautés'}))go('play')}}
 }
 
 /* ---------- routeur ---------- */
